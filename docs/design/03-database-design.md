@@ -43,9 +43,9 @@
 | `email` | `text` | NN |  |
 | `password_hash` | `text` | NN |  |
 | `status` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
-| `deleted_at` | `TIMESTAMP` | NULL |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
+| `deleted_at` | `timestamptz` | NULL |  |
 - **CHECK:** `ck_users_deleted_at`; `ck_users_email_normalized`; `ck_users_status`; `ck_users_username_format`
 
 #### `profiles`
@@ -53,14 +53,14 @@
 |---|---|---|---|
 | `user_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE RESTRICT`) |
 | `display_name` | `text` | NN |  |
-| `birth_year` | `SMALLINT` | NULL |  |
+| `birth_year` | `smallint` | NULL |  |
 | `address` | `text` | NULL |  |
 | `phone` | `text` | NULL |  |
 | `bio` | `text` | NULL |  |
 | `avatar_media_id` | `uuid` | NULL | FK → `media_uploads.id` (`ON DELETE RESTRICT`) |
 | `cover_media_id` | `uuid` | NULL | FK → `media_uploads.id` (`ON DELETE RESTRICT`) |
 | `show_streak` | `boolean` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_profiles_birth_year`
 
 #### `roles`
@@ -76,7 +76,7 @@
 |---|---|---|---|
 | `user_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE RESTRICT`) |
 | `role_id` | `uuid` | NN | PK, FK → `roles.id` (`ON DELETE RESTRICT`) |
-| `granted_at` | `TIMESTAMP` | NN |  |
+| `granted_at` | `timestamptz` | NN |  |
 
 #### `auth_sessions`
 | Cột | Kiểu PostgreSQL | Null | Khóa / Tham chiếu |
@@ -84,9 +84,9 @@
 | `id` | `uuid` | NN | PK |
 | `user_id` | `uuid` | NN | FK → `users.id` (`ON DELETE RESTRICT`) |
 | `token_hash` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `expires_at` | `TIMESTAMP` | NN |  |
-| `revoked_at` | `TIMESTAMP` | NULL |  |
+| `created_at` | `timestamptz` | NN |  |
+| `expires_at` | `timestamptz` | NN |  |
+| `revoked_at` | `timestamptz` | NULL |  |
 - **CHECK:** `ck_auth_sessions_expires_after_created`; `ck_auth_sessions_revoked_after_created`
 
 #### `account_verifications`
@@ -98,9 +98,9 @@
 | `display_name` | `text` | NN |  |
 | `password_hash` | `text` | NN |  |
 | `token_hash` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `expires_at` | `TIMESTAMP` | NN |  |
-| `verified_at` | `TIMESTAMP` | NULL |  |
+| `created_at` | `timestamptz` | NN |  |
+| `expires_at` | `timestamptz` | NN |  |
+| `verified_at` | `timestamptz` | NULL |  |
 
 #### `password_reset_tokens`
 | Cột | Kiểu PostgreSQL | Null | Khóa / Tham chiếu |
@@ -108,9 +108,9 @@
 | `id` | `uuid` | NN | PK |
 | `user_id` | `uuid` | NN | FK → `users.id` (`ON DELETE RESTRICT`) |
 | `token_hash` | `text` | NN |  |
-| `expires_at` | `TIMESTAMP` | NN |  |
-| `used_at` | `TIMESTAMP` | NULL |  |
-| `created_at` | `TIMESTAMP` | NN |  |
+| `expires_at` | `timestamptz` | NN |  |
+| `used_at` | `timestamptz` | NULL |  |
+| `created_at` | `timestamptz` | NN |  |
 
 #### `user_oauth_identities`
 | Cột | Kiểu PostgreSQL | Null | Khóa / Tham chiếu |
@@ -121,8 +121,8 @@
 | `provider_sub` | `text` | NN |  |
 | `email` | `text` | NN |  |
 | `email_verified` | `boolean` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_user_oauth_identities_provider`
 
 ### 02 Blog, Media, Social & Contact
@@ -134,8 +134,8 @@
 | `slug` | `text` | NN |  |
 | `name` | `text` | NN |  |
 | `status` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_categories_name_nonempty`; `ck_categories_slug_normalized`; `ck_categories_status`
 
 #### `media_uploads`
@@ -147,8 +147,8 @@
 | `mime` | `text` | NN |  |
 | `size_bytes` | `bigint` | NN |  |
 | `status` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_media_uploads_mime`; `ck_media_uploads_size_positive`; `ck_media_uploads_status`
 
 #### `posts`
@@ -161,9 +161,9 @@
 | `title` | `text` | NN |  |
 | `content` | `text` | NN |  |
 | `status` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
-| `deleted_at` | `TIMESTAMP` | NULL |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
+| `deleted_at` | `timestamptz` | NULL |  |
 - **CHECK:** `ck_posts_content_or_media`; `ck_posts_deleted_at`; `ck_posts_status`; `ck_posts_title_nonempty`
 
 #### `comments`
@@ -174,9 +174,9 @@
 | `author_id` | `uuid` | NN | FK → `users.id` (`ON DELETE RESTRICT`) |
 | `body` | `text` | NN |  |
 | `status` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
-| `deleted_at` | `TIMESTAMP` | NULL |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
+| `deleted_at` | `timestamptz` | NULL |  |
 | `parent_comment_id` | `uuid` | NULL | FK → `comments.id` (`ON DELETE RESTRICT`) |
 | `reply_to_comment_id` | `uuid` | NULL | FK → `comments.id` (`ON DELETE RESTRICT`) |
 | `reply_to_user_id` | `uuid` | NULL | FK → `users.id` (`ON DELETE SET NULL`) |
@@ -188,8 +188,8 @@
 | `post_id` | `uuid` | NN | PK, FK → `posts.id` (`ON DELETE RESTRICT`) |
 | `user_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE RESTRICT`) |
 | `reaction_type` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 | `meme_asset_id` | `uuid` | NULL | FK → `user_inventory.asset_id` (`ON DELETE RESTRICT`) |
 - **CHECK:** `ck_post_reactions_meme_reference`; `ck_post_reactions_reaction_type`
 
@@ -199,8 +199,8 @@
 | `comment_id` | `uuid` | NN | PK, FK → `comments.id` (`ON DELETE RESTRICT`) |
 | `user_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE RESTRICT`) |
 | `reaction_type` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 | `meme_asset_id` | `uuid` | NULL | FK → `user_inventory.asset_id` (`ON DELETE RESTRICT`) |
 - **CHECK:** `ck_comment_reactions_meme_reference`; `ck_comment_reactions_reaction_type`
 
@@ -209,14 +209,14 @@
 |---|---|---|---|
 | `post_id` | `uuid` | NN | PK, FK → `posts.id` (`ON DELETE RESTRICT`) |
 | `user_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE RESTRICT`) |
-| `created_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
 
 #### `user_follows`
 | Cột | Kiểu PostgreSQL | Null | Khóa / Tham chiếu |
 |---|---|---|---|
 | `follower_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE CASCADE`) |
 | `followee_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE CASCADE`) |
-| `created_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_user_follows_ck_user_follows_no_self`
 
 #### `contact_messages`
@@ -229,8 +229,8 @@
 | `subject` | `text` | NN |  |
 | `body` | `text` | NN |  |
 | `status` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_contact_messages_fields_nonempty`; `ck_contact_messages_status`
 
 ### 03 Notifications
@@ -245,8 +245,8 @@
 | `target_type` | `text` | NN |  |
 | `target_id` | `uuid` | NULL |  |
 | `payload` | `jsonb` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `read_at` | `TIMESTAMP` | NULL |  |
+| `created_at` | `timestamptz` | NN |  |
+| `read_at` | `timestamptz` | NULL |  |
 | `dedupe_key` | `text` | NULL |  |
 - **CHECK:** `ck_notifications_notification_target_type`; `ck_notifications_notification_type`
 
@@ -259,9 +259,9 @@
 | `version` | `integer` | NN |  |
 | `config_json` | `jsonb` | NN |  |
 | `status` | `text` | NN |  |
-| `effective_at` | `TIMESTAMP` | NN |  |
+| `effective_at` | `timestamptz` | NN |  |
 | `created_by` | `uuid` | NN | FK → `users.id` (`ON DELETE RESTRICT`) |
-| `created_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_reward_policy_versions_config_object`; `ck_reward_policy_versions_status`; `ck_reward_policy_versions_version`
 
 #### `user_progress`
@@ -275,7 +275,7 @@
 | `fair_level_cached` | `integer` | NN |  |
 | `streak_days` | `integer` | NN |  |
 | `last_checkin_day` | `date` | NULL |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_user_progress_progress_bounds`; `ck_user_progress_xp_nonnegative`
 
 #### `aura_ledger`
@@ -292,9 +292,9 @@
 | `base_xp` | `bigint` | NN |  |
 | `bonus_xp` | `bigint` | NN |  |
 | `tier_at_event` | `text` | NN |  |
-| `multiplier_at_event` | `SMALLINT` | NN |  |
+| `multiplier_at_event` | `smallint` | NN |  |
 | `reverses_id` | `uuid` | NULL | FK → `aura_ledger.id` (`ON DELETE RESTRICT`) |
-| `occurred_at` | `TIMESTAMP` | NN |  |
+| `occurred_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_aura_ledger_deltas`; `ck_aura_ledger_event_type`; `ck_aura_ledger_nonzero`; `ck_aura_ledger_reversal_reference`; `ck_aura_ledger_tier`
 
 #### `daily_checkins`
@@ -304,7 +304,7 @@
 | `effective_day` | `date` | NN | PK |
 | `aura_ledger_id` | `uuid` | NN | FK → `aura_ledger.id` (`ON DELETE RESTRICT`) |
 | `wallet_transaction_id` | `uuid` | NULL | FK → `wallet_transactions.id` (`ON DELETE RESTRICT`) |
-| `claimed_at` | `TIMESTAMP` | NN |  |
+| `claimed_at` | `timestamptz` | NN |  |
 | `reward_mode` | `text` | NN |  |
 - **CHECK:** `ck_daily_checkins_effective_day`; `ck_daily_checkins_reward_mode`
 
@@ -319,7 +319,7 @@
 | `comment_id` | `uuid` | NULL | FK → `comments.id` (`ON DELETE RESTRICT`) |
 | `policy_id` | `uuid` | NN | FK → `reward_policy_versions.id` (`ON DELETE RESTRICT`) |
 | `effective_day` | `date` | NN |  |
-| `occurred_at` | `TIMESTAMP` | NN |  |
+| `occurred_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_aura_reward_events_comment_binding`; `ck_aura_reward_events_effective_day`; `ck_aura_reward_events_kind`
 
 #### `wallets`
@@ -327,7 +327,7 @@
 |---|---|---|---|
 | `user_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE RESTRICT`) |
 | `khi_van_balance` | `bigint` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_wallets_balance_nonnegative`
 
 #### `wallet_transactions`
@@ -340,7 +340,7 @@
 | `reason` | `text` | NN |  |
 | `policy_id` | `uuid` | NN | FK → `reward_policy_versions.id` (`ON DELETE RESTRICT`) |
 | `reverses_id` | `uuid` | NULL | FK → `wallet_transactions.id` (`ON DELETE RESTRICT`) |
-| `created_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_wallet_transactions_nonzero`; `ck_wallet_transactions_reason`; `ck_wallet_transactions_reversal_reference`; `ck_wallet_transactions_sign`
 
 ### 05 Vault, Catalog & Inventory
@@ -356,11 +356,11 @@
 | `media_key` | `text` | NN |  |
 | `source_rights` | `jsonb` | NN |  |
 | `active` | `boolean` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 | `display_name` | `text` | NULL |  |
 | `effect_key` | `text` | NULL |  |
-| `deleted_at` | `TIMESTAMP` | NULL |  |
+| `deleted_at` | `timestamptz` | NULL |  |
 | `deleted_by` | `uuid` | NULL | FK → `users.id` (`ON DELETE RESTRICT`) |
 - **CHECK:** `ck_asset_items_active_rights`; `ck_asset_items_deleted_inactive`; `ck_asset_items_display_name`; `ck_asset_items_effect_key`; `ck_asset_items_kind`; `ck_asset_items_nonempty`; `ck_asset_items_rarity`; `ck_asset_items_rights_object`
 
@@ -372,8 +372,8 @@
 | `label` | `text` | NN |  |
 | `cost_khi_van` | `bigint` | NN |  |
 | `status` | `text` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 | `runtime_kind` | `text` | NULL |  |
 - **CHECK:** `ck_case_definitions_cost_nonnegative`; `ck_case_definitions_nonempty`; `ck_case_definitions_runtime_free`; `ck_case_definitions_runtime_kind`; `ck_case_definitions_status`
 
@@ -383,13 +383,13 @@
 | `id` | `uuid` | NN | PK |
 | `case_id` | `uuid` | NN | FK → `case_definitions.id` (`ON DELETE RESTRICT`) |
 | `odds_version` | `integer` | NN |  |
-| `band_no` | `SMALLINT` | NN |  |
+| `band_no` | `smallint` | NN |  |
 | `min_earned_xp` | `bigint` | NN |  |
 | `max_earned_xp` | `bigint` | NULL |  |
 | `policy_id` | `uuid` | NN | FK → `reward_policy_versions.id` (`ON DELETE RESTRICT`) |
 | `status` | `text` | NN |  |
-| `active_from` | `TIMESTAMP` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
+| `active_from` | `timestamptz` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_case_loot_tables_positive_version_band`; `ck_case_loot_tables_range`; `ck_case_loot_tables_status`
 
 #### `case_loot_rarities`
@@ -424,7 +424,7 @@
 | `is_daily_free` | `boolean` | NN |  |
 | `effective_day` | `date` | NN |  |
 | `decision_trace` | `jsonb` | NN |  |
-| `created_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
 | `reward_rarity` | `text` | NULL |  |
 - **CHECK:** `ck_case_opens_debit_required`; `ck_case_opens_effective_day`; `ck_case_opens_free_cost`; `ck_case_opens_nonnegative`; `ck_case_opens_reward_rarity`; `ck_case_opens_trace_object`
 
@@ -439,7 +439,7 @@
 | `source_type` | `text` | NN |  |
 | `case_open_id` | `uuid` | NULL | FK → `case_opens.id` (`ON DELETE RESTRICT`) |
 | `policy_id` | `uuid` | NN | FK → `reward_policy_versions.id` (`ON DELETE RESTRICT`) |
-| `granted_at` | `TIMESTAMP` | NN |  |
+| `granted_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_inventory_grants_case_reference`; `ck_inventory_grants_quantity_positive`; `ck_inventory_grants_source_type`
 
 #### `user_inventory`
@@ -448,8 +448,8 @@
 | `user_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE RESTRICT`) |
 | `asset_id` | `uuid` | NN | PK, FK → `asset_items.id` (`ON DELETE RESTRICT`) |
 | `quantity` | `integer` | NN |  |
-| `acquired_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `acquired_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_user_inventory_quantity_nonnegative`
 
 #### `user_equipment`
@@ -458,7 +458,7 @@
 | `user_id` | `uuid` | NN | PK, FK → `users.id` (`ON DELETE RESTRICT`) |
 | `slot_kind` | `text` | NN | PK, FK → `asset_items.kind` (`ON DELETE RESTRICT`) |
 | `asset_id` | `uuid` | NN | FK → `user_inventory.asset_id` (`ON DELETE RESTRICT`) |
-| `equipped_at` | `TIMESTAMP` | NN |  |
+| `equipped_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_user_equipment_slot_kind`
 
 ### 06 Premium Sandbox & Admin Audit
@@ -480,9 +480,9 @@
 | `provider_response_code` | `text` | NULL |  |
 | `provider_payload` | `jsonb` | NN |  |
 | `payment_url` | `text` | NULL |  |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
-| `completed_at` | `TIMESTAMP` | NULL |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
+| `completed_at` | `timestamptz` | NULL |  |
 - **CHECK:** `ck_subscription_orders_provider`; `ck_subscription_orders_status`; `ck_subscription_orders_tier`
 
 #### `user_subscriptions`
@@ -492,11 +492,11 @@
 | `user_id` | `uuid` | NN | FK → `users.id` |
 | `tier` | `text` | NN |  |
 | `status` | `text` | NN |  |
-| `starts_at` | `TIMESTAMP` | NN |  |
-| `expires_at` | `TIMESTAMP` | NN |  |
+| `starts_at` | `timestamptz` | NN |  |
+| `expires_at` | `timestamptz` | NN |  |
 | `order_id` | `uuid` | NULL | FK → `subscription_orders.id` |
-| `created_at` | `TIMESTAMP` | NN |  |
-| `updated_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
+| `updated_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_user_subscriptions_status`; `ck_user_subscriptions_tier`
 
 #### `admin_audit_logs`
@@ -509,5 +509,5 @@
 | `target_id` | `text` | NN |  |
 | `before_json` | `jsonb` | NULL |  |
 | `after_json` | `jsonb` | NULL |  |
-| `created_at` | `TIMESTAMP` | NN |  |
+| `created_at` | `timestamptz` | NN |  |
 - **CHECK:** `ck_admin_audit_logs_identity_nonempty`; `ck_admin_audit_logs_snapshot_present`
