@@ -6,11 +6,8 @@
     <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
     </marker>
-    <marker id="arrow-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#475569" stroke-width="1.5"/>
-    </marker>
-    <marker id="diamond" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
-      <path d="M 1 6 L 6 2 L 11 6 L 6 10 z" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
     </marker>
   </defs>
   <rect x="0" y="0" width="1440" height="860" fill="#FFFFFF"/>
@@ -25,25 +22,25 @@
   <rect x="70" y="165" width="145" height="70" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
   <text x="142.5" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">active</text>
   <line x1="82" y1="199" x2="203" y2="199" stroke="#16A34A" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="84" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Đăng nhập &amp; tương tác</text>
+  <text x="84" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Đăng nhập &amp; tương tác</text>
   <rect x="295" y="165" width="145" height="70" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
   <text x="367.5" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">locked</text>
   <line x1="307" y1="199" x2="428" y2="199" stroke="#D97706" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="309" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Chặn login &amp; mutation</text>
-  <text x="309" y="234" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Thu hồi session</text>
+  <text x="309" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Chặn login &amp; mutation</text>
+  <text x="309" y="234" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Thu hồi AuthSession</text>
   <rect x="520" y="165" width="155" height="70" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
   <text x="597.5" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">deleted</text>
   <line x1="532" y1="199" x2="663" y2="199" stroke="#DC2626" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="534" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">deleted_at != NULL</text>
-  <text x="534" y="234" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Khôi phục &lt;= 30 ngày</text>
+  <text x="534" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">deleted_at != NULL</text>
+  <text x="534" y="234" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Khôi phục &lt;= 30 ngày</text>
   <line x1="215" y1="185" x2="295" y2="185" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="213" y="163" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="233.0" y="163" width="44" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="255" y="175" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Khóa</text>
   <line x1="295" y1="218" x2="215" y2="218" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="213" y="223" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="232.25" y="223" width="45.5" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="255" y="235" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Mở khóa</text>
   <line x1="440" y1="200" x2="520" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="438" y="176" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="457.25" y="176" width="45.5" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="480" y="188" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Xóa mềm</text>
   <path d="M 597 235 Q 370 310 142 235" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
   <text x="370" y="295" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#15803D">Khôi phục (/restore trong 30 ngày)</text>
@@ -52,91 +49,92 @@
   <rect x="760" y="165" width="125" height="70" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
   <text x="822.5" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">draft</text>
   <line x1="772" y1="199" x2="873" y2="199" stroke="#64748B" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="774" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Nháp (chỉ Post)</text>
+  <text x="774" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Nháp (chỉ Post)</text>
   <rect x="920" y="165" width="145" height="70" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
   <text x="992.5" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">published / visible</text>
   <line x1="932" y1="199" x2="1053" y2="199" stroke="#16A34A" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="934" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Hiển thị công khai</text>
+  <text x="934" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Hiển thị công khai</text>
   <rect x="1100" y="165" width="130" height="70" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
   <text x="1165.0" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">hidden</text>
   <line x1="1112" y1="199" x2="1218" y2="199" stroke="#D97706" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="1114" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Admin ẩn + lý do</text>
+  <text x="1114" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Admin ẩn + lý do</text>
   <rect x="1260" y="165" width="120" height="70" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
   <text x="1320.0" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">deleted</text>
   <line x1="1272" y1="199" x2="1368" y2="199" stroke="#DC2626" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="1274" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Soft delete</text>
+  <text x="1274" y="217" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Soft delete</text>
   <line x1="885" y1="200" x2="920" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="1065" y1="185" x2="1100" y2="185" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="1100" y1="218" x2="1065" y2="218" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="1230" y1="200" x2="1260" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="40" y="360" width="660" height="230" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="58" y="384" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">3. AssetItem (ck_asset_items_active_rights &amp; deleted_inactive)</text>
-  <rect x="60" y="425" width="180" height="78" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-  <text x="150.0" y="449" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Pending / Inactive</text>
-  <line x1="72" y1="459" x2="228" y2="459" stroke="#D97706" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="74" y="477" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">active=false</text>
-  <text x="74" y="494" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">review != approved</text>
-  <rect x="280" y="425" width="185" height="78" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
-  <text x="372.5" y="449" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Active (Approved)</text>
-  <line x1="292" y1="459" x2="453" y2="459" stroke="#16A34A" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="294" y="477" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">active=true</text>
-  <text x="294" y="494" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">review=&#x27;approved&#x27;</text>
-  <rect x="505" y="425" width="180" height="78" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
-  <text x="595.0" y="449" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Deleted (Tombstone)</text>
-  <line x1="517" y1="459" x2="673" y2="459" stroke="#DC2626" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="519" y="477" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">deleted_at != NULL</text>
-  <text x="519" y="494" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">active=false (giữ đồ)</text>
-  <line x1="240" y1="448" x2="280" y2="448" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="218" y="424" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
-  <text x="260" y="436" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Duyệt</text>
-  <line x1="280" y1="480" x2="240" y2="480" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="218" y="486" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
-  <text x="260" y="498" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Tắt</text>
-  <line x1="465" y1="464" x2="505" y2="464" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="443" y="440" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
-  <text x="485" y="452" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Xóa</text>
-  <path d="M 595 503 Q 372 570 150 503" fill="none" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
-  <text x="372" y="555" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0E7490">Khôi phục Tombstone (deleted_at = NULL, active = false)</text>
-  <rect x="740" y="360" width="660" height="230" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="40" y="360" width="660" height="235" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="58" y="384" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">3. AssetItem (pending/rejected -&gt; active &lt;-&gt; archived -&gt; Tombstone)</text>
+  <rect x="52" y="420" width="138" height="78" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="121.0" y="444" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">pending</text>
+  <line x1="64" y1="454" x2="178" y2="454" stroke="#64748B" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="66" y="472" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">active=false</text>
+  <text x="66" y="489" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">reject -&gt; rejected</text>
+  <rect x="218" y="420" width="142" height="78" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+  <text x="289.0" y="444" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">active</text>
+  <line x1="230" y1="454" x2="348" y2="454" stroke="#16A34A" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="232" y="472" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">active=true</text>
+  <text x="232" y="489" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">review=&#x27;approved&#x27;</text>
+  <rect x="392" y="420" width="142" height="78" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="463.0" y="444" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">archived</text>
+  <line x1="404" y1="454" x2="522" y2="454" stroke="#D97706" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="406" y="472" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">active=false</text>
+  <text x="406" y="489" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">deleted_at=NULL</text>
+  <rect x="556" y="420" width="132" height="78" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="622.0" y="444" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Tombstone</text>
+  <line x1="568" y1="454" x2="676" y2="454" stroke="#DC2626" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="570" y="472" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">deleted_at!=NULL</text>
+  <text x="570" y="489" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">KHÔNG khôi phục</text>
+  <line x1="190" y1="459" x2="218" y2="459" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="360" y1="444" x2="392" y2="444" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="392" y1="476" x2="360" y2="476" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="534" y1="459" x2="556" y2="459" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="376" y="522" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0E7490">archive &lt;-&gt; restore (action=approve) · DELETE chỉ từ archived (Founder, bất khả hồi phục)</text>
+  <text x="376" y="542" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Tombstone giữ khóa ngoại cho case_opens, inventory_grants &amp; user_inventory đã cấp</text>
+  <rect x="740" y="360" width="660" height="235" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
   <text x="758" y="384" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">4. SubscriptionOrder (ck_subscription_orders_status)</text>
   <rect x="760" y="445" width="155" height="78" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
   <text x="837.5" y="469" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">pending</text>
   <line x1="772" y1="479" x2="903" y2="479" stroke="#0891B2" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="774" y="497" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Hạn 1 giờ (Sandbox)</text>
-  <text x="774" y="514" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Khóa User khi tạo</text>
-  <rect x="1000" y="395" width="170" height="62" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
-  <text x="1085.0" y="419" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">success</text>
-  <line x1="1012" y1="429" x2="1158" y2="429" stroke="#16A34A" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="1014" y="447" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Cộng hạn gói 1 lần</text>
+  <text x="774" y="497" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Hạn 1 giờ (Sandbox)</text>
+  <text x="774" y="514" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Khóa User khi tạo</text>
+  <rect x="1000" y="386" width="170" height="76" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+  <text x="1085.0" y="410" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">success</text>
+  <line x1="1012" y1="420" x2="1158" y2="420" stroke="#16A34A" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1014" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">PayPal COMPLETED -&gt;</text>
+  <text x="1014" y="455" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">completed_at (cộng 1 lần)</text>
   <rect x="1210" y="395" width="170" height="62" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
   <text x="1295.0" y="419" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">failed</text>
   <line x1="1222" y1="429" x2="1368" y2="429" stroke="#DC2626" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="1224" y="447" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Lỗi đối soát Sandbox</text>
+  <text x="1224" y="447" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Lỗi đối soát Sandbox</text>
   <rect x="1000" y="500" width="170" height="62" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
   <text x="1085.0" y="524" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">cancelled</text>
   <line x1="1012" y1="534" x2="1158" y2="534" stroke="#64748B" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="1014" y="552" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Người dùng hủy</text>
+  <text x="1014" y="552" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Người dùng hủy</text>
   <rect x="1210" y="500" width="170" height="62" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
   <text x="1295.0" y="524" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">expired</text>
   <line x1="1222" y1="534" x2="1368" y2="534" stroke="#D97706" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="1224" y="552" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Quá hạn 1 giờ</text>
-  <line x1="915" y1="465" x2="1000" y2="426" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1224" y="552" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">Quá hạn 1 giờ</text>
+  <line x1="915" y1="462" x2="1000" y2="424" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="915" y1="502" x2="1000" y2="531" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
   <polyline points="915,478 1190,478 1190,426 1210,426" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
   <polyline points="915,490 1190,490 1190,531 1210,531" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
   <rect x="40" y="625" width="1360" height="150" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
   <text x="720.0" y="649" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Tóm tắt nguyên tắc bảo vệ vòng đời thực thể</text>
   <line x1="52" y1="659" x2="1388" y2="659" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1"/>
-  <text x="54" y="677" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• Mọi chuyển đổi trạng thái nhạy cảm (User locked/deleted, Post hidden/deleted, AssetItem tombstone, SubscriptionOrder success) đều được kiểm soát tại backend service trong transaction.</text>
-  <text x="54" y="694" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• Các ràng buộc CHECK tại PostgreSQL đảm bảo đồng bộ giữa status=&#x27;deleted&#x27; và deleted_at IS NOT NULL, cũng như active=true chỉ khi review_status=&#x27;approved&#x27;.</text>
+  <text x="54" y="677" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">• Phân biệt rõ Archive và Permanent-Delete của AssetItem: chỉ trạng thái archived (deleted_at IS NULL) mới có thể restore; một khi Founder xóa vĩnh viễn (deleted_at IS NOT NULL), bản ghi trở thành Tombstone bất biến.</text>
+  <text x="54" y="694" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.3" fill="#334155">• SubscriptionOrder lưu status=&#x27;success&#x27; (kèm completed_at) sau khi xác minh giao dịch Sandbox (ví dụ PayPal status=&#x27;COMPLETED&#x27;), kích hoạt UserSubscription (status=&#x27;active&#x27;).</text>
   <rect x="24" y="806" width="1392" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
   <text x="40" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">Chú giải:</text>
   <rect x="110" y="817" width="16" height="16" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
-  <text x="132" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Trạng thái hoạt động / Thành công</text>
-  <rect x="383.6" y="817" width="16" height="16" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
-  <text x="405.6" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Tạm khóa / Chờ / Hết hạn</text>
-  <rect x="592.4000000000001" y="817" width="16" height="16" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
-  <text x="614.4000000000001" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Xóa mềm / Thất bại</text>
-  <rect x="758.0000000000001" y="817" width="16" height="16" rx="4" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
-  <text x="780.0000000000001" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Đang chờ xử lý</text>
+  <text x="132" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Hoạt động / Thành công</text>
+  <rect x="304.4" y="817" width="16" height="16" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="326.4" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Tạm khóa / Archived / Hết hạn</text>
+  <rect x="549.2" y="817" width="16" height="16" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="571.2" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Xóa mềm / Tombstone / Thất bại</text>
+  <rect x="801.2" y="817" width="16" height="16" rx="4" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
+  <text x="823.2" y="829" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Đang chờ xử lý</text>
 </svg>

@@ -6,17 +6,14 @@
     <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
     </marker>
-    <marker id="arrow-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#475569" stroke-width="1.5"/>
-    </marker>
-    <marker id="diamond" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
-      <path d="M 1 6 L 6 2 L 11 6 L 6 10 z" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
     </marker>
   </defs>
   <rect x="0" y="0" width="1360" height="820" fill="#FFFFFF"/>
   <rect x="24" y="20" width="1312" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
   <text x="44" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1E1B4B">AuraMeme — Use Case Diagram: Authenticated User</text>
-  <text x="44" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Toàn bộ nghiệp vụ Blog, Social, Thông báo, Hồ sơ, Aura, Bảo Khố và Premium Sandbox</text>
+  <text x="44" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Toàn bộ nghiệp vụ Blog, Reply 1 cấp, Reactions, Thông báo, Hồ sơ, Aura, Bảo Khố &amp; Premium Sandbox</text>
   <rect x="1090" y="34" width="226" height="32" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
   <text x="1203" y="55" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#5B21B6">UML 2.5 · User</text>
 
@@ -44,41 +41,41 @@
   <text x="1230" y="595" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E1B4B">SMTP Email</text>
   <text x="1230" y="611" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">&lt;&lt;External Actor&gt;&gt;</text>
   <ellipse cx="450" cy="175" rx="155" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="450" y="173" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Quản lý Hồ sơ &amp; Đổi mật khẩu</text>
-  <text x="450" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">display_name, birth_year, address, phone</text>
+  <text x="450" y="173" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Quản lý Hồ sơ &amp; Đổi mật khẩu</text>
+  <text x="450" y="189" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">display_name, birth_year, address, phone</text>
   <ellipse cx="450" cy="245" rx="155" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="450" y="243" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Đăng / Sửa / Xóa Bài viết</text>
-  <text x="450" y="259" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Kèm ảnh tối đa 1 file</text>
+  <text x="450" y="243" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Đăng / Sửa / Xóa Bài viết</text>
+  <text x="450" y="259" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">Kèm tối đa 1 MediaUpload</text>
   <ellipse cx="450" cy="315" rx="155" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="450" y="313" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Bình luận, Reply &amp; Reaction</text>
-  <text x="450" y="329" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">6 Meme Reactions · Bookmark</text>
+  <text x="450" y="313" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Bình luận, Reply 1 cấp &amp; Reaction</text>
+  <text x="450" y="329" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">6 Default + Meme Reaction · Bookmark</text>
   <ellipse cx="450" cy="385" rx="155" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="450" y="383" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Follow &amp; Hộp thư Thông báo</text>
-  <text x="450" y="399" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Đọc / Đánh dấu / Xóa</text>
+  <text x="450" y="383" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Follow &amp; Hộp thư Thông báo</text>
+  <text x="450" y="399" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">POST/DELETE follow · Notifications</text>
   <ellipse cx="450" cy="455" rx="155" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="450" y="453" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Điểm danh hằng ngày</text>
-  <text x="450" y="469" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">+15 Aura gốc (07:00 VN)</text>
+  <text x="450" y="453" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Điểm danh hằng ngày</text>
+  <text x="450" y="469" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">POST /aura/check-in (+15 XP)</text>
   <ellipse cx="450" cy="525" rx="155" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="450" y="523" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Mở Bảo Khố &amp; Trang bị</text>
-  <text x="450" y="539" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">2 rương · +2 EXP · Avatar/BG</text>
+  <text x="450" y="523" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Mở Bảo Khố &amp; Trang bị</text>
+  <text x="450" y="539" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">POST /vault/cases/{case_id}/open</text>
   <ellipse cx="450" cy="595" rx="155" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="450" y="593" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Gửi Liên hệ tới Admin</text>
-  <text x="450" y="609" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">/contact</text>
+  <text x="450" y="593" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Gửi Liên hệ tới Admin</text>
+  <text x="450" y="609" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">POST /api/v1/contact</text>
   <ellipse cx="450" cy="670" rx="155" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="450" y="668" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Nâng cấp Premium Sandbox</text>
-  <text x="450" y="684" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Aura Plus / Aura Prime</text>
+  <text x="450" y="668" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Nâng cấp Premium Sandbox</text>
+  <text x="450" y="684" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">Plus / Prime (multipliers_enabled=False)</text>
   <ellipse cx="850" cy="245" rx="145" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="850" y="243" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Upload &amp; Xác thực Ảnh</text>
-  <text x="850" y="259" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">POST /media (&lt;=5MiB)</text>
+  <text x="850" y="243" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Upload &amp; Xác thực Ảnh</text>
+  <text x="850" y="259" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">POST /media (&lt;=5MiB)</text>
   <ellipse cx="850" cy="495" rx="145" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="850" y="493" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Ghi nhận EXP &amp; Cảnh giới</text>
-  <text x="850" y="509" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Social/Vault daily cap</text>
+  <text x="850" y="493" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Ghi nhận EXP &amp; Cảnh giới</text>
+  <text x="850" y="509" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">GET /aura/progress (base_xp)</text>
   <ellipse cx="850" cy="635" rx="145" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="850" y="633" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Đối soát Thanh toán Sandbox</text>
-  <text x="850" y="649" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">PayPal/VNPay -&gt; Cộng hạn</text>
+  <text x="850" y="633" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Đối soát Sandbox -&gt; success</text>
+  <text x="850" y="649" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">PayPal COMPLETED -&gt; status=success</text>
   <ellipse cx="850" cy="705" rx="145" ry="28" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="850" y="703" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Xuất / Gửi Biên lai PDF A4</text>
-  <text x="850" y="719" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">History &amp; Email attachment</text>
+  <text x="850" y="703" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Tạo / Gửi Biên lai PDF A4</text>
+  <text x="850" y="719" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">Client PDF &amp; Email ReportLab</text>
   <line x1="142" y1="410" x2="295" y2="175" stroke="#475569" stroke-width="1.4"/>
   <line x1="142" y1="410" x2="295" y2="245" stroke="#475569" stroke-width="1.4"/>
   <line x1="142" y1="410" x2="295" y2="315" stroke="#475569" stroke-width="1.4"/>
@@ -88,19 +85,19 @@
   <line x1="142" y1="410" x2="295" y2="595" stroke="#475569" stroke-width="1.4"/>
   <line x1="142" y1="410" x2="295" y2="670" stroke="#475569" stroke-width="1.4"/>
   <line x1="705" y1="245" x2="605" y2="245" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <rect x="613" y="218" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="622.5" y="218" width="65.0" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="655" y="230" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;extend&gt;&gt;</text>
   <line x1="605" y1="455" x2="705" y2="488" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <rect x="613" y="446" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="619.25" y="446" width="71.5" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="655" y="458" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
   <line x1="605" y1="525" x2="705" y2="502" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <rect x="613" y="513" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="619.25" y="513" width="71.5" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="655" y="525" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
   <line x1="605" y1="665" x2="705" y2="640" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <rect x="613" y="628" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="619.25" y="628" width="71.5" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="655" y="640" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
   <line x1="705" y1="705" x2="605" y2="680" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <rect x="613" y="690" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="622.5" y="690" width="65.0" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="655" y="702" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;extend&gt;&gt;</text>
   <line x1="995" y1="635" x2="1195" y2="320" stroke="#475569" stroke-width="1.4"/>
   <line x1="995" y1="705" x2="1195" y2="550" stroke="#475569" stroke-width="1.4"/>

@@ -2,11 +2,14 @@
 
 **Cơ sở kiểm chứng:** PostgreSQL 17 cô lập chạy Alembic từ base tới `0021_comment_replies (head)`, đối chiếu 1:1 với `backend/app/models.py` (37 bảng ORM + `alembic_version` = 38 bảng vật lý).
 
-**Sơ đồ ERD đính kèm:**
-- ERD Tổng quan & Liên phân hệ: [`03-database.svg`](./03-database.svg) · [PNG](./03-database.png) · [PDF](./03-database.pdf)
+**Sơ đồ ERD & Nguồn chuẩn:**
+- ERD Tổng quan & Liên phân hệ (Canonical `.svg` chỉnh sửa bằng Inkscape/Figma/VS Code): [`03-database.svg`](./03-database.svg) · [PNG](./03-database.png) · [PDF](./03-database.pdf)
 - Schema chuẩn hóa: [`03-database.dbml`](./03-database.dbml)
 
-> **Ghi chú đối soát:** Bảy bảng thiết kế tương lai từng xuất hiện trong DBML cũ (`asset_generator_stats`, `generator_claims`, `generator_slots`, `membership_plans`, `payment_events`, `subscription_entitlements`, `user_reports`) **không tồn tại** trong migration hay ORM hiện hành và đã được loại bỏ khỏi schema as-built.
+> **Ghi chú đối soát As-Built:**
+> 1. Bảy bảng thiết kế tương lai từng xuất hiện trong DBML cũ (`asset_generator_stats`, `generator_claims`, `generator_slots`, `membership_plans`, `payment_events`, `subscription_entitlements`, `user_reports`) **không tồn tại** trong migration hay ORM hiện hành và đã được loại bỏ.
+> 2. Bảng `wallets` và `wallet_transactions` tồn tại trong schema PostgreSQL/ORM nhưng tại runtime MVP V1, Điểm danh và Bảo Khố hoạt động miễn phí (không tiêu/cấp Khí Vận).
+> 3. Bảng `aura_ledger` có sẵn cột `bonus_xp`, `tier_at_event`, `multiplier_at_event`, nhưng chính sách runtime `aura_v1.py` hiện đặt `multipliers_enabled = False` (`bonus_xp = 0`, `multiplier_at_event = 1`).
 
 ## 1. Tổng quan Phân hệ & Đối tượng CSDL
 

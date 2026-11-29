@@ -35,7 +35,7 @@
   <text x="494" y="274" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">  - pytest -m &#x27;not integration&#x27; (579 passed)</text>
   <text x="494" y="291" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">  - node --test tests/*.test.mjs (104 passed)</text>
   <rect x="920" y="120" width="400" height="510" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-  <text x="1120.0" y="144" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">3. Isolated Docker Verification</text>
+  <text x="1120.0" y="144" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">3. Isolated Schema Verification</text>
   <line x1="932" y1="154" x2="1308" y2="154" stroke="#D97706" stroke-opacity="0.3"/>
   <text x="934" y="172" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• Chỉ dùng PostgreSQL 17 container cô lập</text>
   <text x="934" y="189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">  khi kiểm chứng migration &amp; schema:</text>

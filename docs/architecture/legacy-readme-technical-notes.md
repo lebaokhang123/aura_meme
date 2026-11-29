@@ -18,7 +18,7 @@ Tài liệu này lưu trữ toàn bộ các ghi chú kỹ thuật nội bộ, ch
 - React 19, JavaScript/JSX, Vite 7; 14 màn hình Guest/User/Auth trên 8 route.
 - Giao diện Responsive, hỗ trợ Dark/Light mode, đa ngôn ngữ VI/EN; Header/Footer dùng chung.
 - Home/Explore: Danh mục (category), tìm kiếm (search), bộ lọc New/Hot; số lượng bài viết đếm theo cơ sở dữ liệu thực tế.
-- Tương tác API thực: Feed, phân trang, tạo/chỉnh sửa/xóa bài đăng, tải lên ảnh PNG/JPEG/GIF/WebP, 6 loại biểu cảm (reactions) bài viết và bình luận, emoji, cùng hệ thống kiểm duyệt bài viết có phân quyền RBAC và ghi nhật ký kiểm toán (Admin Audit Log).
+- Tương tác API thực: Feed, phân trang, tạo/chỉnh sửa/xóa bài đăng, tải lên ảnh PNG/JPEG/GIF/WebP, 6 reaction mặc định (`like`, `love`, `laugh`, `fire`, `sad`, `angry`) cùng Meme Reaction từ vật phẩm sở hữu trên bài viết và bình luận (hỗ trợ reply 1 cấp), hệ thống kiểm duyệt có phân quyền RBAC và ghi nhật ký kiểm toán (`AdminAuditLog`).
 - Xác thực (Auth): Cookie HttpOnly và cơ chế chống giả mạo CSRF; danh tính và quyền hạn người dùng được xác thực từ máy chủ qua endpoint `/users/me`.
 
 ---

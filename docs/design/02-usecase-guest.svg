@@ -6,11 +6,8 @@
     <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
     </marker>
-    <marker id="arrow-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#475569" stroke-width="1.5"/>
-    </marker>
-    <marker id="diamond" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
-      <path d="M 1 6 L 6 2 L 11 6 L 6 10 z" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
     </marker>
   </defs>
   <rect x="0" y="0" width="1320" height="760" fill="#FFFFFF"/>
@@ -44,29 +41,29 @@
   <text x="1180" y="545" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E1B4B">SMTP Email</text>
   <text x="1180" y="561" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">&lt;&lt;External Actor&gt;&gt;</text>
   <ellipse cx="460" cy="185" rx="145" ry="30" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="460" y="183" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Xem danh sách &amp; chi tiết bài</text>
-  <text x="460" y="199" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Home / Explore / PostDetail</text>
+  <text x="460" y="183" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Xem danh sách &amp; chi tiết bài</text>
+  <text x="460" y="199" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">Home / Explore / PostDetail</text>
   <ellipse cx="460" cy="265" rx="145" ry="30" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="460" y="263" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Tìm kiếm &amp; Lọc danh mục</text>
-  <text x="460" y="279" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Tiêu đề, nội dung, sort, phân trang</text>
+  <text x="460" y="263" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Tìm kiếm &amp; Lọc danh mục</text>
+  <text x="460" y="279" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">Tiêu đề, nội dung, sort, page</text>
   <ellipse cx="460" cy="345" rx="145" ry="30" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="460" y="343" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Xem hồ sơ công khai</text>
-  <text x="460" y="359" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Profile, Heatmap 53 tuần</text>
+  <text x="460" y="343" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Xem hồ sơ công khai</text>
+  <text x="460" y="359" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">Profile, Heatmap 53 tuần</text>
   <ellipse cx="460" cy="430" rx="145" ry="30" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="460" y="428" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Đăng nhập tài khoản</text>
-  <text x="460" y="444" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Argon2id + am_session</text>
+  <text x="460" y="428" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Đăng nhập tài khoản</text>
+  <text x="460" y="444" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">Argon2id + AuthSession</text>
   <ellipse cx="460" cy="520" rx="145" ry="30" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="460" y="518" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Đăng ký tài khoản</text>
-  <text x="460" y="534" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Tạo User + Profile + Role USER</text>
+  <text x="460" y="518" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Đăng ký tài khoản</text>
+  <text x="460" y="534" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">Lưu AccountVerification</text>
   <ellipse cx="460" cy="610" rx="145" ry="30" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="460" y="608" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Quên / Đặt lại mật khẩu</text>
-  <text x="460" y="624" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Token email một lần</text>
+  <text x="460" y="608" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Quên / Đặt lại mật khẩu</text>
+  <text x="460" y="624" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">PasswordResetToken qua email</text>
   <ellipse cx="820" cy="430" rx="145" ry="30" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="820" y="428" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Đăng nhập Google OAuth</text>
-  <text x="820" y="444" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">GIS ID Token JWT</text>
+  <text x="820" y="428" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Đăng nhập Google OAuth</text>
+  <text x="820" y="444" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">POST /auth/google/login</text>
   <ellipse cx="820" cy="520" rx="145" ry="30" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
-  <text x="820" y="518" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Xác minh Email</text>
-  <text x="820" y="534" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Token 32-byte kích hoạt</text>
+  <text x="820" y="518" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0F172A">Xác minh Email kích hoạt</text>
+  <text x="820" y="534" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" fill="#475569">verify-email -&gt; tạo User</text>
   <line x1="150" y1="380" x2="315" y2="185" stroke="#475569" stroke-width="1.4"/>
   <line x1="150" y1="380" x2="315" y2="265" stroke="#475569" stroke-width="1.4"/>
   <line x1="150" y1="380" x2="315" y2="345" stroke="#475569" stroke-width="1.4"/>
@@ -74,10 +71,10 @@
   <line x1="150" y1="380" x2="315" y2="520" stroke="#475569" stroke-width="1.4"/>
   <line x1="150" y1="380" x2="315" y2="610" stroke="#475569" stroke-width="1.4"/>
   <line x1="675" y1="430" x2="605" y2="430" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <rect x="598" y="403" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="607.5" y="403" width="65.0" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="640" y="415" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;extend&gt;&gt;</text>
   <line x1="605" y1="520" x2="675" y2="520" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <rect x="598" y="493" width="84" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="604.25" y="493" width="71.5" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
   <text x="640" y="505" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
   <line x1="965" y1="430" x2="1145" y2="270" stroke="#475569" stroke-width="1.4"/>
   <line x1="965" y1="520" x2="1145" y2="490" stroke="#475569" stroke-width="1.4"/>
