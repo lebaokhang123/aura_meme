@@ -7635,8 +7635,7 @@ paths:
       tags:
       - Premium Sandbox
       summary: List Subscription Orders
-      description: List subscription orders for the current user with pagination,
-        optional status filter, and order_code search.
+      description: List subscription orders for the current user with pagination, optional status filter, and order_code search.
       operationId: listSubscriptionOrders
       security:
       - sessionCookie: []
@@ -7729,8 +7728,7 @@ paths:
       tags:
       - Premium Sandbox
       summary: Init Paypal Order
-      description: Authoritative PayPal order initialization when user starts PayPal
-        payment at checkout.
+      description: Authoritative PayPal order initialization when user starts PayPal payment at checkout.
       operationId: initPaypalOrder
       security:
       - sessionCookie: []
@@ -7806,8 +7804,7 @@ paths:
       tags:
       - Premium Sandbox
       summary: List Successful Orders
-      description: Retrieve up to 10 most recent successful orders of the authenticated
-        user for receipt summary.
+      description: Retrieve up to 10 most recent successful orders of the authenticated user for receipt summary.
       operationId: listSuccessfulOrders
       security:
       - sessionCookie: []
@@ -8116,8 +8113,7 @@ paths:
       description: 'Handle VNPAY browser return callback.
 
 
-        IMPORTANT: This endpoint strictly performs signature verification and user
-        redirection.
+        IMPORTANT: This endpoint strictly performs signature verification and user redirection.
 
         It DOES NOT mutate order status, and DOES NOT grant subscription entitlements.
 
@@ -8152,8 +8148,7 @@ paths:
       tags:
       - Premium Sandbox
       summary: Handle Paypal Webhook
-      description: Handle PayPal webhook events (e.g. PAYMENT.CAPTURE.COMPLETED) with
-        strict fail-closed security.
+      description: Handle PayPal webhook events (e.g. PAYMENT.CAPTURE.COMPLETED) with strict fail-closed security.
       operationId: handlePaypalWebhook
       responses:
         '200':
