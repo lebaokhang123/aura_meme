@@ -327,4 +327,6 @@ CLI dry-run tách các mục đã có, có thể cấp và bị chặn. Execute 
   4. **Chinh sach kiem thu Workspace vs Release Archive:**
      - **Workspace / CI (`pytest -m "not integration" -q`):** Chay day du bao gom `tests/test_launcher.py` (yeu cau `run.bat` trong workspace phat trien, khong che giau loi neu thieu `run.bat`).
      - **Distribution / Release Archive (`pytest -m "not integration" --ignore=tests/test_launcher.py -q`):** Bo qua `tests/test_launcher.py` khi chay tu source archive vi `run.bat` duoc loai tru chu dich qua `.gitattributes` `export-ignore`.
-  5. **Learning Check:** `PENDING OWNER`.
+  5. **Tai lieu gioi thieu cong khai (`README.md`, `README.vi.md`, `docs/showcase/hero.webp`):**
+     - `README.md` (English mac dinh) va `README.vi.md` (Tieng Viet tuong duong) theo bo cuc 5 phan, kem `docs/showcase/hero.webp` (anh quang ba tu screenshot demo local) va huong dan cai dat thu cong qua `-x target=qa` tren `aurameme_qa`.
+  6. **Learning Check:** `PENDING OWNER`.
