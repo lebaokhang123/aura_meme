@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080">
+  <rect x="0" y="0" width="1600" height="1080" fill="#FFFFFF"/>
+  <rect x="24" y="20" width="1552" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="44" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1E1B4B">AuraMeme — As-Built Entity Relationship Overview (37 Business Tables)</text>
+  <text x="44" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Kiểm chứng 1:1 trên PostgreSQL 17 (Alembic 0021_comment_replies) · Loại trừ alembic_version &amp; 7 bảng tương lai chưa triển khai</text>
+  <rect x="1310" y="34" width="246" height="32" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1433" y="55" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#5B21B6">PostgreSQL 17 · Verified</text>
+
+  <rect x="36" y="108" width="495" height="425" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="52" y="134" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">01. Account, Auth &amp; Identity (8 bảng)</text>
+  <line x1="48" y1="144" x2="519" y2="144" stroke="#7C3AED" stroke-opacity="0.3"/>
+  <rect x="54" y="156" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="62" y="174" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">users</text>
+  <text x="62" y="190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="62" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, username, email (+4 cols)</text>
+  <rect x="289.5" y="156" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="297.5" y="174" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">profiles</text>
+  <text x="297.5" y="190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: user_id</text>
+  <text x="297.5" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">user_id, display_name, birth_year (+</text>
+  <rect x="54" y="238" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="62" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">roles</text>
+  <text x="62" y="272" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="62" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, code, description</text>
+  <rect x="289.5" y="238" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="297.5" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">user_roles</text>
+  <text x="297.5" y="272" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: user_id, role_id</text>
+  <text x="297.5" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">user_id, role_id, granted_at</text>
+  <rect x="54" y="320" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="62" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">auth_sessions</text>
+  <text x="62" y="354" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="62" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, token_hash (+2 cols)</text>
+  <rect x="289.5" y="320" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="297.5" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">account_verifications</text>
+  <text x="297.5" y="354" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="297.5" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, email, username (+5 cols)</text>
+  <rect x="54" y="402" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="62" y="420" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">password_reset_tokens</text>
+  <text x="62" y="436" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="62" y="452" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, token_hash (+2 cols)</text>
+  <rect x="289.5" y="402" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="297.5" y="420" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">user_oauth_identities</text>
+  <text x="297.5" y="436" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="297.5" y="452" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, provider (+4 cols)</text>
+  <rect x="552" y="108" width="495" height="425" rx="12" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  <text x="568" y="134" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">02. Blog, Media, Social &amp; Contact (9 bảng)</text>
+  <line x1="564" y1="144" x2="1035" y2="144" stroke="#0891B2" stroke-opacity="0.3"/>
+  <rect x="570" y="156" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="578" y="174" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">categories</text>
+  <text x="578" y="190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="578" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, slug, name (+2 cols)</text>
+  <rect x="805.5" y="156" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="813.5" y="174" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">media_uploads</text>
+  <text x="813.5" y="190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="813.5" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, owner_id, object_key (+4 cols)</text>
+  <rect x="570" y="238" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="578" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">posts</text>
+  <text x="578" y="272" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="578" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, author_id, category_id (+6 cols)</text>
+  <rect x="805.5" y="238" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="813.5" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">comments</text>
+  <text x="813.5" y="272" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="813.5" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, post_id, author_id (+7 cols)</text>
+  <rect x="570" y="320" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="578" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">post_reactions</text>
+  <text x="578" y="354" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: post_id, user_id</text>
+  <text x="578" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">post_id, user_id, reaction_type (+2 </text>
+  <rect x="805.5" y="320" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="813.5" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">comment_reactions</text>
+  <text x="813.5" y="354" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: comment_id, user_id</text>
+  <text x="813.5" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">comment_id, user_id, reaction_type (</text>
+  <rect x="570" y="402" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="578" y="420" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">post_bookmarks</text>
+  <text x="578" y="436" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: post_id, user_id</text>
+  <text x="578" y="452" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">post_id, user_id, created_at</text>
+  <rect x="805.5" y="402" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="813.5" y="420" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">user_follows</text>
+  <text x="813.5" y="436" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: follower_id, followee_id</text>
+  <text x="813.5" y="452" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">follower_id, followee_id, created_at</text>
+  <rect x="570" y="484" width="223.5" height="72" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="578" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">contact_messages</text>
+  <text x="578" y="518" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="578" y="534" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, name (+5 cols)</text>
+  <rect x="1068" y="108" width="495" height="200" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="1084" y="134" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">03. Notifications (1 bảng)</text>
+  <line x1="1080" y1="144" x2="1551" y2="144" stroke="#64748B" stroke-opacity="0.3"/>
+  <rect x="1086" y="156" width="223.5" height="82" rx="7" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+  <text x="1094" y="174" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">notifications</text>
+  <text x="1094" y="190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="1094" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, recipient_user_id, actor_user_id</text>
+  <text x="1094" y="222" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 2 · CHECK: 2 · Cols: 10</text>
+  <rect x="1068" y="328" width="495" height="205" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="1084" y="354" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">06. Premium Sandbox &amp; Audit (3 bảng)</text>
+  <line x1="1080" y1="364" x2="1551" y2="364" stroke="#D97706" stroke-opacity="0.3"/>
+  <rect x="1086" y="376" width="223.5" height="82" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+  <text x="1094" y="394" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">subscription_orders</text>
+  <text x="1094" y="410" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="1094" y="426" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, order_code, user_id (+13 cols)</text>
+  <text x="1094" y="442" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 1 · CHECK: 3 · Cols: 17</text>
+  <rect x="1321.5" y="376" width="223.5" height="82" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+  <text x="1329.5" y="394" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">user_subscriptions</text>
+  <text x="1329.5" y="410" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="1329.5" y="426" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, tier (+5 cols)</text>
+  <text x="1329.5" y="442" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 2 · CHECK: 2 · Cols: 9</text>
+  <rect x="1086" y="468" width="223.5" height="82" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+  <text x="1094" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">admin_audit_logs</text>
+  <text x="1094" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="1094" y="518" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, actor_id, action (+4 cols)</text>
+  <text x="1094" y="534" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 1 · CHECK: 2 · Cols: 8</text>
+  <rect x="36" y="555" width="750" height="415" rx="12" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  <text x="52" y="581" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">04. Aura, Progression, Check-in &amp; Wallet (7 bảng)</text>
+  <line x1="48" y1="591" x2="774" y2="591" stroke="#0891B2" stroke-opacity="0.3"/>
+  <rect x="54" y="603" width="230.0" height="108" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="62" y="621" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">reward_policy_versions</text>
+  <text x="62" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="62" y="653" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, version, config_json (+3 cols)</text>
+  <text x="62" y="669" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 1 · CHECK: 3 · Cols: 7</text>
+  <rect x="296.0" y="603" width="230.0" height="108" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="304.0" y="621" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">user_progress</text>
+  <text x="304.0" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: user_id</text>
+  <text x="304.0" y="653" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">user_id, aura_xp_earned, aura_xp_bon</text>
+  <text x="304.0" y="669" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 1 · CHECK: 2 · Cols: 9</text>
+  <rect x="538.0" y="603" width="230.0" height="108" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="546.0" y="621" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">aura_ledger</text>
+  <text x="546.0" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="546.0" y="653" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, event_key (+10 cols)</text>
+  <text x="546.0" y="669" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 6 · CHECK: 5 · Cols: 14</text>
+  <rect x="54" y="721" width="230.0" height="108" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="62" y="739" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">daily_checkins</text>
+  <text x="62" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: user_id, effective_day</text>
+  <text x="62" y="771" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">user_id, effective_day, aura_ledger_</text>
+  <text x="62" y="787" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 3 · CHECK: 2 · Cols: 6</text>
+  <rect x="296.0" y="721" width="230.0" height="108" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="304.0" y="739" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">aura_reward_events</text>
+  <text x="304.0" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="304.0" y="771" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, event_key, kind (+5 cols)</text>
+  <text x="304.0" y="787" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 4 · CHECK: 3 · Cols: 9</text>
+  <rect x="538.0" y="721" width="230.0" height="108" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="546.0" y="739" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">wallets</text>
+  <text x="546.0" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: user_id</text>
+  <text x="546.0" y="771" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">user_id, khi_van_balance, updated_at</text>
+  <text x="546.0" y="787" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 1 · CHECK: 1 · Cols: 3</text>
+  <rect x="54" y="839" width="230.0" height="108" rx="7" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="62" y="857" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">wallet_transactions</text>
+  <text x="62" y="873" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="62" y="889" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, event_key (+4 cols)</text>
+  <text x="62" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 3 · CHECK: 4 · Cols: 8</text>
+  <rect x="810" y="555" width="753" height="415" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="826" y="581" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E1B4B">05. Vault, Catalog &amp; Inventory (9 bảng)</text>
+  <line x1="822" y1="591" x2="1551" y2="591" stroke="#7C3AED" stroke-opacity="0.3"/>
+  <rect x="828" y="603" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="836" y="621" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">asset_items</text>
+  <text x="836" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="836" y="653" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, slug, kind (+10 cols)</text>
+  <text x="836" y="669" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 1 · CHECK: 8 · Cols: 14</text>
+  <rect x="1071.0" y="603" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1079.0" y="621" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">case_definitions</text>
+  <text x="1079.0" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="1079.0" y="653" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, slug, label (+4 cols)</text>
+  <text x="1079.0" y="669" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 0 · CHECK: 5 · Cols: 8</text>
+  <rect x="1314.0" y="603" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1322.0" y="621" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">case_loot_tables</text>
+  <text x="1322.0" y="637" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="1322.0" y="653" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, case_id, odds_version (+6 cols)</text>
+  <text x="1322.0" y="669" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 2 · CHECK: 3 · Cols: 10</text>
+  <rect x="828" y="721" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="836" y="739" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">case_loot_rarities</text>
+  <text x="836" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: loot_table_id, rarity</text>
+  <text x="836" y="771" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">loot_table_id, rarity, weight_bps</text>
+  <text x="836" y="787" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 1 · CHECK: 2 · Cols: 3</text>
+  <rect x="1071.0" y="721" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1079.0" y="739" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">case_pool_items</text>
+  <text x="1079.0" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: loot_table_id, asset_id</text>
+  <text x="1079.0" y="771" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">loot_table_id, asset_id, rarity</text>
+  <text x="1079.0" y="787" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 2 · CHECK: 1 · Cols: 4</text>
+  <rect x="1314.0" y="721" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1322.0" y="739" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">case_opens</text>
+  <text x="1322.0" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="1322.0" y="771" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, request_key (+10 cols)</text>
+  <text x="1322.0" y="787" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 4 · CHECK: 6 · Cols: 14</text>
+  <rect x="828" y="839" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="836" y="857" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">inventory_grants</text>
+  <text x="836" y="873" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: id</text>
+  <text x="836" y="889" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">id, user_id, asset_id (+5 cols)</text>
+  <text x="836" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 3 · CHECK: 3 · Cols: 9</text>
+  <rect x="1071.0" y="839" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1079.0" y="857" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">user_inventory</text>
+  <text x="1079.0" y="873" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: user_id, asset_id</text>
+  <text x="1079.0" y="889" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">user_id, asset_id, quantity (+1 cols</text>
+  <text x="1079.0" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 2 · CHECK: 1 · Cols: 5</text>
+  <rect x="1314.0" y="839" width="231.0" height="108" rx="7" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1322.0" y="857" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">user_equipment</text>
+  <text x="1322.0" y="873" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#5B21B6">PK: user_id, slot_kind</text>
+  <text x="1322.0" y="889" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">user_id, slot_kind, asset_id</text>
+  <text x="1322.0" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">FK: 3 · CHECK: 1 · Cols: 4</text>
+  <rect x="24" y="1026" width="1552" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="1049" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Tổng: 37 bảng nghiệp vụ + 1 alembic_version · 6 PL/pgSQL trigger functions · Chi tiết từng cột/FK/Index xem docs/design/03-database.dbml &amp; 03-database-design.md</text>
+</svg>
