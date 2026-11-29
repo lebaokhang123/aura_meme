@@ -6,7 +6,7 @@ Tài liệu này lưu trữ toàn bộ các ghi chú kỹ thuật nội bộ, ch
 
 ## 1. Hotfix & Nghiệm thu Task 1–5
 
-- Gate local Task 1–5 và hotfix thanh toán đã được kiểm chứng trên cây tích hợp `e541138`. Chi tiết phân biệt lượt full, retry, PostgreSQL cô lập và phần PayPal Sandbox tại `docs/tasks/premium-sandbox-task5.md`.
+- Gate local Task 1–5 và hotfix thanh toán đã được kiểm chứng trên cây tích hợp `e541138`. Chi tiết kiến trúc thanh toán và API xem tại [`05-api-design.md`](../api/05-api-design.md) và [`04-architecture-decisions.md`](./04-architecture-decisions.md).
 - Bản nghiệm thu xuất phát từ Task 5 `682d247`. Baseline GitHub `dev` là `eacfa7d`.
 - Kiến trúc: Frontend React 19 / Vite 7 JSX, backend FastAPI modular monolith, cơ sở dữ liệu PostgreSQL.
 - Tính năng: Hộp thư thông báo cá nhân, chính sách VI/EN tại `/privacy.html`, cấp độ và chức danh công khai theo tác giả. Admin quản lý vòng đời thông báo. Premium Sandbox bán gói Plus (5 USD/30 ngày) và Prime (50 USD/365 ngày), không tự gia hạn.

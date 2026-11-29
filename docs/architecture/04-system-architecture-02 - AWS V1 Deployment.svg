@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 760" width="1360" height="760">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1360" height="760" fill="#FFFFFF"/>
+  <rect x="24" y="20" width="1312" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="44" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1E1B4B">AuraMeme — To-Be Container &amp; Hosting Architecture</text>
+  <text x="44" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Thiết kế mục tiêu cho giai đoạn DevOps tiếp theo — CHƯA TRIỂN KHAI TẠI MVP v1.0.0</text>
+  <rect x="1080" y="34" width="236" height="32" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1198" y="55" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#5B21B6">PLANNED / NOT DEPLOYED</text>
+
+  <rect x="40" y="120" width="220" height="140" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="150.0" y="144" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Users / Browser</text>
+  <line x1="52" y1="154" x2="248" y2="154" stroke="#64748B" stroke-opacity="0.3"/>
+  <text x="54" y="172" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">HTTPS (TLS 1.2+)</text>
+  <text x="54" y="189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Public Domain (Planned)</text>
+  <rect x="330" y="120" width="260" height="140" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="460.0" y="144" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Reverse Proxy [PLANNED]</text>
+  <line x1="342" y1="154" x2="578" y2="154" stroke="#D97706" stroke-opacity="0.3"/>
+  <text x="344" y="172" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Nginx / Caddy</text>
+  <text x="344" y="189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Serve React static dist/</text>
+  <text x="344" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Proxy /api -&gt; Backend:8000</text>
+  <rect x="660" y="120" width="310" height="140" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="815.0" y="144" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">App Containers [PLANNED]</text>
+  <line x1="672" y1="154" x2="958" y2="154" stroke="#D97706" stroke-opacity="0.3"/>
+  <text x="674" y="172" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Docker + Docker Compose</text>
+  <text x="674" y="189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Backend: FastAPI + Uvicorn</text>
+  <text x="674" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Image từ Container Registry</text>
+  <rect x="1040" y="120" width="280" height="140" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="1180.0" y="144" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Persistence [PLANNED]</text>
+  <line x1="1052" y1="154" x2="1308" y2="154" stroke="#D97706" stroke-opacity="0.3"/>
+  <text x="1054" y="172" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">PostgreSQL Managed/Volume</text>
+  <text x="1054" y="189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Media Volume / Object Storage</text>
+  <text x="1054" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Automated Backups</text>
+  <line x1="260" y1="190" x2="330" y2="190" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <rect x="272.0" y="172.0" width="46" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="295.0" y="184.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">HTTPS</text>
+  <line x1="590" y1="190" x2="660" y2="190" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <rect x="602.0" y="172.0" width="46" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="625.0" y="184.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">HTTP</text>
+  <line x1="970" y1="190" x2="1040" y2="190" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <rect x="967.6" y="172.0" width="74.8" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="1005.0" y="184.0" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">SQL / Files</text>
+  <rect x="40" y="320" width="1280" height="310" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="680.0" y="344" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Phạm vi To-Be Infrastructure (PLANNED / NOT DEPLOYED — Chưa chốt Cloud Provider)</text>
+  <line x1="52" y1="354" x2="1308" y2="354" stroke="#D97706" stroke-opacity="0.3"/>
+  <text x="54" y="372" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">1. Containerization: Viết Dockerfile cho backend (Python 3.12 + ReportLab/Pillow) &amp; frontend (Node build -&gt; static), kết nối qua docker-compose.yml.</text>
+  <text x="54" y="389" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">2. Container Registry &amp; CD: Đẩy image gắn tag phiên bản (ví dụ v1.0.0) lên Registry và triển khai có kiểm tra /health + rollback.</text>
+  <text x="54" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">3. Reverse Proxy &amp; HTTPS: Bắt buộc HTTPS đầu cuối để kích hoạt cookie HttpOnly + Secure, cấu hình Origin/Referer allowlist chính xác.</text>
+  <text x="54" y="423" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">4. Secrets Management: Nạp DATABASE_URL, SESSION_SECRET, SMTP, Google Client ID, Payment keys từ secret store môi trường đích (không đặt trong image).</text>
+  <text x="54" y="440" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">5. Backup &amp; Monitoring: Sao lưu PostgreSQL định kỳ, kiểm thử restore, theo dõi log truy cập, lỗi 5xx và dung lượng lưu trữ media.</text>
+  <text x="54" y="457" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• CẢNH BÁO TRUNG THỰC: Tất cả thành phần trên hiện ở trạng thái PLANNED / NOT DEPLOYED; chưa triển khai AWS, S3, Terraform hay Hosting thực tế.</text>
+  <rect x="24" y="706" width="1312" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Trạng thái: PLANNED / NOT DEPLOYED. Tài liệu không tuyên bố hạ tầng cloud/Docker đã vận hành tại mốc v1.0.0.</text>
+</svg>
