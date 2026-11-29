@@ -6,7 +6,7 @@ Tài liệu này lưu trữ toàn bộ các ghi chú kỹ thuật nội bộ, ch
 
 ## 1. Hotfix & Nghiệm thu Task 1–5
 
-- Gate local Task 1–5 và hotfix thanh toán đã được kiểm chứng trên cây tích hợp `e541138`. Chi tiết phân biệt lượt full, retry, PostgreSQL cô lập và phần PayPal Sandbox tại `docs/tasks/premium-sandbox-task5.md`.
+- Gate local Task 1–5 và hotfix thanh toán đã được kiểm chứng trên cây tích hợp `e541138`. Chi tiết kiến trúc thanh toán và API xem tại [`05-api-design.md`](../api/05-api-design.md) và [`04-architecture-decisions.md`](./04-architecture-decisions.md).
 - Bản nghiệm thu xuất phát từ Task 5 `682d247`. Baseline GitHub `dev` là `eacfa7d`.
 - Kiến trúc: Frontend React 19 / Vite 7 JSX, backend FastAPI modular monolith, cơ sở dữ liệu PostgreSQL.
 - Tính năng: Hộp thư thông báo cá nhân, chính sách VI/EN tại `/privacy.html`, cấp độ và chức danh công khai theo tác giả. Admin quản lý vòng đời thông báo. Premium Sandbox bán gói Plus (5 USD/30 ngày) và Prime (50 USD/365 ngày), không tự gia hạn.
@@ -18,7 +18,7 @@ Tài liệu này lưu trữ toàn bộ các ghi chú kỹ thuật nội bộ, ch
 - React 19, JavaScript/JSX, Vite 7; 14 màn hình Guest/User/Auth trên 8 route.
 - Giao diện Responsive, hỗ trợ Dark/Light mode, đa ngôn ngữ VI/EN; Header/Footer dùng chung.
 - Home/Explore: Danh mục (category), tìm kiếm (search), bộ lọc New/Hot; số lượng bài viết đếm theo cơ sở dữ liệu thực tế.
-- Tương tác API thực: Feed, phân trang, tạo/chỉnh sửa/xóa bài đăng, tải lên ảnh PNG/JPEG/GIF/WebP, 6 loại biểu cảm (reactions) bài viết và bình luận, emoji, cùng hệ thống kiểm duyệt bài viết có phân quyền RBAC và ghi nhật ký kiểm toán (Admin Audit Log).
+- Tương tác API thực: Feed, phân trang, tạo/chỉnh sửa/xóa bài đăng, tải lên ảnh PNG/JPEG/GIF/WebP, 6 reaction mặc định (`like`, `love`, `laugh`, `fire`, `sad`, `angry`) cùng Meme Reaction từ vật phẩm sở hữu trên bài viết và bình luận (hỗ trợ reply 1 cấp), hệ thống kiểm duyệt có phân quyền RBAC và ghi nhật ký kiểm toán (`AdminAuditLog`).
 - Xác thực (Auth): Cookie HttpOnly và cơ chế chống giả mạo CSRF; danh tính và quyền hạn người dùng được xác thực từ máy chủ qua endpoint `/users/me`.
 
 ---
@@ -42,3 +42,13 @@ Tài liệu này lưu trữ toàn bộ các ghi chú kỹ thuật nội bộ, ch
 - Frontend build & unit test: Đảm bảo mã nguồn React biên dịch sạch và vượt qua các bài kiểm tra giao diện.
 - Browser regression test: Kiểm thử tự động với Playwright headless Chromium.
 - Nghiêm cấm can thiệp hoặc tự ý chạy migration phá hủy trên cơ sở dữ liệu production/demo.
+
+---
+
+## 5. Chuẩn bị phát hành MVP v1.0.0 (`chore/official-release-v1`)
+
+- Mã nguồn phát hành dưới giấy phép **MIT License** (`Copyright (c) 2026 lebaokhang123`).
+- `.gitattributes` loại trừ `AGENTS.md`, `run.bat` và `run_qa.bat` khỏi Git release archives (`export-ignore`) nhưng vẫn giữ đầy đủ trong workspace phát triển.
+- Đã thay thế `PyMuPDF` (AGPL-3.0) bằng `ReportLab` (BSD) và `Pillow` (MIT-CMU) cho sinh PDF và PNG preview biên lai; `psycopg`/`psycopg-binary` dùng `LGPL-3.0-only`; phạm vi third-party media/branding ghi nhận tại `frontend/ASSET_SOURCES.md` và `frontend/public/third-party-notices.txt`.
+- Kiểm thử từ source archive dùng `pytest -m "not integration" --ignore=tests/test_launcher.py -q` (do `run.bat` không nằm trong archive); workspace/CI vẫn chạy đầy đủ `tests/test_launcher.py`.
+- Tài liệu giới thiệu chính thức sử dụng `README.md` (English) và `README.vi.md` (Tiếng Việt) kèm `docs/showcase/hero.webp`.
