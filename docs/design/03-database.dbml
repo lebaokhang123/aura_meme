@@ -8,9 +8,9 @@ Table users {
   email text [not null, unique]
   password_hash text [not null]
   status text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
-  deleted_at TIMESTAMP
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  deleted_at timestamptz
   indexes {
     (email) [name: 'uq_users_email', unique]
     (username) [name: 'uq_users_username', unique]
@@ -20,14 +20,14 @@ Table users {
 Table profiles {
   user_id uuid [pk, not null]
   display_name text [not null]
-  birth_year SMALLINT
+  birth_year smallint
   address text
   phone text
   bio text
   avatar_media_id uuid
   cover_media_id uuid
   show_streak boolean [not null]
-  updated_at TIMESTAMP [not null]
+  updated_at timestamptz [not null]
 }
 
 Table roles {
@@ -42,7 +42,7 @@ Table roles {
 Table user_roles {
   user_id uuid [not null]
   role_id uuid [not null]
-  granted_at TIMESTAMP [not null]
+  granted_at timestamptz [not null]
   indexes {
     (user_id, role_id) [pk]
     (role_id) [name: 'ix_user_roles_role_id']
@@ -53,9 +53,9 @@ Table auth_sessions {
   id uuid [pk, not null]
   user_id uuid [not null]
   token_hash text [not null, unique]
-  created_at TIMESTAMP [not null]
-  expires_at TIMESTAMP [not null]
-  revoked_at TIMESTAMP
+  created_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  revoked_at timestamptz
   indexes {
     (user_id) [name: 'ix_auth_sessions_user_id']
     (token_hash) [name: 'uq_auth_sessions_token_hash', unique]
@@ -69,9 +69,9 @@ Table account_verifications {
   display_name text [not null]
   password_hash text [not null]
   token_hash text [not null, unique]
-  created_at TIMESTAMP [not null]
-  expires_at TIMESTAMP [not null]
-  verified_at TIMESTAMP
+  created_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  verified_at timestamptz
   indexes {
     (token_hash) [name: 'ix_account_verifications_token_hash']
     (email) [name: 'uq_account_verifications_email', unique]
@@ -84,9 +84,9 @@ Table password_reset_tokens {
   id uuid [pk, not null]
   user_id uuid [not null]
   token_hash text [not null, unique]
-  expires_at TIMESTAMP [not null]
-  used_at TIMESTAMP
-  created_at TIMESTAMP [not null]
+  expires_at timestamptz [not null]
+  used_at timestamptz
+  created_at timestamptz [not null]
   indexes {
     (user_id, created_at) [name: 'ix_password_reset_tokens_user_created']
     (token_hash) [name: 'uq_password_reset_tokens_token_hash', unique]
@@ -100,8 +100,8 @@ Table user_oauth_identities {
   provider_sub text [not null]
   email text [not null]
   email_verified boolean [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   indexes {
     (provider, provider_sub) [unique, name: 'uq_user_oauth_identities_provider_sub']
     (user_id) [name: 'ix_user_oauth_identities_user_id']
@@ -115,8 +115,8 @@ Table categories {
   slug text [not null, unique]
   name text [not null]
   status text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   indexes {
     (slug) [name: 'uq_categories_slug', unique]
   }
@@ -129,8 +129,8 @@ Table media_uploads {
   mime text [not null]
   size_bytes bigint [not null]
   status text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   indexes {
     (owner_id, id) [unique, name: 'uq_media_uploads_owner_id']
     (object_key) [name: 'uq_media_uploads_object_key', unique]
@@ -146,9 +146,9 @@ Table posts {
   title text [not null]
   content text [not null]
   status text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
-  deleted_at TIMESTAMP
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  deleted_at timestamptz
   indexes {
     (author_id, media_id) [name: 'ix_posts_author_media']
     (category_id) [name: 'ix_posts_category_id']
@@ -161,9 +161,9 @@ Table comments {
   author_id uuid [not null]
   body text [not null]
   status text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
-  deleted_at TIMESTAMP
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  deleted_at timestamptz
   parent_comment_id uuid
   reply_to_comment_id uuid
   reply_to_user_id uuid
@@ -179,8 +179,8 @@ Table post_reactions {
   post_id uuid [not null]
   user_id uuid [not null]
   reaction_type text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   meme_asset_id uuid
   indexes {
     (post_id, user_id) [pk]
@@ -192,8 +192,8 @@ Table comment_reactions {
   comment_id uuid [not null]
   user_id uuid [not null]
   reaction_type text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   meme_asset_id uuid
   indexes {
     (comment_id, user_id) [pk]
@@ -205,7 +205,7 @@ Table comment_reactions {
 Table post_bookmarks {
   post_id uuid [not null]
   user_id uuid [not null]
-  created_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
   indexes {
     (post_id, user_id) [pk]
     (user_id, created_at, post_id) [name: 'ix_post_bookmarks_user_created_post']
@@ -215,7 +215,7 @@ Table post_bookmarks {
 Table user_follows {
   follower_id uuid [not null]
   followee_id uuid [not null]
-  created_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
   indexes {
     (follower_id, followee_id) [pk]
     (followee_id) [name: 'ix_user_follows_followee_id']
@@ -230,8 +230,8 @@ Table contact_messages {
   subject text [not null]
   body text [not null]
   status text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   indexes {
     (user_id) [name: 'ix_contact_messages_user_id']
   }
@@ -246,8 +246,8 @@ Table notifications {
   target_type text [not null]
   target_id uuid
   payload jsonb [not null]
-  created_at TIMESTAMP [not null]
-  read_at TIMESTAMP
+  created_at timestamptz [not null]
+  read_at timestamptz
   dedupe_key text [unique]
   indexes {
     (recipient_user_id, created_at) [name: 'ix_notifications_recipient_created']
@@ -262,9 +262,9 @@ Table reward_policy_versions {
   version integer [not null, unique]
   config_json jsonb [not null]
   status text [not null]
-  effective_at TIMESTAMP [not null]
+  effective_at timestamptz [not null]
   created_by uuid [not null]
-  created_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
   indexes {
     (version) [name: 'uq_reward_policy_versions_version', unique]
   }
@@ -279,7 +279,7 @@ Table user_progress {
   fair_level_cached integer [not null]
   streak_days integer [not null]
   last_checkin_day date
-  updated_at TIMESTAMP [not null]
+  updated_at timestamptz [not null]
   indexes {
     (aura_xp_earned, user_id) [name: 'ix_user_progress_earned_user']
   }
@@ -297,9 +297,9 @@ Table aura_ledger {
   base_xp bigint [not null]
   bonus_xp bigint [not null]
   tier_at_event text [not null]
-  multiplier_at_event SMALLINT [not null]
+  multiplier_at_event smallint [not null]
   reverses_id uuid [unique]
-  occurred_at TIMESTAMP [not null]
+  occurred_at timestamptz [not null]
   indexes {
     (user_id, event_key) [unique, name: 'uq_aura_ledger_user_event']
     (user_id, id) [unique, name: 'uq_aura_ledger_user_id_id']
@@ -316,7 +316,7 @@ Table daily_checkins {
   effective_day date [not null]
   aura_ledger_id uuid [not null, unique]
   wallet_transaction_id uuid [unique]
-  claimed_at TIMESTAMP [not null]
+  claimed_at timestamptz [not null]
   reward_mode text [not null]
   indexes {
     (user_id, effective_day) [pk]
@@ -334,7 +334,7 @@ Table aura_reward_events {
   comment_id uuid
   policy_id uuid [not null]
   effective_day date [not null]
-  occurred_at TIMESTAMP [not null]
+  occurred_at timestamptz [not null]
   indexes {
     (actor_id) [name: 'ix_aura_reward_events_actor_id']
     (comment_id) [name: 'ix_aura_reward_events_comment_id']
@@ -346,7 +346,7 @@ Table aura_reward_events {
 Table wallets {
   user_id uuid [pk, not null]
   khi_van_balance bigint [not null]
-  updated_at TIMESTAMP [not null]
+  updated_at timestamptz [not null]
 }
 
 Table wallet_transactions {
@@ -357,7 +357,7 @@ Table wallet_transactions {
   reason text [not null]
   policy_id uuid [not null]
   reverses_id uuid [unique]
-  created_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
   indexes {
     (user_id, event_key) [unique, name: 'uq_wallet_transactions_user_event']
     (user_id, id) [unique, name: 'uq_wallet_transactions_user_id_id']
@@ -378,11 +378,11 @@ Table asset_items {
   media_key text [not null]
   source_rights jsonb [not null]
   active boolean [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   display_name text
   effect_key text
-  deleted_at TIMESTAMP
+  deleted_at timestamptz
   deleted_by uuid
   indexes {
     (id, kind) [unique, name: 'uq_asset_items_id_kind']
@@ -400,8 +400,8 @@ Table case_definitions {
   label text [not null]
   cost_khi_van bigint [not null]
   status text [not null]
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   runtime_kind text
   indexes {
     (runtime_kind) [name: 'uq_case_definitions_runtime_kind', unique]
@@ -413,13 +413,13 @@ Table case_loot_tables {
   id uuid [pk, not null]
   case_id uuid [not null]
   odds_version integer [not null]
-  band_no SMALLINT [not null]
+  band_no smallint [not null]
   min_earned_xp bigint [not null]
   max_earned_xp bigint
   policy_id uuid [not null]
   status text [not null]
-  active_from TIMESTAMP [not null]
-  created_at TIMESTAMP [not null]
+  active_from timestamptz [not null]
+  created_at timestamptz [not null]
   indexes {
     (case_id, id) [unique, name: 'uq_case_loot_tables_case_id_id']
     (case_id, odds_version, band_no) [unique, name: 'uq_case_loot_tables_case_version_band']
@@ -461,7 +461,7 @@ Table case_opens {
   is_daily_free boolean [not null]
   effective_day date [not null]
   decision_trace jsonb [not null]
-  created_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
   reward_rarity text
   indexes {
     (user_id, id) [unique, name: 'uq_case_opens_user_id_id']
@@ -483,7 +483,7 @@ Table inventory_grants {
   source_type text [not null]
   case_open_id uuid [unique]
   policy_id uuid [not null]
-  granted_at TIMESTAMP [not null]
+  granted_at timestamptz [not null]
   indexes {
     (user_id, event_key) [unique, name: 'uq_inventory_grants_user_event']
     (case_open_id) [name: 'uq_inventory_grants_case_open_id', unique]
@@ -495,8 +495,8 @@ Table user_inventory {
   user_id uuid [not null]
   asset_id uuid [not null]
   quantity integer [not null]
-  acquired_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  acquired_at timestamptz [not null]
+  updated_at timestamptz [not null]
   indexes {
     (user_id, asset_id) [pk]
   }
@@ -506,7 +506,7 @@ Table user_equipment {
   user_id uuid [not null]
   slot_kind text [not null]
   asset_id uuid [not null]
-  equipped_at TIMESTAMP [not null]
+  equipped_at timestamptz [not null]
   indexes {
     (user_id, slot_kind) [pk]
   }
@@ -528,9 +528,9 @@ Table subscription_orders {
   provider_response_code text
   provider_payload jsonb [not null]
   payment_url text
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
-  completed_at TIMESTAMP
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  completed_at timestamptz
   indexes {
     (order_code) [name: 'ix_subscription_orders_order_code', unique]
     (user_id, created_at) [name: 'ix_subscription_orders_user_created']
@@ -543,11 +543,11 @@ Table user_subscriptions {
   user_id uuid [not null, unique]
   tier text [not null]
   status text [not null]
-  starts_at TIMESTAMP [not null]
-  expires_at TIMESTAMP [not null]
+  starts_at timestamptz [not null]
+  expires_at timestamptz [not null]
   order_id uuid
-  created_at TIMESTAMP [not null]
-  updated_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
   indexes {
     (expires_at) [name: 'ix_user_subscriptions_expires']
     (user_id) [name: 'ix_user_subscriptions_user_id', unique]
@@ -563,7 +563,7 @@ Table admin_audit_logs {
   target_id text [not null]
   before_json jsonb
   after_json jsonb
-  created_at TIMESTAMP [not null]
+  created_at timestamptz [not null]
   indexes {
     (actor_id) [name: 'ix_admin_audit_logs_actor_id']
   }
@@ -572,6 +572,7 @@ Table admin_audit_logs {
 // --- Foreign Key Relationships ---
 Ref: admin_audit_logs.actor_id > users.id [delete: restrict]
 Ref: asset_items.deleted_by > users.id [delete: restrict]
+Ref: aura_ledger.(user_id, reverses_id) > aura_ledger.(user_id, id) [delete: restrict]
 Ref: aura_ledger.policy_id > reward_policy_versions.id [delete: restrict]
 Ref: aura_ledger.source_actor_id > users.id [delete: restrict]
 Ref: aura_ledger.source_comment_id > comments.id [delete: restrict]
@@ -585,8 +586,13 @@ Ref: auth_sessions.user_id > users.id [delete: restrict]
 Ref: case_loot_rarities.loot_table_id > case_loot_tables.id [delete: restrict]
 Ref: case_loot_tables.case_id > case_definitions.id [delete: restrict]
 Ref: case_loot_tables.policy_id > reward_policy_versions.id [delete: restrict]
+Ref: case_opens.(case_id, loot_table_id) > case_loot_tables.(case_id, id) [delete: restrict]
+Ref: case_opens.(loot_table_id, reward_asset_id) > case_pool_items.(loot_table_id, asset_id) [delete: restrict]
+Ref: case_opens.(user_id, wallet_transaction_id) > wallet_transactions.(user_id, id) [delete: restrict]
 Ref: case_opens.user_id > users.id [delete: restrict]
+Ref: case_pool_items.(loot_table_id, rarity) > case_loot_rarities.(loot_table_id, rarity) [delete: restrict]
 Ref: case_pool_items.asset_id > asset_items.id [delete: restrict]
+Ref: comment_reactions.(user_id, meme_asset_id) > user_inventory.(user_id, asset_id) [delete: restrict]
 Ref: comment_reactions.comment_id > comments.id [delete: restrict]
 Ref: comment_reactions.user_id > users.id [delete: restrict]
 Ref: comments.author_id > users.id [delete: restrict]
@@ -595,7 +601,11 @@ Ref: comments.post_id > posts.id [delete: restrict]
 Ref: comments.reply_to_comment_id > comments.id [delete: restrict]
 Ref: comments.reply_to_user_id > users.id [delete: set null]
 Ref: contact_messages.user_id > users.id [delete: restrict]
+Ref: daily_checkins.(user_id, aura_ledger_id) > aura_ledger.(user_id, id) [delete: restrict]
+Ref: daily_checkins.(user_id, wallet_transaction_id) > wallet_transactions.(user_id, id) [delete: restrict]
 Ref: daily_checkins.user_id > users.id [delete: restrict]
+Ref: inventory_grants.(user_id, asset_id) > user_inventory.(user_id, asset_id) [delete: restrict]
+Ref: inventory_grants.(user_id, case_open_id) > case_opens.(user_id, id) [delete: restrict]
 Ref: inventory_grants.policy_id > reward_policy_versions.id [delete: restrict]
 Ref: media_uploads.owner_id > users.id [delete: restrict]
 Ref: notifications.actor_user_id > users.id [delete: set null]
@@ -603,13 +613,19 @@ Ref: notifications.recipient_user_id > users.id [delete: cascade]
 Ref: password_reset_tokens.user_id > users.id [delete: restrict]
 Ref: post_bookmarks.post_id > posts.id [delete: restrict]
 Ref: post_bookmarks.user_id > users.id [delete: restrict]
+Ref: post_reactions.(user_id, meme_asset_id) > user_inventory.(user_id, asset_id) [delete: restrict]
 Ref: post_reactions.post_id > posts.id [delete: restrict]
 Ref: post_reactions.user_id > users.id [delete: restrict]
+Ref: posts.(author_id, media_id) > media_uploads.(owner_id, id) [delete: restrict]
 Ref: posts.author_id > users.id [delete: restrict]
 Ref: posts.category_id > categories.id [delete: restrict]
+Ref: profiles.(user_id, avatar_media_id) > media_uploads.(owner_id, id) [delete: restrict]
+Ref: profiles.(user_id, cover_media_id) > media_uploads.(owner_id, id) [delete: restrict]
 Ref: profiles.user_id > users.id [delete: restrict]
 Ref: reward_policy_versions.created_by > users.id [delete: restrict]
-Ref: subscription_orders.user_id > users.id
+Ref: subscription_orders.user_id > users.id [delete: no action]
+Ref: user_equipment.(asset_id, slot_kind) > asset_items.(id, kind) [delete: restrict]
+Ref: user_equipment.(user_id, asset_id) > user_inventory.(user_id, asset_id) [delete: restrict]
 Ref: user_equipment.user_id > users.id [delete: restrict]
 Ref: user_follows.followee_id > users.id [delete: cascade]
 Ref: user_follows.follower_id > users.id [delete: cascade]
@@ -619,8 +635,9 @@ Ref: user_oauth_identities.user_id > users.id [delete: restrict]
 Ref: user_progress.user_id > users.id [delete: restrict]
 Ref: user_roles.role_id > roles.id [delete: restrict]
 Ref: user_roles.user_id > users.id [delete: restrict]
-Ref: user_subscriptions.order_id > subscription_orders.id
-Ref: user_subscriptions.user_id > users.id
+Ref: user_subscriptions.order_id > subscription_orders.id [delete: no action]
+Ref: user_subscriptions.user_id > users.id [delete: no action]
+Ref: wallet_transactions.(user_id, reverses_id) > wallet_transactions.(user_id, id) [delete: restrict]
 Ref: wallet_transactions.policy_id > reward_policy_versions.id [delete: restrict]
 Ref: wallet_transactions.user_id > wallets.user_id [delete: restrict]
 Ref: wallets.user_id > users.id [delete: restrict]

@@ -48,7 +48,7 @@ React + Vite frontend, FastAPI REST API and PostgreSQL database. Session-based a
 | Developer | Role |
 | --- | --- |
 | [Lê Bảo Khang](https://github.com/lebaokhang123) | Team Lead / System Development |
-| Phan Trung Kiên | Team Member / System Development |
+| [Phan Trung Kiên](https://github.com/phTrKi3n) | Team Member / System Development |
 
 ## Getting Started
 
@@ -105,7 +105,7 @@ Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Backend health: [http://127
 
 ### Verification
 
-From `frontend/`, run `npm run build` and `node --test tests/*.test.mjs`. From `backend/`, with its virtual environment, run `pytest -m "not integration" -q` in a Git checkout. In a source archive use `pytest -m "not integration" --ignore=tests/test_launcher.py -q` because the launchers are excluded. Database integration tests require a separate, disposable test database; never point them at demo or production data.
+From `frontend/`, run `npm run build` and `node --test tests/*.test.mjs`. From `backend/`, with its virtual environment, run `pytest -m "not integration" -q`. Database integration tests require a separate, disposable test database; never point them at demo or production data.
 
 ## Acknowledgements & License
 
