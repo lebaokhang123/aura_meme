@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 6 2 L 11 6 L 6 10 z" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1440" height="900" fill="#FFFFFF"/>
+  <rect x="24" y="20" width="1392" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="44" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1E1B4B">AuraMeme — Domain Model (Business Entities by Subsystem)</text>
+  <text x="44" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Đối chiếu trực tiếp backend/app/models.py (ORM 37 bảng · Không phải Class Diagram tầng Controller)</text>
+  <rect x="1170" y="34" width="226" height="32" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1283" y="55" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#5B21B6">As-Built · Domain Model</text>
+
+  <rect x="40" y="110" width="420" height="215" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="250.0" y="134" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">1. Account &amp; Auth</text>
+  <line x1="52" y1="144" x2="448" y2="144" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="54" y="162" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">User (id, username, email, password_hash, status, deleted_at)</text>
+  <text x="54" y="179" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Profile (user_id, display_name, bio, birth_year, address, phone)</text>
+  <text x="54" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Role (id, code: USER|ADMIN) &lt;-- UserRole (user_id, role_id)</text>
+  <text x="54" y="213" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Session (id, user_id, token_hash, expires_at, revoked_at)</text>
+  <text x="54" y="230" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">AccountEmailVerification / PasswordResetToken / GoogleIdentity</text>
+  <text x="54" y="247" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Multiplicity: User 1-1 Profile | User N-N Role | User 1-N Session</text>
+  <rect x="510" y="110" width="440" height="215" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  <text x="730.0" y="134" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">2. Blog, Media &amp; Social</text>
+  <line x1="522" y1="144" x2="938" y2="144" stroke="#0891B2" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="524" y="162" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Category (id, slug, name, status: active|hidden)</text>
+  <text x="524" y="179" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Post (id, author_id, category_id, media_id, title, content, status)</text>
+  <text x="524" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Comment (id, post_id, author_id, parent_comment_id, reply_to_comment_id)</text>
+  <text x="524" y="213" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">MediaObject (id, owner_id, storage_key, mime_type, status)</text>
+  <text x="524" y="230" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">PostReaction / CommentReaction / Bookmark / UserFollow / ContactMessage</text>
+  <text x="524" y="247" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Multiplicity: Category 1-N Post | Post 1-N Comment | Post 0..1 Media</text>
+  <rect x="990" y="110" width="410" height="215" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="1195.0" y="134" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">3. Notifications &amp; Announcements</text>
+  <line x1="1002" y1="144" x2="1388" y2="144" stroke="#64748B" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1004" y="162" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Notification (id, recipient_user_id, actor_user_id, type, target_type,</text>
+  <text x="1004" y="179" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">              target_id, payload, dedupe_key, read_at)</text>
+  <text x="1004" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">AdminAnnouncement (id, title, body, status: draft|published|withdrawn,</text>
+  <text x="1004" y="213" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">                   created_by_user_id, published_at)</text>
+  <text x="1004" y="230" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Multiplicity: User 1-N Notification | Announcement 1-N Notification</text>
+  <text x="1004" y="247" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Guard: Self-interaction skipped; recipient_user_id từ session</text>
+  <rect x="40" y="365" width="420" height="225" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  <text x="250.0" y="389" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">4. Aura, Progression &amp; Check-in</text>
+  <line x1="52" y1="399" x2="448" y2="399" stroke="#0891B2" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="54" y="417" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">UserProgress (user_id, lifetime_aura, social_xp, vault_xp, level, realm)</text>
+  <text x="54" y="434" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">AuraLedger (id, user_id, source_type, delta, effective_day, created_at)</text>
+  <text x="54" y="451" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">DailyCheckin (id, user_id, effective_day, checked_in_at) [UQ user+day]</text>
+  <text x="54" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">AuraRewardEvent (id, user_id, event_type, target_id, xp_delta)</text>
+  <text x="54" y="485" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">RewardPolicyVersion (id, version, rules_json)</text>
+  <text x="54" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Invariants: Ledger bất biến (PG trigger); ngày mới 07:00 VN</text>
+  <rect x="510" y="365" width="440" height="225" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="730.0" y="389" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">5. Vault, Catalog &amp; Inventory</text>
+  <line x1="522" y1="399" x2="938" y2="399" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="524" y="417" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">AssetItem (id, slug, kind, rarity, media_key, effect_key, active, deleted_at)</text>
+  <text x="524" y="434" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">CaseDefinition (id, slug: background|meme, name, active)</text>
+  <text x="524" y="451" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">CaseLootTable / CaseLootRarity (10.000 bps) / CasePoolItem</text>
+  <text x="524" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">CaseOpen (id, user_id, case_id, idempotency_key, rarity, asset_id)</text>
+  <text x="524" y="485" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">InventoryGrant / UserInventory (quantity) / UserEquipment (avatar|bg)</text>
+  <text x="524" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Invariants: Grant + CaseOpen cùng transaction; Tombstone giữ inventory</text>
+  <rect x="990" y="365" width="410" height="225" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="1195.0" y="389" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">6. Premium Sandbox &amp; Admin Audit</text>
+  <line x1="1002" y1="399" x2="1388" y2="399" stroke="#D97706" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1004" y="417" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">SubscriptionOrder (id, order_code, user_id, tier: plus|prime,</text>
+  <text x="1004" y="434" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">                   provider, amount_usd_cents, amount_vnd, status)</text>
+  <text x="1004" y="451" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">UserSubscription (user_id, tier, expires_at, updated_at)</text>
+  <text x="1004" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">AdminAuditLog (id, actor_user_id, action, target_type, target_id,</text>
+  <text x="1004" y="485" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">               metadata_json, created_at)</text>
+  <text x="1004" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Note: Plus/Prime là membership tier, KHÔNG phải RBAC Role</text>
+  <rect x="40" y="630" width="1360" height="190" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/>
+  <text x="720.0" y="654" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">Quan hệ liên phân hệ &amp; Quy tắc bất biến toàn cục (Cross-Subsystem Invariants)</text>
+  <line x1="52" y1="664" x2="1388" y2="664" stroke="#475569" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="54" y="682" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• User (Account/Auth) là thực thể trung tâm: liên kết 1-1 với Profile &amp; UserProgress, 0..1 với UserSubscription, và 1-N với Post, Comment, Notification, AuraLedger, CaseOpen, UserInventory, SubscriptionOrder.</text>
+  <text x="54" y="699" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• Transaction Boundary: Tạo/ẩn bài &amp; hoàn tác EXP; Check-in &amp; AuraLedger; CaseOpen &amp; InventoryGrant &amp; +2 Vault EXP; Admin Mutation &amp; AdminAuditLog &amp; Notification đều thực thi nguyên tử trong 1 DB transaction.</text>
+  <text x="54" y="716" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• Immutability Guards (PostgreSQL Triggers): aura_ledger, reward_policy_versions, daily_checkins, aura_reward_events, case_opens, inventory_grants chặn UPDATE/DELETE trái phép ở tầng CSDL.</text>
+  <text x="54" y="733" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• Soft-Delete &amp; Tombstone: User (khôi phục 30 ngày), Post, Comment, AssetItem (tombstone để không mất đồ đã sở hữu trong UserInventory).</text>
+  <rect x="24" y="846" width="1392" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="869" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">Chú giải:</text>
+  <rect x="110" y="857" width="16" height="16" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="132" y="869" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Core Auth / Vault</text>
+  <rect x="268.4" y="857" width="16" height="16" rx="4" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
+  <text x="290.4" y="869" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Blog / Aura</text>
+  <rect x="383.59999999999997" y="857" width="16" height="16" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="405.59999999999997" y="869" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Premium Sandbox &amp; Audit</text>
+  <rect x="585.1999999999999" y="857" width="16" height="16" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4"/>
+  <text x="607.1999999999999" y="869" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Notifications / Global Invariants</text>
+</svg>

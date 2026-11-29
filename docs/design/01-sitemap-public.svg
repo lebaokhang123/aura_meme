@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 760" width="1320" height="760">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 6 2 L 11 6 L 6 10 z" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1320" height="760" fill="#FFFFFF"/>
+  <rect x="24" y="20" width="1272" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="44" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1E1B4B">AuraMeme — Sitemap 1: Public Routes</text>
+  <text x="44" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Đối chiếu trực tiếp frontend/src/main.jsx &amp; runtime.js (Route hoàn chỉnh, Placeholder &amp; Static Policy)</text>
+  <rect x="1050" y="34" width="226" height="32" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1163" y="55" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#5B21B6">As-Built · Public</text>
+
+  <rect x="520" y="110" width="280" height="82" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="660.0" y="134" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/ (Home)</text>
+  <line x1="532" y1="144" x2="788" y2="144" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="534" y="162" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Feed bài viết &amp; Composer</text>
+  <text x="534" y="179" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Shortcut danh mục · Daily Check-in</text>
+  <rect x="40" y="250" width="230" height="120" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  <text x="155.0" y="274" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/explore</text>
+  <line x1="52" y1="284" x2="258" y2="284" stroke="#0891B2" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="54" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Tìm kiếm (?q=) &amp; lọc danh mục</text>
+  <text x="54" y="319" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Sắp xếp (Mới, Cũ, Tên, Hot)</text>
+  <text x="54" y="336" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Phân trang danh sách bài</text>
+  <line x1="660" y1="192" x2="155.0" y2="250" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="295" y="250" width="230" height="120" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  <text x="410.0" y="274" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/posts/:postId</text>
+  <line x1="307" y1="284" x2="513" y2="284" stroke="#0891B2" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="309" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Chi tiết bài viết (UUID)</text>
+  <text x="309" y="319" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Meme Reactions &amp; Share</text>
+  <text x="309" y="336" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">CommentSection (Reply đa cấp)</text>
+  <line x1="660" y1="192" x2="410.0" y2="250" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="550" y="250" width="230" height="120" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  <text x="665.0" y="274" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/u/:username</text>
+  <line x1="562" y1="284" x2="768" y2="284" stroke="#0891B2" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="564" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Alias: /profile/:username</text>
+  <text x="564" y="319" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Hồ sơ công khai &amp; Danh hiệu</text>
+  <text x="564" y="336" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Heatmap 53 tuần · Follow</text>
+  <line x1="660" y1="192" x2="665.0" y2="250" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="805" y="250" width="230" height="120" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  <text x="920.0" y="274" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/about</text>
+  <line x1="817" y1="284" x2="1023" y2="284" stroke="#0891B2" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="819" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Giới thiệu nền tảng</text>
+  <text x="819" y="319" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Đội ngũ phát triển</text>
+  <text x="819" y="336" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Card Mã nguồn mở (MIT)</text>
+  <line x1="660" y1="192" x2="920.0" y2="250" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="1060" y="250" width="220" height="120" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="1170.0" y="274" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/rank [Placeholder]</text>
+  <line x1="1072" y1="284" x2="1268" y2="284" stroke="#D97706" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1074" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Hiển thị MaintenancePage</text>
+  <text x="1074" y="319" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">API leaderboard sẵn sàng</text>
+  <text x="1074" y="336" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Chưa bật UI bảng xếp hạng</text>
+  <line x1="660" y1="192" x2="1170.0" y2="250" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="60" y="440" width="225" height="115" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="172.5" y="464" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/login [Guest-only]</text>
+  <line x1="72" y1="474" x2="273" y2="474" stroke="#64748B" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="74" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Đăng nhập username/email</text>
+  <text x="74" y="509" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Google Sign-In (GIS)</text>
+  <text x="74" y="526" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">?pending_verification screen</text>
+  <rect x="310" y="440" width="225" height="115" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="422.5" y="464" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/register [Guest-only]</text>
+  <line x1="322" y1="474" x2="523" y2="474" stroke="#64748B" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="324" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Đăng ký tài khoản USER</text>
+  <text x="324" y="509" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Gửi email xác minh</text>
+  <text x="324" y="526" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">?pending_verification screen</text>
+  <rect x="560" y="440" width="225" height="115" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="672.5" y="464" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/verify-email</text>
+  <line x1="572" y1="474" x2="773" y2="474" stroke="#64748B" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="574" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Xác minh token 32-byte</text>
+  <text x="574" y="509" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Gửi lại email kích hoạt</text>
+  <rect x="810" y="440" width="225" height="115" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="922.5" y="464" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/forgot &amp; /reset-password</text>
+  <line x1="822" y1="474" x2="1023" y2="474" stroke="#64748B" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="824" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Yêu cầu link reset qua email</text>
+  <text x="824" y="509" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Đặt lại mật khẩu mới</text>
+  <rect x="1060" y="440" width="220" height="115" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+  <text x="1170.0" y="464" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E1B4B">/privacy.html &amp; /terms.html</text>
+  <line x1="1072" y1="474" x2="1268" y2="474" stroke="#16A34A" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1074" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">Static HTML (hoạt động cả</text>
+  <text x="1074" y="509" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">khi tắt JS) · Song ngữ VI/EN</text>
+  <text x="1074" y="526" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">* (Unknown) -&gt; ErrorPage 404</text>
+  <line x1="660" y1="192" x2="660" y2="216" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="538" y1="216" x2="660" y2="216" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="538" y1="216" x2="538" y2="415" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="172" y1="415" x2="1170" y2="415" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="172" y1="415" x2="172" y2="440" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <line x1="422" y1="415" x2="422" y2="440" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <line x1="672" y1="415" x2="672" y2="440" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <line x1="922" y1="415" x2="922" y2="440" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <line x1="1170" y1="415" x2="1170" y2="440" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <rect x="24" y="706" width="1272" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">Chú giải:</text>
+  <rect x="110" y="717" width="16" height="16" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="132" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Trang chủ</text>
+  <rect x="210.8" y="717" width="16" height="16" rx="4" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
+  <text x="232.8" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Route Public</text>
+  <rect x="333.20000000000005" y="717" width="16" height="16" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="355.20000000000005" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Placeholder (/rank)</text>
+  <rect x="506.00000000000006" y="717" width="16" height="16" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4"/>
+  <text x="528.0" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Xác thực (Auth)</text>
+  <rect x="650.0" y="717" width="16" height="16" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="672.0" y="729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Static Policy / 404</text>
+</svg>
