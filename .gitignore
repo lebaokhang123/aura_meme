@@ -1,6 +1,9 @@
 node_modules/
 /docs/internal/
 /docs/tasks/
+/AGENTS.md
+/run.bat
+/run_qa.bat
 dist/
 /docs/plan
 .env

@@ -48,7 +48,7 @@ Frontend React + Vite, REST API FastAPI và cơ sở dữ liệu PostgreSQL. H�
 | Thành viên | Vai trò |
 | --- | --- |
 | [Lê Bảo Khang](https://github.com/lebaokhang123) | Trưởng nhóm / Phát triển hệ thống |
-| Phan Trung Kiên | Thành viên / Phát triển hệ thống |
+| [Phan Trung Kiên](https://github.com/phTrKi3n) | Thành viên / Phát triển hệ thống |
 
 ## Cài đặt và khởi chạy
 
@@ -105,7 +105,7 @@ Mở [http://127.0.0.1:5173](http://127.0.0.1:5173). Kiểm tra backend: [http:/
 
 ### Kiểm thử
 
-Trong `frontend/`, chạy `npm run build` và `node --test tests/*.test.mjs`. Trong `backend/`, dùng môi trường ảo và chạy `pytest -m "not integration" -q` nếu làm việc trên Git checkout. Với source archive, chạy `pytest -m "not integration" --ignore=tests/test_launcher.py -q` vì launcher đã được loại trừ. Kiểm thử tích hợp database cần database test cô lập, tuyệt đối không trỏ tới demo hoặc production.
+Trong `frontend/`, chạy `npm run build` và `node --test tests/*.test.mjs`. Trong `backend/`, dùng môi trường ảo và chạy `pytest -m "not integration" -q`. Kiểm thử tích hợp database cần database test cô lập, tuyệt đối không trỏ tới demo hoặc production.
 
 ## Lời cảm ơn và giấy phép
 
