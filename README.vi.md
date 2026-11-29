@@ -11,7 +11,6 @@
 </p>
 <p align="center"><a href="README.md">English</a> · <strong>Tiếng Việt</strong></p>
 <p align="center"><img src="docs/showcase/hero.webp" alt="AuraMeme product showcase — Home, Vault, Explore and mobile profile" width="100%" /></p>
-<p align="center"><sub>Ảnh quảng bá dựa trên giao diện demo local; có minh họa giao diện và dữ liệu cấp độ trình diễn.</sub></p>
 
 ---
 
