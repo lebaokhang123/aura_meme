@@ -33,6 +33,28 @@ Cần Docker Engine với Linux containers, Docker Compose v2 và BuildKit. Các
 - Stack bắt đầu với schema riêng. Tài khoản Owner, demo catalog private và volume ở project khác không được nhập. HTTP này dành cho local, email bị tắt và dịch vụ thanh toán/OAuth cần cấu hình riêng.
 - `.env` được Git ignore và nằm ngoài build context. Người có quyền truy cập Docker daemon có thể đọc biến môi trường runtime. Dùng `docker compose config --quiet` khi chia sẻ kết quả xác minh cấu hình. Giữ các giá trị trong `.env` khi dùng lại volume. Thay biến mật khẩu không cập nhật credential đã lưu trong PostgreSQL.
 
+## Staging Linux qua SSH tunnel
+
+Dùng một Compose project riêng và giữ nguyên hostname `127.0.0.1` ở hai đầu tunnel. Tạo `.env` trên staging với ba secret mới, mỗi giá trị có thể sinh bằng `openssl rand -hex 32`. Đặt `AURAMEME_HTTP_PORT=18081` nếu dùng các lệnh dưới đây.
+
+Nếu triển khai từ archive giải nén với `umask 077`, kiểm riêng mode của file SQL public. PostgreSQL đọc file bind mount bằng user bên trong container. Giữ thư mục release riêng tư và `.env` ở mode 0600.
+
+```bash
+chmod 0600 .env
+chmod 0644 docker/postgres/init.sql
+docker compose -p aurameme-staging config --quiet
+docker compose -p aurameme-staging up -d --build --wait
+```
+
+Từ máy client, thay `staging-host` bằng SSH alias đã kiểm host key:
+
+```bash
+ssh -o ExitOnForwardFailure=yes -N \
+  -L 127.0.0.1:18081:127.0.0.1:18081 staging-host
+```
+
+Mở `http://127.0.0.1:18081` trên máy client. PostgreSQL và FastAPI vẫn dùng network Compose. Nếu init SQL thất bại, lưu log và kiểm quyền trước khi chạy lại. Chỉ dùng volume mới để thử khởi tạo lại khi đã xác nhận đó là QA riêng, và giữ volume cũ để đối chiếu.
+
 ## Vận hành
 
 ```powershell
