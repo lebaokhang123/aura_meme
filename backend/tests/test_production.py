@@ -1,4 +1,5 @@
 import os
+from secrets import token_hex
 
 import pytest
 
@@ -38,7 +39,7 @@ def test_production_rejects_noncanonical_origin(monkeypatch, origin):
 
 
 def test_production_auth_uses_mounted_key_and_explicit_origin(secrets, monkeypatch):
-    key = "0123456789abcdef" * 4
+    key = token_hex(32)
     secrets("auth_signing_key", key)
     monkeypatch.setenv("AUTH_SIGNING_KEY", "ignored-environment-value-that-is-long-enough")
     monkeypatch.setenv("AUTH_ENVIRONMENT", "development")
@@ -73,7 +74,7 @@ def test_runtime_and_migrator_require_separate_files(secrets):
 
 @pytest.mark.skipif(os.name == "nt", reason="Linux enforces the mounted secret POSIX mode")
 def test_production_refuses_group_or_world_readable_secrets(secrets):
-    path = secrets("auth_signing_key", "0123456789abcdef" * 4)
+    path = secrets("auth_signing_key", token_hex(32))
     path.chmod(0o644)
     with pytest.raises(ConfigurationError, match="readable and private"):
         production.production_auth("https://aurameme.test")
