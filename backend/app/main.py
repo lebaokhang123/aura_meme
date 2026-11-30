@@ -7,11 +7,11 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-from uuid import uuid4
 from pydantic import BaseModel, ValidationError
 
 from app.config import AuthSettings, ConfigurationError, EmailSettings, GoogleAuthSettings, PremiumSettings, VaultSettings, load_settings
 from app.db import create_db_engine
+from app.observability import ObservabilityMiddleware, metrics, request_id
 from app.production import APP_ROLE, check_database_identity, database_settings, migration_heads, production_auth, production_enabled, public_origin
 from app.auth_schemas import CooldownDetails
 from app.auth import router
@@ -120,7 +120,7 @@ def error_response(status, code, message, retry_after=None, details=None):
     headers = {"Cache-Control": "no-store"}
     if retry_after:
         headers["Retry-After"] = str(retry_after)
-    error = {"code": code, "message": message, "request_id": "req_" + uuid4().hex}
+    error = {"code": code, "message": message, "request_id": request_id()}
     if isinstance(details, dict) and isinstance(details.get("next_open_at"), str):
         try:
             error["details"] = CooldownDetails(next_open_at=details["next_open_at"]).model_dump(mode="json")
@@ -148,7 +148,7 @@ async def database_error(request, error):
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
     origin = getattr(request.app.state, "public_origin", None)
-    if origin and request.url.path not in {"/health", "/ready"} and (
+    if origin and request.url.path not in {"/health", "/ready", "/metrics"} and (
         request.url.scheme != "https" or request.headers.get("host") != origin.removeprefix("https://")
     ):
         return error_response(403, "FORBIDDEN", "Invalid production HTTPS host.")
@@ -165,6 +165,10 @@ async def security_headers(request: Request, call_next):
     if request.url.scheme == "https" and request.app.state.auth.secure:
         response.headers["Strict-Transport-Security"] = "max-age=31536000"
     return response
+
+
+app.add_middleware(ObservabilityMiddleware)
+app.add_api_route("/metrics", metrics, methods=["GET"], include_in_schema=False)
 
 
 class HealthResponse(BaseModel):
