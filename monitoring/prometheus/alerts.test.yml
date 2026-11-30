@@ -1,0 +1,63 @@
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'up{job="backend",instance="backend:8000"}'
+        values: '0+0x40'
+      - series: 'pg_up{job="postgres",instance="postgres-exporter:9187"}'
+        values: '0+0x40'
+      - series: 'aurameme_storage_available_bytes{storage="media"}'
+        values: '10+0x40'
+      - series: 'aurameme_storage_size_bytes{storage="media"}'
+        values: '100+0x40'
+      - series: node_memory_MemAvailable_bytes
+        values: '10+0x40'
+      - series: node_memory_MemTotal_bytes
+        values: '100+0x40'
+      - series: 'aurameme_http_request_duration_seconds_count{status_class="2xx"}'
+        values: '0+8x40'
+      - series: 'aurameme_http_request_duration_seconds_count{status_class="5xx"}'
+        values: '0+2x40'
+      - series: 'aurameme_http_request_duration_seconds_bucket{le="0.5"}'
+        values: '0+1x40'
+      - series: 'aurameme_http_request_duration_seconds_bucket{le="1"}'
+        values: '0+8x40'
+      - series: 'aurameme_http_request_duration_seconds_bucket{le="5"}'
+        values: '0+10x40'
+      - series: 'aurameme_http_request_duration_seconds_bucket{le="+Inf"}'
+        values: '0+10x40'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: ServiceDown
+        exp_alerts: []
+      - eval_time: 6m
+        alertname: ServiceDown
+        exp_alerts:
+          - exp_labels: {severity: page, job: backend, instance: "backend:8000"}
+            exp_annotations: {summary: "A scrape or health endpoint is unavailable", runbook: "docs/monitoring.md#triage"}
+      - eval_time: 6m
+        alertname: DatabaseUnavailable
+        exp_alerts:
+          - exp_labels: {severity: page, job: postgres, instance: "postgres-exporter:9187"}
+            exp_annotations: {summary: "PostgreSQL monitoring connection is unavailable", runbook: "docs/monitoring.md#triage"}
+      - eval_time: 6m
+        alertname: Http5xxHigh
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations: {summary: "More than 5% of backend responses are HTTP 5xx", runbook: "docs/monitoring.md#triage"}
+      - eval_time: 6m
+        alertname: HttpLatencyHigh
+        exp_alerts:
+          - exp_labels: {severity: ticket}
+            exp_annotations: {summary: "Backend p95 exceeds 500 ms", runbook: "docs/monitoring.md#triage"}
+      - eval_time: 6m
+        alertname: DiskLow
+        exp_alerts:
+          - exp_labels: {severity: ticket, storage: media}
+            exp_annotations: {summary: "Application storage has less than 15% free", runbook: "docs/monitoring.md#triage"}
+      - eval_time: 6m
+        alertname: MemoryHigh
+        exp_alerts:
+          - exp_labels: {severity: ticket}
+            exp_annotations: {summary: "Linux host has less than 15% RAM available", runbook: "docs/monitoring.md#triage"}

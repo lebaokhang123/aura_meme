@@ -1,0 +1,38 @@
+groups:
+  - name: aurameme
+    rules:
+      - alert: ServiceDown
+        expr: up == 0 or aurameme_service_healthy == 0
+        for: 45s
+        labels: {severity: page}
+        annotations: {summary: "A scrape or health endpoint is unavailable", runbook: "docs/monitoring.md#triage"}
+      - alert: DatabaseUnavailable
+        expr: pg_up == 0 or up{job="postgres"} == 0
+        for: 45s
+        labels: {severity: page}
+        annotations: {summary: "PostgreSQL monitoring connection is unavailable", runbook: "docs/monitoring.md#triage"}
+      - alert: Http5xxHigh
+        expr: |
+          (sum(rate(aurameme_http_request_duration_seconds_count{status_class="5xx"}[5m]))
+            / sum(rate(aurameme_http_request_duration_seconds_count[5m]))) > 0.05
+          and sum(increase(aurameme_http_request_duration_seconds_count[5m])) >= 10
+        for: 2m
+        labels: {severity: page}
+        annotations: {summary: "More than 5% of backend responses are HTTP 5xx", runbook: "docs/monitoring.md#triage"}
+      - alert: HttpLatencyHigh
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(aurameme_http_request_duration_seconds_bucket[5m]))) > 0.5
+          and sum(increase(aurameme_http_request_duration_seconds_count[5m])) >= 10
+        for: 2m
+        labels: {severity: ticket}
+        annotations: {summary: "Backend p95 exceeds 500 ms", runbook: "docs/monitoring.md#triage"}
+      - alert: DiskLow
+        expr: aurameme_storage_available_bytes / aurameme_storage_size_bytes < 0.15
+        for: 5m
+        labels: {severity: ticket}
+        annotations: {summary: "Application storage has less than 15% free", runbook: "docs/monitoring.md#triage"}
+      - alert: MemoryHigh
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.15
+        for: 5m
+        labels: {severity: ticket}
+        annotations: {summary: "Linux host has less than 15% RAM available", runbook: "docs/monitoring.md#triage"}

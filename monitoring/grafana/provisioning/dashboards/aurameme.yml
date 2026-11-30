@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: AuraMeme
+    folder: AuraMeme
+    type: file
+    options:
+      path: /etc/grafana/dashboards

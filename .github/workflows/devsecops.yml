@@ -121,6 +121,15 @@ jobs:
         run: |
           python -m pip install pip-audit==2.10.1
           bash scripts/ci/audit-python.sh
+      - name: Verify the disposable monitoring stack
+        if: ${{ !cancelled() }}
+        run: |
+          docker build --target local --tag aurameme-d05-frontend:local frontend
+          docker build --tag aurameme-d05-grafana:local monitoring/grafana
+          bash scripts/ci/monitoring-smoke.sh
+      - name: Gate all monitoring images and generate their SBOMs
+        if: ${{ !cancelled() }}
+        run: bash scripts/ci/scan-monitoring.sh "$RUNNER_TEMP/sbom"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
