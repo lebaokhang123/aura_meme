@@ -404,7 +404,7 @@ Table case_definitions {
   updated_at timestamptz [not null]
   runtime_kind text
   indexes {
-    (runtime_kind) [name: 'uq_case_definitions_runtime_kind', unique]
+    (runtime_kind) [name: 'uq_case_definitions_runtime_kind', unique, note: 'WHERE runtime_kind IS NOT NULL']
     (slug) [name: 'uq_case_definitions_slug', unique]
   }
 }
@@ -467,7 +467,7 @@ Table case_opens {
     (user_id, id) [unique, name: 'uq_case_opens_user_id_id']
     (user_id, request_key) [unique, name: 'uq_case_opens_user_request']
     (user_id, created_at, id) [name: 'ix_case_opens_user_created_id']
-    (user_id, case_id, effective_day) [name: 'uq_case_opens_daily_free', unique]
+    (user_id, case_id, effective_day) [name: 'uq_case_opens_daily_free', unique, note: 'WHERE is_daily_free']
     (user_id, id) [name: 'uq_case_opens_user_id_id', unique]
     (user_id, request_key) [name: 'uq_case_opens_user_request', unique]
     (wallet_transaction_id) [name: 'uq_case_opens_wallet_transaction_id', unique]

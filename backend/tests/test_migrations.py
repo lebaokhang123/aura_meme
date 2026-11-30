@@ -181,7 +181,7 @@ def test_schema_matches_dbml_and_metadata(migrated):
         assert set(Base.metadata.tables) == TABLES
         for name in TABLES:
             expected = {}
-            pk, unique = [], set()
+            pk, unique, partial = [], set(), {}
             for column, kind, attributes in re.findall(r"^  (\w+) (\w+)(?: \[([^\n]*)\])?\s*$", blocks[name], re.M):
                 expected[column] = (types[kind], not ("not null" in attributes or "pk" in attributes))
                 if "pk" in attributes:
@@ -192,8 +192,19 @@ def test_schema_matches_dbml_and_metadata(migrated):
                 columns = tuple(part.strip() for part in columns.split(","))
                 if "pk" in attributes:
                     pk = list(columns)
-                if "unique" in attributes:
+                predicate = re.search(r"note: 'WHERE ([^']+)'", attributes)
+                if predicate:
+                    index_name = re.search(r"name: '([^']+)'", attributes).group(1)
+                    assert re.search(r"\bunique\b", attributes)
+                    partial[index_name] = (columns, predicate.group(1).lower())
+                elif "unique" in attributes:
                     unique.add(columns)
+            actual_partial = {
+                index["name"]: (tuple(index["column_names"]), predicate.strip("()").lower())
+                for index in inspector.get_indexes(name)
+                if index["unique"] and (predicate := index["dialect_options"].get("postgresql_where"))
+            }
+            assert actual_partial == partial, name
             actual = {c["name"]: (str(c["type"].compile(dialect=connection.dialect)), c["nullable"])
                       for c in inspector.get_columns(name)}
             assert actual == expected, name
