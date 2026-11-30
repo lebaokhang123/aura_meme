@@ -10,10 +10,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import Settings, load_settings
 from app.db import create_db_engine
 from app.models import Base
+from app.production import MIGRATION_ROLE, PRODUCTION_DATABASE, check_database_identity, database_settings, production_enabled
 
 target = context.get_x_argument(as_dictionary=True).get("target", "test")
-if target not in {"test", "e2e", "demo", "qa"}:
-    raise RuntimeError("Migration target must be test, e2e, demo, or qa; development is forbidden.")
+if target not in {"test", "e2e", "demo", "qa", "production"}:
+    raise RuntimeError("Migration target must be test, e2e, demo, qa, or production; development is forbidden.")
 
 if target == 'demo':
     from app.demo import DEMO_REVISION
@@ -25,12 +26,21 @@ if target == 'demo':
     from alembic.script import ScriptDirectory
     if ScriptDirectory.from_config(context.config).get_current_head() != DEMO_REVISION:
         raise RuntimeError('Demo requires reviewed migration head ' + DEMO_REVISION + '.')
-database = "aurameme_" + target
-variable = {"test": "TEST_DATABASE_URL", "e2e": "E2E_DATABASE_URL", "demo": "DEMO_DATABASE_URL", "qa": "DATABASE_URL"}[target]
+if target == "production":
+    options = context.config.cmd_opts
+    operation = getattr(options, "cmd", (None,))[0]
+    if (not production_enabled()
+            or context.get_x_argument(as_dictionary=True).get("confirm") != PRODUCTION_DATABASE
+            or getattr(operation, "__name__", "") not in {"current", "upgrade"}
+            or (operation.__name__ == "upgrade" and getattr(options, "revision", None) != "head")):
+        raise RuntimeError("Production requires runtime=production, confirm=aurameme_prod and current or upgrade head.")
+
+database = PRODUCTION_DATABASE if target == "production" else "aurameme_" + target
+variable = {"test": "TEST_DATABASE_URL", "e2e": "E2E_DATABASE_URL", "demo": "DEMO_DATABASE_URL", "qa": "DATABASE_URL", "production": None}[target]
 
 
 def run_with_connection(connection):
-    if target != 'qa' and make_url(load_settings().database_url.get_secret_value()).database == database:
+    if target not in {'qa', 'production'} and make_url(load_settings().database_url.get_secret_value()).database == database:
         raise RuntimeError(f"Development DATABASE_URL must remain separate from {database}.")
     if connection.dialect.name != "postgresql":
         raise RuntimeError(f"Migrations require PostgreSQL {database}.")
@@ -38,6 +48,10 @@ def run_with_connection(connection):
         raise RuntimeError(f"Migrations are allowed only on {database} for this target.")
     if connection.execute(text("SELECT current_schema()")).scalar_one() != "public":
         raise RuntimeError(f"Migrations require the public schema of {database}.")
+    if target == "production":
+        check_database_identity(connection, MIGRATION_ROLE)
+        lock_key = "aurameme_prod:alembic"
+        connection.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"), {"key": lock_key})
     if target == 'demo':
         from app.demo import demo_connection
         from sqlalchemy import inspect
@@ -62,6 +76,17 @@ def run_with_connection(connection):
 
 
 def run_online():
+    if target == "production":
+        if context.config.attributes.get("connection") is not None:
+            raise RuntimeError("Production migrations require the dedicated mounted credential.")
+        engine = create_db_engine(database_settings(MIGRATION_ROLE))
+        try:
+            with engine.begin() as connection:
+                run_with_connection(connection)
+        finally:
+            engine.dispose()
+        return
+
     connection = context.config.attributes.get("connection")
     if connection is not None:
         run_with_connection(connection)
