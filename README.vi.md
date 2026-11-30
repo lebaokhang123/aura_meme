@@ -53,6 +53,7 @@ Frontend React + Vite, REST API FastAPI và cơ sở dữ liệu PostgreSQL. H�
 ## Cài đặt và khởi chạy
 
 Để chạy stack cục bộ cô lập qua Docker Desktop hoặc Docker Engine, xem [hướng dẫn Docker Compose](docs/docker-local.md).
+Xem [hướng dẫn production readiness](docs/docker-production.md) để cấu hình HTTPS, role database riêng và runtime secret.
 
 **Yêu cầu:** Node.js 22.12+ · Python 3.12+ · PostgreSQL 15+. Các lệnh bên dưới sử dụng Windows PowerShell và PostgreSQL local.
 
