@@ -50,11 +50,17 @@ React + Vite frontend, FastAPI REST API and PostgreSQL database. Session-based a
 | [Lê Bảo Khang](https://github.com/lebaokhang123) | Team Lead / System Development |
 | [Phan Trung Kiên](https://github.com/phTrKi3n) | Team Member / System Development |
 
+## Release and deployment
+
+v1.1.0 adds a reproducible Docker stack and an isolated HTTPS production lab. The website is available for local or private Homelab use. See the [release notes, architecture and recovery procedure](docs/releases/v1.1.0.md) and the [GitHub Releases page](https://github.com/lebaokhang123/aura_meme/releases) for published versions.
+
 ## Getting Started
 
 To run the isolated local stack with Docker Desktop or Docker Engine, follow the [Docker Compose quick start](docs/docker-local.md).
 The [monitoring overlay](docs/monitoring.md) provisions loopback dashboards and local alert rules.
 For HTTPS, separate database roles and runtime secrets, see the [production readiness guide](docs/docker-production.md).
+
+### Native development setup
 
 **Requirements:** Node.js 22.12+ · Python 3.12+ · PostgreSQL 15+. The commands below use Windows PowerShell and a local PostgreSQL instance.
 
@@ -105,7 +111,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Backend health: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health).
 
 > [!NOTE]
-> A fresh database starts without the private demo catalog, posts, categories or administrator accounts. Guest browsing and local registration/login are available; full Aura and Vault behavior requires approved catalog and policy provisioning. The Rank page is still an MVP placeholder. Google sign-in, SMTP and external payment integrations require separate configuration. This is a local MVP/source distribution, not a production deployment guide.
+> A fresh database starts without the private demo catalog, posts, categories or administrator accounts. Guest browsing and local registration/login are available; full Aura and Vault behavior requires approved catalog and policy provisioning. The Rank page is still an MVP placeholder. Google sign-in, SMTP and external payment integrations require separate configuration.
 
 ### Verification
 

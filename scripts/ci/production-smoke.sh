@@ -96,6 +96,78 @@ try:
 except ConfigurationError as error: assert "already exists" in str(error)
 else: raise AssertionError("Repeated bootstrap was allowed")
 '
+# Exercise live HTTPS against the app and record synthetic data to restore.
+base=https://aurameme.test:18443
+request --fail "$base/" -o "$w/page.html"
+grep -F 'id="root"' "$w/page.html" >/dev/null
+request --fail "$base/explore" -o "$w/explore.html"
+grep -F 'id="root"' "$w/explore.html" >/dev/null
+csrf() {
+  request --fail --cookie "$w/cookies" --cookie-jar "$w/cookies" "$base/api/v1/auth/csrf" |
+    jq -er '.csrf_token'
+}
+mutation() {
+  local token
+  token=$(csrf)
+  request --fail --cookie "$w/cookies" --cookie-jar "$w/cookies" \
+    -H "Origin: $base" -H "X-CSRF-Token: $token" "$@"
+}
+touch "$w/cookies"
+mutation -H 'Content-Type: application/json' \
+  -d '{"email":"synthetic@example.com","password":"Synthetic-Integration-Only"}' "$base/api/v1/auth/login" |
+  jq -e '.username=="synthetic_founder"' >/dev/null
+category=$(mutation -H 'Content-Type: application/json' -d '{"name":"Release rehearsal","slug":"release-proof"}' \
+  "$base/api/v1/admin/categories" | jq -er '.id')
+docker exec "$id" python -c 'from PIL import Image; import sys; Image.new("RGB",(16,16),"navy").save(sys.stdout.buffer,"PNG")' > "$w/test.png"
+media=$(mutation -F "file=@$w/test.png;type=image/png" "$base/api/v1/media" | jq -er '.id')
+post=$(jq -nc --arg category "$category" --arg media "$media" \
+  '{title:"Release rehearsal",content:"Synthetic restore proof",category_id:$category,media_id:$media,status:"published"}' |
+  mutation -H 'Content-Type: application/json' --data-binary @- "$base/api/v1/posts" | jq -er '.id')
+public_post="$base/api/v1/posts/$post"
+media_url=$(request --fail "$public_post" | jq -er '.media_url | select(startswith("/api/v1/media/"))')
+request --fail "$base$media_url" -o "$w/served.png"
+media_sha=$(sha256sum "$w/served.png" | cut -d' ' -f1)
+echo 'Release HTTPS, SPA fallback, login/CSRF, admin category, publish and public image PASS'
+
+# Restore on a different database inside this disposable cluster.
+snapshot() {
+  docker exec "$pg" psql -XAt -v ON_ERROR_STOP=1 -U postgres -d "$1" -c \
+    "SELECT version_num FROM alembic_version;
+     SELECT count(*) FROM users WHERE username='synthetic_founder';
+     SELECT count(*) FROM posts WHERE title='Release rehearsal' AND status='published';
+     SELECT count(*) FROM media_uploads WHERE status='ready';"
+}
+before=$(snapshot aurameme_prod)
+test "$(tail -n 3 <<<"$before")" = "$(printf '%s\n' 1 1 1)"
+docker exec "$pg" pg_dump -Fc --no-owner --no-acl -U postgres aurameme_prod > "$w/release.dump"
+docker exec "$pg" createdb -U postgres -O aurameme_migrator -T template0 aurameme_release_restore
+docker exec -i "$pg" pg_restore --exit-on-error --single-transaction --no-owner --no-acl \
+  --role=aurameme_migrator -U postgres -d aurameme_release_restore < "$w/release.dump"
+test "$(snapshot aurameme_release_restore)" = "$before"
+
+docker exec "$id" sh -ec 'printf "Synthetic catalog volume proof\n" > /var/lib/aurameme/catalog/release-proof.txt'
+catalog_sha=$(docker exec "$id" sha256sum /var/lib/aurameme/catalog/release-proof.txt | cut -d' ' -f1)
+storage_checksums='find media catalog -type f -exec sha256sum {} + | sort'
+original=$(docker exec "$id" sh -ec "cd /var/lib/aurameme; $storage_checksums")
+test "$(wc -l <<<"$original")" -eq 2
+docker exec "$id" tar -C /var/lib/aurameme -cf - media catalog > "$w/release-storage.tar"
+sha256sum "$w/release.dump" "$w/release-storage.tar"
+restored=$(docker run --rm -i --network none \
+  --tmpfs /var/lib/aurameme/media:rw,uid=10001,gid=10001,mode=0700 \
+  --tmpfs /var/lib/aurameme/catalog:rw,uid=10001,gid=10001,mode=0700 \
+  --entrypoint sh aurameme-d03-backend:local -ec "cd /var/lib/aurameme; tar -xf -; $storage_checksums" \
+  < "$w/release-storage.tar")
+test "$restored" = "$original" || { echo "Restored media/catalog checksum mismatch" >&2; exit 1; }
+echo 'Release logical PostgreSQL and media/catalog restore PASS'
+
+dc restart backend frontend
+dc up -d --no-build --wait --wait-timeout 65
+request --fail "$public_post" | jq -e '.title=="Release rehearsal"' >/dev/null
+request --fail "$base$media_url" -o "$w/restarted.png"
+test "$(sha256sum "$w/restarted.png" | cut -d' ' -f1)" = "$media_sha"
+test "$(docker exec "$(dc ps -q backend)" sha256sum /var/lib/aurameme/catalog/release-proof.txt | cut -d' ' -f1)" = "$catalog_sha"
+echo 'Release post and media/catalog persistence across restart PASS'
+
 docker stop "$pg" >/dev/null
 test "$(request https://aurameme.test:18443/health)" = '{"status":"ok"}'
 test "$(request -o /dev/null -w '%{http_code}' https://aurameme.test:18443/ready)" = 503
