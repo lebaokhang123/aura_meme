@@ -8,6 +8,7 @@ dist/
 /docs/plan
 .env
 .env.*
+!/.env.example
 !backend/.env.example
 .venv/
 /backend/.local/
