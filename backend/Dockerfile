@@ -7,11 +7,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MEDIA_STORAGE_ROOT=/var/lib/aurameme/media \
     CATALOG_STORAGE_ROOT=/var/lib/aurameme/catalog
 
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /opt/aurameme/backend
 COPY --chmod=0644 backend/pyproject.toml backend/requirements-ci.txt ./
 # Install only runtime dependencies, constrained by the versions used in CI.
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -c 'import tomllib; print(*tomllib.load(open("pyproject.toml", "rb"))["project"]["dependencies"], sep="\n")' > /tmp/aurameme-runtime.txt \
+    && python -m pip install pip==26.3 \
     && python -m pip install --constraint requirements-ci.txt --requirement /tmp/aurameme-runtime.txt \
     && python -m pip check \
     && rm /tmp/aurameme-runtime.txt

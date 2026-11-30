@@ -14,6 +14,9 @@ COPY scripts/production-tailwind.mjs ./scripts/
 RUN node scripts/production-tailwind.mjs
 
 FROM nginxinc/nginx-unprivileged:stable-alpine AS assets
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY --from=build --chmod=u=rwX,go=rX /app/dist/ /usr/share/nginx/html/
 
 EXPOSE 8080

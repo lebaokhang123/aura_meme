@@ -76,7 +76,7 @@ jobs:
             shift 2
             local -a restore=()
             if [[ -f "$cache/$kind/index.json" ]]; then restore=(--cache-from "type=local,src=$cache/$kind"); fi
-            docker buildx build --load --tag "$image" "${restore[@]}" --cache-to "type=local,dest=$next/$kind,mode=max" "$@"
+            docker buildx build --pull --load --tag "$image" "${restore[@]}" --cache-to "type=local,dest=$next/$kind,mode=max" "$@"
           }
           build backend aurameme-d03-backend:local -f backend/Dockerfile . & backend=$!
           build frontend aurameme-d03-frontend:local --target production frontend & frontend=$!
