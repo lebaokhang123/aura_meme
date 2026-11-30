@@ -2,13 +2,16 @@
 set -Eeuo pipefail
 root=$(pwd)
 suite="${1:-aurameme-ci-postgres:local}"
+database=aurameme-ci-postgres-runtime:local
 tag=$(openssl rand -hex 10)
 db="aurameme-ci-pg-$tag"
 label=io.aurameme.ci.pg
 export POSTGRES_PASSWORD=$(openssl rand -hex 24)
 password=$(openssl rand -hex 24)
-id=$(docker run -d --rm --network none --name "$db" --label "$label=$tag" --tmpfs /var/lib/postgresql/data:rw \
-    -e POSTGRES_PASSWORD postgres:17 -c listen_addresses=127.0.0.1)
+export AURAMEME_DB_PASSWORD=$(openssl rand -hex 32)
+id=$(docker run -d --rm --network none --name "$db" --label "$label=$tag" --tmpfs /var/lib/postgresql/data:rw,uid=70,gid=70,mode=0700 \
+    -e POSTGRES_PASSWORD -e AURAMEME_DB_PASSWORD -e POSTGRES_DB=aurameme_qa \
+    -e POSTGRES_INITDB_ARGS=--locale=C.UTF-8 "$database" -c listen_addresses=127.0.0.1)
 cleanup() {
     if [[ $(docker inspect -f '{{index .Config.Labels "io.aurameme.ci.pg"}}' "$id" 2>/dev/null) == "$tag" ]]; then
         docker stop -t 5 "$id" >/dev/null

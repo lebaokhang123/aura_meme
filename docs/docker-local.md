@@ -1,5 +1,8 @@
 # Chạy AuraMeme bằng Docker Compose trên máy local
 
+**PostgreSQL Alpine** dùng volume mới khi chuyển từ image Debian. Nếu project cũ còn PGDATA Debian, giữ nguyên project và volume để rollback, tạo Compose project khác, rồi khôi phục logical backup theo [quy trình DevSecOps](devsecops.md). Entrypoint sẽ từ chối mở PGDATA chưa được khởi tạo bởi image Alpine của AuraMeme.
+
+
 Cần Docker Engine với Linux containers, Docker Compose v2 và BuildKit. Các lệnh bên dưới chạy từ thư mục gốc của repository.
 
 ## Khởi động

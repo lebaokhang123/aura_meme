@@ -16,7 +16,11 @@ docker network create --internal "$net" >/dev/null
 export POSTGRES_PASSWORD=$(openssl rand -hex 32)
 pg_app=$(openssl rand -hex 32)
 pg_migrate=$(openssl rand -hex 32)
-docker run -d --name "$pg" --network "$net" --network-alias database --tmpfs /var/lib/postgresql/data:rw -e POSTGRES_PASSWORD postgres:17 >/dev/null
+export AURAMEME_DB_PASSWORD=$(openssl rand -hex 32)
+docker run -d --name "$pg" --network "$net" --network-alias database \
+  --tmpfs /var/lib/postgresql/data:rw,uid=70,gid=70,mode=0700 \
+  -e POSTGRES_PASSWORD -e AURAMEME_DB_PASSWORD -e POSTGRES_DB=aurameme_qa \
+  -e POSTGRES_INITDB_ARGS=--locale=C.UTF-8 aurameme-ci-postgres-runtime:local >/dev/null
 for i in {1..40}; do
   if docker exec "$pg" pg_isready -q -h 127.0.0.1; then break; fi
   sleep 1

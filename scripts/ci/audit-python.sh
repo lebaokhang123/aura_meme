@@ -2,7 +2,11 @@
 set -Eeuo pipefail
 work=$(mktemp -d)
 trap 'rm -f -- "$work/runtime.txt" "$work/runtime.json" "$work/tests.json"; rmdir -- "$work"' EXIT
-docker run --rm --network none --entrypoint python aurameme-d03-backend:local -m pip list --format freeze > "$work/runtime.txt"
+docker run --rm --network none --entrypoint python aurameme-d03-backend:local -c '
+import importlib.metadata as metadata
+for dist in metadata.distributions():
+    print("{}=={}".format(dist.metadata["Name"], dist.version))
+' > "$work/runtime.txt"
 audit() {
     local manifest=$1 report=$2 status=0
     pip-audit --no-deps --disable-pip --requirement "$manifest" --format json --output "$report" || status=$?

@@ -32,14 +32,17 @@ def docker(*args, **kwargs):
     return subprocess.run(["docker", *args], check=True, **kwargs)
 
 
-def run_disposable(image, regressions):
+def run_disposable(image, regressions, postgres_image):
     token = secrets.token_hex(16)
     name = "aurameme-fp-" + token
     password = secrets.token_hex(24)
-    env = {**os.environ, "POSTGRES_PASSWORD": secrets.token_hex(24)}
+    env = {**os.environ, "POSTGRES_PASSWORD": secrets.token_hex(24),
+           "AURAMEME_DB_PASSWORD": secrets.token_hex(32)}
     container_id = docker(
         "run", "--detach", "--rm", "--network", "none", "--name", name,
-        "--label", f"{LABEL}={token}", "--env", "POSTGRES_PASSWORD", "postgres:17",
+        "--label", f"{LABEL}={token}", "--env", "POSTGRES_PASSWORD",
+        "--env", "AURAMEME_DB_PASSWORD", "--env", "POSTGRES_DB=aurameme_qa",
+        "--env", "POSTGRES_INITDB_ARGS=--locale=C.UTF-8", postgres_image,
         "-c", "listen_addresses=127.0.0.1", "-c", f"cluster_name={name}",
         env=env, capture_output=True, text=True,
     ).stdout.strip()
@@ -98,6 +101,7 @@ def run_disposable(image, regressions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True, help="Local Python image with requirements-ci.txt installed")
+    parser.add_argument("--postgres-image", default="postgres:17")
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--regressions", action="store_true", help="Run related suites after the last isolated run")
     args = parser.parse_args()
@@ -106,7 +110,7 @@ def main():
     docker("image", "inspect", args.image, stdout=subprocess.DEVNULL)
     for index in range(args.repeat):
         print(f"Disposable PostgreSQL acceptance run {index + 1}/{args.repeat}", flush=True)
-        run_disposable(args.image, args.regressions and index == args.repeat - 1)
+        run_disposable(args.image, args.regressions and index == args.repeat - 1, args.postgres_image)
 
 
 if __name__ == "__main__":

@@ -22,21 +22,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Build the disposable PostgreSQL image
+        run: docker build --tag aurameme-ci-postgres-runtime:local docker/postgres
       - name: Build Linux test image from the pinned dependency list
         run: |
           context="$(mktemp -d)"
           cp backend/requirements-ci.txt "$context/"
-          docker build --tag aurameme-ci-postgres:local -f - "$context" <<'DOCKERFILE'
-          FROM python:3.12-slim-bookworm
+          base=$(awk '$1=="FROM" {print $2; exit}' backend/Dockerfile)
+          docker build --build-arg "PYTHON_BASE=$base" --tag aurameme-ci-postgres:local -f - "$context" <<'DOCKERFILE'
+          ARG PYTHON_BASE=python:3.12-alpine3.24
+          FROM ${PYTHON_BASE}
+          RUN apk upgrade --no-cache
           WORKDIR /opt/aurameme/backend
           COPY requirements-ci.txt /tmp/requirements-ci.txt
-          RUN python -m pip install --no-cache-dir -r /tmp/requirements-ci.txt && python -m pip check
+          RUN python -m pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements-ci.txt && python -m pip check
           DOCKERFILE
       - name: Test PostgreSQL against a fresh cluster with no external network
         run: bash scripts/ci/postgres-integration.sh aurameme-ci-postgres:local
       - name: Run commit-heavy Final Polish cases with the dedicated harness
         if: ${{ !cancelled() }}
-        run: python3 -B backend/tests/run_final_polish_disposable.py --image aurameme-ci-postgres:local
+        run: python3 -B backend/tests/run_final_polish_disposable.py --image aurameme-ci-postgres:local --postgres-image aurameme-ci-postgres-runtime:local
       - name: Describe coverage boundaries
         if: always()
         run: |
@@ -86,6 +91,10 @@ jobs:
           [[ "$failed" == 0 ]]
           rm -rf -- "$cache"
           mv -- "$next" "$cache"
+      - name: Verify native backend wheels, fonts and crypto
+        run: docker run --rm -i --network none --entrypoint python aurameme-d03-backend:local - < scripts/ci/runtime-native-smoke.py
+      - name: Verify a disposable Debian-to-Alpine logical restore
+        run: bash scripts/ci/postgres-alpine-restore.sh
       - name: Verify production HTTPS, database isolation and grants
         run: bash scripts/ci/production-smoke.sh
       - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
@@ -156,11 +165,11 @@ jobs:
             gitleaks git --redact=100 --no-banner --log-opts="$HEAD_SHA" . || failed=1
           fi
           exit "$failed"
-      - name: Report filesystem dependencies and infrastructure misconfigurations
+      - name: Gate infrastructure misconfigurations and report filesystem dependencies
         if: ${{ !cancelled() }}
         run: |
           trivy fs --timeout 6m --scanners vuln,misconfig --format json --output "$RUNNER_TEMP/filesystem.json" "$RUNNER_TEMP/source"
-          bash scripts/ci/print-trivy.sh "$RUNNER_TEMP/filesystem.json" report
+          bash scripts/ci/print-trivy.sh "$RUNNER_TEMP/filesystem.json" filesystem
 
   npm:
     name: npm runtime and development advisories
