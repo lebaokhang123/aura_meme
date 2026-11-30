@@ -145,6 +145,9 @@ wait_until 70 metric_present 'pg_up{job="postgres"}'
 echo 'Disposable frontend and database outage fired alerts; both services recovered PASS'
 
 dc restart prometheus grafana
+prom="http://$(dc port prometheus 9090)"
+grafana="http://$(dc port grafana 3000)"
 wait_until 60 dashboard
+wait_until 60 targets
 test "$(query "$counter" --data-urlencode "time=$at" | jq -er '.data.result[0].value[1]')" = "$before"
 echo 'Provisioned dashboard and historical Prometheus sample persisted across restart PASS'
