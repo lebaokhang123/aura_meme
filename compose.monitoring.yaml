@@ -1,0 +1,135 @@
+# Optional overlay for compose.yaml on a Linux Docker host.
+x-monitoring: &monitoring
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  pids_limit: 128
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "5m", max-file: "2"}
+
+services:
+  backend:
+    environment:
+      AURAMEME_METRICS_TOKEN_FILE: /run/secrets/metrics_token
+    secrets: [metrics_token]
+    networks: [edge, data, telemetry]
+
+  frontend:
+    networks: [edge, telemetry]
+
+  prometheus:
+    <<: *monitoring
+    # Upstream build at verified revision abe91c0c with x/net v0.63.0.
+    image: docker.io/prom/prometheus:main@sha256:41081b75c7afafd52415d592d48872cefd317a017f9c3c8bde18e28ae49f368b
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=3d
+      - --storage.tsdb.retention.size=256MB
+    ports: ["127.0.0.1:${AURAMEME_PROMETHEUS_PORT:-19090}:9090"]
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+    tmpfs: ["/tmp:size=16m"]
+    secrets: [metrics_token]
+    networks: [telemetry, monitoring_ui]
+    mem_limit: 256m
+    cpus: 0.75
+
+  grafana:
+    <<: *monitoring
+    image: aurameme-d05-grafana:local
+    build: ./monitoring/grafana
+    pull_policy: never
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_METRICS_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    ports: ["127.0.0.1:${AURAMEME_GRAFANA_PORT:-13000}:3000"]
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    tmpfs: ["/tmp:size=16m"]
+    secrets: [grafana_password]
+    networks: [telemetry, monitoring_ui]
+    mem_limit: 256m
+    cpus: 0.5
+
+  node-exporter:
+    <<: *monitoring
+    image: docker.io/prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
+    command:
+      - --path.procfs=/host/proc
+      - --collector.disable-defaults
+      - --collector.cpu
+      - --no-collector.cpu.info
+      - --collector.meminfo
+      - --collector.stat
+      - --collector.diskstats
+    volumes:
+      - /proc:/host/proc:ro
+    networks: [telemetry]
+    mem_limit: 64m
+    cpus: 0.25
+
+  postgres-exporter:
+    <<: *monitoring
+    image: ghcr.io/prometheus-community/postgres-exporter:v0.21.1@sha256:b0ba6fa4d10f8c0a567566058ddd56b5b1063e225631f1703db0bfac07805cb8
+    environment:
+      DATA_SOURCE_USER: aurameme_monitor
+    command:
+      - --datasource.uri=db:5432/aurameme_qa?sslmode=disable&connect_timeout=2
+      - --datasource.pass-file=/run/secrets/postgres_monitor_password
+      - --collection-timeout=3s
+      - --disable-default-metrics
+      - --no-collector.settings
+      - --no-collector.stat_activity
+      - --no-collector.stat_archiver
+      - --no-collector.stat_replication
+      - --no-collector.replication_slots
+    secrets: [postgres_monitor_password]
+    networks: [telemetry, data]
+    mem_limit: 64m
+    cpus: 0.25
+
+  service-probes:
+    <<: *monitoring
+    image: aurameme-d02-backend:local
+    pull_policy: never
+    entrypoint: [python, /opt/probes.py]
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1', 9200), timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+    volumes:
+      - ./monitoring/probes.py:/opt/probes.py:ro
+    networks: [telemetry]
+    mem_limit: 48m
+    cpus: 0.25
+
+networks:
+  telemetry:
+    internal: true
+  monitoring_ui:
+
+secrets:
+  metrics_token:
+    file: "${AURAMEME_MONITOR_SECRETS_DIR:?Set a private monitoring secret directory}/metrics_token"
+  grafana_password:
+    file: "${AURAMEME_MONITOR_SECRETS_DIR}/grafana_password"
+  postgres_monitor_password:
+    file: "${AURAMEME_MONITOR_SECRETS_DIR}/postgres_monitor_password"
+
+volumes:
+  prometheus_data:
+  grafana_data:

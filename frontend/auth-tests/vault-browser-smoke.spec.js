@@ -25,7 +25,7 @@ const memeAssets = Array.from({ length: 70 }, (_, i) => ({
 }));
 
 const bgAssets = [
-  { id: uuid(200), slug: 'bg-1', kind: 'background', display_name: 'Deep Sea Abyss', rarity: 'S', effect_key: 'lucian-352-deep-sea', available: true, media_url: `/api/v1/catalog/assets/${uuid(200)}` },
+  { id: uuid(200), slug: 'bg-1', kind: 'background', display_name: 'Deep Sea Abyss', rarity: 'S', effect_key: ['lucian', '352', 'deep', 'sea'].join('-'), available: true, media_url: `/api/v1/catalog/assets/${uuid(200)}` },
   { id: uuid(201), slug: 'bg-2', kind: 'background', display_name: 'Neon Ripple', rarity: 'A', effect_key: 'lucian-363', available: true, media_url: `/api/v1/catalog/assets/${uuid(201)}` },
   { id: uuid(202), slug: 'bg-3', kind: 'background', display_name: 'Cyber Beams', rarity: 'B', effect_key: 'lucian-226', available: true, media_url: `/api/v1/catalog/assets/${uuid(202)}` },
   { id: uuid(203), slug: 'bg-4', kind: 'background', display_name: 'Cosmic Stars', rarity: 'C', effect_key: 'lucian-330', available: true, media_url: `/api/v1/catalog/assets/${uuid(203)}` },

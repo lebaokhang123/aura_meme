@@ -4,13 +4,15 @@ from typing import Literal
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-from uuid import uuid4
 from pydantic import BaseModel, ValidationError
 
 from app.config import AuthSettings, ConfigurationError, EmailSettings, GoogleAuthSettings, PremiumSettings, VaultSettings, load_settings
 from app.db import create_db_engine
+from app.observability import ObservabilityMiddleware, metrics, request_id
+from app.production import APP_ROLE, check_database_identity, database_settings, migration_heads, production_auth, production_enabled, public_origin
 from app.auth_schemas import CooldownDetails
 from app.auth import router
 from app.password_reset import router as password_reset_router
@@ -44,11 +46,15 @@ from app.security import AuthBoundaryMiddleware, AuthError, AuthRuntime
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    engine = create_db_engine(load_settings())
+    production = production_enabled()
+    origin = public_origin() if production else None
+    app.state.public_origin = origin
+    app.state.migration_heads = migration_heads() if production else None
+    engine = create_db_engine(database_settings() if production else load_settings())
     app.state.engine = engine
     try:
         try:
-            app.state.auth = AuthRuntime(AuthSettings())
+            app.state.auth = AuthRuntime(production_auth(origin) if origin else AuthSettings())
         except ValidationError:
             raise ConfigurationError("Invalid authentication configuration; check AUTH_SIGNING_KEY, AUTH_ENVIRONMENT and AUTH_ALLOWED_ORIGINS.") from None
         app.state.auth_session_factory = lambda: Session(engine)
@@ -73,7 +79,9 @@ async def lifespan(app: FastAPI):
             cancel_url=app.state.premium.paypal_cancel_url,
         )
         app.state.google_auth = GoogleTokenVerifier(GoogleAuthSettings())
-        app.state.email_service = EmailService(EmailSettings())
+        app.state.email_service = EmailService(
+            EmailSettings(_env_file=None, app_public_url=origin) if origin else EmailSettings()
+        )
         app.state.presence = PresenceStore()
         yield
     finally:
@@ -112,7 +120,7 @@ def error_response(status, code, message, retry_after=None, details=None):
     headers = {"Cache-Control": "no-store"}
     if retry_after:
         headers["Retry-After"] = str(retry_after)
-    error = {"code": code, "message": message, "request_id": "req_" + uuid4().hex}
+    error = {"code": code, "message": message, "request_id": request_id()}
     if isinstance(details, dict) and isinstance(details.get("next_open_at"), str):
         try:
             error["details"] = CooldownDetails(next_open_at=details["next_open_at"]).model_dump(mode="json")
@@ -139,6 +147,11 @@ async def database_error(request, error):
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
+    origin = getattr(request.app.state, "public_origin", None)
+    if origin and request.url.path not in {"/health", "/ready", "/metrics"} and (
+        request.url.scheme != "https" or request.headers.get("host") != origin.removeprefix("https://")
+    ):
+        return error_response(403, "FORBIDDEN", "Invalid production HTTPS host.")
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
@@ -154,6 +167,10 @@ async def security_headers(request: Request, call_next):
     return response
 
 
+app.add_middleware(ObservabilityMiddleware)
+app.add_api_route("/metrics", metrics, methods=["GET"], include_in_schema=False)
+
+
 class HealthResponse(BaseModel):
     status: Literal["ok"]
 
@@ -162,8 +179,25 @@ class HealthResponse(BaseModel):
     "/health",
     response_model=HealthResponse,
     operation_id="health",
-    summary="Health check (process readiness)",
+    summary="Liveness check (process only)",
     tags=["Health"],
 )
 def health() -> HealthResponse:
     return HealthResponse(status="ok")
+
+@app.get("/ready", include_in_schema=False)
+def ready(request: Request):
+    try:
+        with request.app.state.engine.connect() as connection:
+            connection.execute(text("SET TRANSACTION READ ONLY"))
+            connection.execute(text("SET LOCAL statement_timeout = '2000ms'"))
+            heads = request.app.state.migration_heads
+            if heads is not None:
+                check_database_identity(connection, APP_ROLE)
+                if set(connection.scalars(text("SELECT version_num FROM alembic_version"))) != heads:
+                    raise ConfigurationError("Production migration head differs.")
+            else:
+                connection.execute(text("SELECT 1"))
+    except (ConfigurationError, SQLAlchemyError):
+        return JSONResponse(status_code=503, content={"status": "unavailable"})
+    return {"status": "ready"}

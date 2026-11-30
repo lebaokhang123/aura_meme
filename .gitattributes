@@ -6,3 +6,7 @@ AGENTS.md export-ignore
 run.bat export-ignore
 run_qa.bat export-ignore
 
+# Docker operational scripts also run from Windows checkouts via WSL.
+scripts/docker/*.sh text eol=lf
+scripts/ci/*.sh text eol=lf
+docker/postgres/*.sh text eol=lf

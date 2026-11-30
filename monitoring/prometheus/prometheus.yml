@@ -1,0 +1,34 @@
+global:
+  scrape_interval: 15s
+  scrape_timeout: 8s
+  evaluation_interval: 15s
+  sample_limit: 10000
+
+rule_files: [alerts.yml]
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+  - job_name: backend
+    authorization:
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: ["backend:8000"]
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: node_(cpu_seconds_total|memory_(MemAvailable|MemTotal)_bytes|boot_time_seconds|disk_(read|written)_bytes_total)
+        action: keep
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: pg_up
+        action: keep
+  - job_name: service-probes
+    static_configs:
+      - targets: ["service-probes:9200"]

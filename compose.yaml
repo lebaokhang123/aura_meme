@@ -1,0 +1,89 @@
+name: aurameme-d02-local
+
+x-database-url: &database-url "postgresql+psycopg://aurameme:${AURAMEME_DB_PASSWORD:?Set AURAMEME_DB_PASSWORD in .env}@db:5432/aurameme_qa"
+x-unprivileged: &unprivileged
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  db:
+    image: aurameme-d02-postgres:local
+    build: ./docker/postgres
+    <<: *unprivileged
+    environment:
+      POSTGRES_DB: aurameme_qa
+      POSTGRES_USER: postgres
+      POSTGRES_INITDB_ARGS: --locale=C.UTF-8
+      POSTGRES_PASSWORD: "${AURAMEME_POSTGRES_PASSWORD:?Set AURAMEME_POSTGRES_PASSWORD in .env}"
+      AURAMEME_DB_PASSWORD: "${AURAMEME_DB_PASSWORD:?Set AURAMEME_DB_PASSWORD in .env}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: [CMD, pg_isready, -q, -h, 127.0.0.1, -U, postgres, -d, aurameme_qa]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    stop_grace_period: 45s
+
+  migrate:
+    <<: *unprivileged
+    image: aurameme-d02-backend:local
+    pull_policy: never
+    command: [alembic, -x, target=qa, upgrade, head]
+    environment:
+      DATABASE_URL: *database-url
+    healthcheck:
+      disable: true
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [data]
+
+  backend:
+    <<: *unprivileged
+    image: aurameme-d02-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: *database-url
+      AUTH_SIGNING_KEY: "${AURAMEME_SIGNING_KEY:?Set AURAMEME_SIGNING_KEY in .env}"
+      AUTH_ENVIRONMENT: development
+      AUTH_ALLOWED_ORIGINS: '["http://127.0.0.1:${AURAMEME_HTTP_PORT:-18080}"]'
+      APP_PUBLIC_URL: "http://127.0.0.1:${AURAMEME_HTTP_PORT:-18080}"
+      EMAIL_MODE: disabled
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - media_data:/var/lib/aurameme/media
+      - catalog_data:/var/lib/aurameme/catalog
+    networks: [edge, data]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    stop_grace_period: 30s
+
+  frontend:
+    <<: *unprivileged
+    image: aurameme-d02-frontend:local
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${AURAMEME_HTTP_PORT:-18080}:8080"
+    networks: [edge]
+
+networks:
+  edge:
+  data:
+    internal: true
+
+volumes:
+  postgres_data:
+  media_data:
+  catalog_data:

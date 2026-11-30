@@ -9,10 +9,11 @@ import secrets
 from threading import Lock
 import time
 from starlette.responses import JSONResponse
-from uuid import uuid4
 
 from argon2 import PasswordHasher, Type
 from argon2.exceptions import VerificationError, InvalidHashError
+
+from app.observability import request_id
 
 
 TOKEN = re.compile(r"^[A-Za-z0-9_-]{43}$")
@@ -188,7 +189,7 @@ class AuthBoundaryMiddleware:
             if error.retry_after:
                 headers["Retry-After"] = str(error.retry_after)
             response = JSONResponse({"error": {"code": error.code, "message": error.message,
-                                               "request_id": "req_" + uuid4().hex}},
+                                               "request_id": request_id()}},
                                     status_code=error.status, headers=headers)
             return await response(scope, receive, send)
         await self.app(scope, receive, send)

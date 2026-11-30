@@ -1,0 +1,4 @@
+# D03 historical pytest fixtures generated synthetic signing keys under tmp_path.
+# Current fixtures use token_hex(32). These entries match only two historical lines.
+f7a9a47aca0a35eaa4612c53a2b4aab9f342cd70:backend/tests/test_production.py:generic-api-key:41
+f7a9a47aca0a35eaa4612c53a2b4aab9f342cd70:backend/tests/test_production.py:generic-api-key:76

@@ -1,0 +1,91 @@
+name: aurameme-production
+
+x-backend-image: &backend-image
+  image: aurameme-d03-backend:local
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+x-runtime: &runtime
+  AURAMEME_RUNTIME: production
+  AURAMEME_PUBLIC_ORIGIN: "${AURAMEME_PUBLIC_ORIGIN:?Set a canonical HTTPS origin}"
+  EMAIL_MODE: disabled
+
+services:
+  frontend:
+    image: aurameme-d03-frontend:local
+    build:
+      context: ./frontend
+      target: production
+    ports:
+      - "127.0.0.1:${AURAMEME_HTTPS_PORT:-18443}:8443"
+    networks:
+      edge:
+        ipv4_address: 172.29.17.2
+    secrets: [tls_certificate, tls_key]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      backend:
+        condition: service_healthy
+    stop_grace_period: 30s
+
+  backend:
+    <<: *backend-image
+    command: [python, -m, uvicorn, app.main:app, --host, 0.0.0.0, --port, "8000",
+              --workers, "1", --proxy-headers, --forwarded-allow-ips, 172.29.17.2,
+              --no-access-log, --timeout-graceful-shutdown, "20"]
+    environment: *runtime
+    secrets: [database_url, auth_signing_key]
+    networks:
+      edge:
+        ipv4_address: 172.29.17.3
+      data: {}
+    volumes:
+      - media_data:/var/lib/aurameme/media
+      - catalog_data:/var/lib/aurameme/catalog
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    stop_grace_period: 30s
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=3).close()"]
+
+  migrate:
+    <<: *backend-image
+    profiles: [maintenance]
+    command: [alembic, -x, target=production, -x, confirm=aurameme_prod, upgrade, head]
+    environment:
+      AURAMEME_RUNTIME: production
+    secrets: [migration_db_url]
+    networks: [data]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      disable: true
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.29.17.0/29
+  data:
+    external: true
+    name: "${AURAMEME_DB_NETWORK:?Set the dedicated production database network}"
+
+volumes:
+  media_data:
+  catalog_data:
+
+secrets:
+  database_url:
+    file: "${AURAMEME_SECRETS_DIR:?Set an absolute private secrets directory}/database_url"
+  migration_db_url:
+    file: "${AURAMEME_SECRETS_DIR}/migration_db_url"
+  auth_signing_key:
+    file: "${AURAMEME_SECRETS_DIR}/auth_signing_key"
+  tls_certificate:
+    file: "${AURAMEME_SECRETS_DIR}/tls_certificate"
+  tls_key:
+    file: "${AURAMEME_SECRETS_DIR}/tls_key"

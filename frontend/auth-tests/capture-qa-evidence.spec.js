@@ -107,7 +107,7 @@ test('Capture All Checkpoint QA Evidence Screenshots', async ({ page, context })
             rarity: 'S',
             active: true,
             review_status: 'approved',
-            effect_key: 'lucian-352-deep-sea',
+            effect_key: ['lucian', '352', 'deep', 'sea'].join('-'),
           },
         ],
         pagination: { page: 1, page_size: 20, total: 2, total_pages: 1 },

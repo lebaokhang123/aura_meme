@@ -50,7 +50,16 @@ Frontend React + Vite, REST API FastAPI và cơ sở dữ liệu PostgreSQL. H�
 | [Lê Bảo Khang](https://github.com/lebaokhang123) | Trưởng nhóm / Phát triển hệ thống |
 | [Phan Trung Kiên](https://github.com/phTrKi3n) | Thành viên / Phát triển hệ thống |
 
+## Phiên bản và triển khai
+
+v1.1.0 bổ sung Docker Compose và môi trường nghiệm thu HTTPS cô lập. Website hỗ trợ chạy local hoặc Homelab riêng. Xem [ghi chú phiên bản, kiến trúc và cách khôi phục](docs/releases/v1.1.0.md) và [các phiên bản đã phát hành trên GitHub](https://github.com/lebaokhang123/aura_meme/releases).
+
 ## Cài đặt và khởi chạy
+
+Để chạy stack cục bộ cô lập qua Docker Desktop hoặc Docker Engine, xem [hướng dẫn Docker Compose](docs/docker-local.md).
+Xem [hướng dẫn production readiness](docs/docker-production.md) để cấu hình HTTPS, role database riêng và runtime secret.
+
+### Chạy trực tiếp để phát triển
 
 **Yêu cầu:** Node.js 22.12+ · Python 3.12+ · PostgreSQL 15+. Các lệnh bên dưới sử dụng Windows PowerShell và PostgreSQL local.
 
@@ -101,7 +110,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 Mở [http://127.0.0.1:5173](http://127.0.0.1:5173). Kiểm tra backend: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health).
 
 > [!NOTE]
-> Database mới chưa có catalog demo riêng, bài đăng, danh mục hay tài khoản quản trị. Có thể xem giao diện khách và đăng ký/đăng nhập local; Aura và Bảo Khố đầy đủ cần cấu hình chính sách và catalog đã được duyệt. Trang Xếp hạng hiện vẫn là giao diện placeholder của MVP. Google Login, SMTP và tích hợp thanh toán ngoài cần cấu hình riêng. Đây là bản mã nguồn MVP chạy local, không phải hướng dẫn triển khai production.
+> Database mới chưa có catalog demo riêng, bài đăng, danh mục hay tài khoản quản trị. Có thể xem giao diện khách và đăng ký/đăng nhập local; Aura và Bảo Khố đầy đủ cần cấu hình chính sách và catalog đã được duyệt. Trang Xếp hạng hiện vẫn là giao diện placeholder của MVP. Google Login, SMTP và tích hợp thanh toán ngoài cần cấu hình riêng.
 
 ### Kiểm thử
 
