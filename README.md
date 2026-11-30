@@ -52,6 +52,8 @@ React + Vite frontend, FastAPI REST API and PostgreSQL database. Session-based a
 
 ## Getting Started
 
+To run the isolated local stack with Docker Desktop or Docker Engine, follow the [Docker Compose quick start](docs/docker-local.md).
+
 **Requirements:** Node.js 22.12+ · Python 3.12+ · PostgreSQL 15+. The commands below use Windows PowerShell and a local PostgreSQL instance.
 
 ### 1. Get the source

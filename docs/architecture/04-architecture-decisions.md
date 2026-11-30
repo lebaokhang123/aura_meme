@@ -44,13 +44,13 @@ PostgreSQL 17 (37 ORM tables)     Private Media Storage & Vault Assets
 
 ---
 
-## 2. To-Be Infrastructure (`PLANNED / NOT DEPLOYED`)
+## 2. Docker local và hạ tầng dự kiến
 
-> **Trạng thái:** **PLANNED / NOT DEPLOYED.** Workspace hiện tại **chưa** có `Dockerfile`, `docker-compose.yml`, Reverse Proxy, hay hạ tầng Cloud/Hosting đang chạy. Không tuyên bố bất kỳ nhà cung cấp cloud nào (AWS, GCP, Render, Vercel...) đã triển khai hoặc đã chốt.
+> Frontend Nginx, FastAPI và PostgreSQL 17 chạy local qua [Docker Compose](../docker-local.md). Nginx nhận HTTP loopback, chuyển API cùng origin và PostgreSQL nằm trên network nội bộ. Staging và Cloud vẫn ở giai đoạn thiết kế.
 
 | Hạng mục To-Be | Thiết kế mục tiêu (Giai đoạn DevOps tiếp theo) | Trạng thái |
 |---|---|---|
-| **Containerization** | Đóng gói `frontend` (static build) và `backend` (FastAPI/Uvicorn) bằng `Dockerfile` và `docker-compose.yml` cho local/staging. | **PLANNED / NOT DEPLOYED** |
+| **Containerization** | Dockerfile cho frontend và backend, job Alembic QA một lần, named volume PostgreSQL/media/catalog. | **LOCAL DOCKER COMPOSE** |
 | **Container Registry** | Đẩy image có version tag từ CI lên Container Registry. | **PLANNED / NOT DEPLOYED** |
 | **Reverse Proxy & HTTPS** | Reverse Proxy (ví dụ Nginx/Caddy) phục vụ static frontend, chuyển `/api` vào backend, cấp TLS/HTTPS và header bảo mật (`Secure` cookie). | **PLANNED / NOT DEPLOYED** |
 | **Hosting & Cloud** | Triển khai lên môi trường hosting phù hợp (chưa chốt nhà cung cấp thay Owner). | **PLANNED / NOT DEPLOYED** |
@@ -70,4 +70,4 @@ PostgreSQL 17 (37 ORM tables)     Private Media Storage & Vault Assets
 | **ADR-05** | 2-Admin Invariant (`KHANG_DEV_ID` + `KIEN_DEV_ID`) | **Accepted** | Bảo vệ tài khoản Founder bất biến và giới hạn tối đa 2 Admin theo quy tắc nghiệp vụ dự án. |
 | **ADR-06** | Thay thế PyMuPDF (AGPL-3.0) bằng ReportLab + Pillow | **Accepted** | Đảm bảo tương thích giấy phép **MIT License** (`Copyright (c) 2026 lebaokhang123`) khi phát hành mã nguồn mở. |
 | **ADR-07** | Aura V1 Runtime giữ `multipliers_enabled = False` | **Accepted** | Đảm bảo công bằng tiến trình cấp độ/xếp hạng tại MVP v1.0.0; Plus/Prime chỉ mở huy hiệu/khung/quyền lợi hiển thị dù schema đã dự phòng cột `bonus_xp`/`multiplier_at_event`. |
-| **ADR-08** | Đóng gói Docker, Reverse Proxy & Hosting công khai | **Planned** | Thực hiện ở giai đoạn DevOps tiếp theo sau khi hoàn tất release v1.0.0. |
+| **ADR-08** | Container hóa local với Nginx và PostgreSQL độc lập | **Local** | Compose giữ DB và media theo project, publish duy nhất HTTP loopback. TLS, staging và hosting thuộc bước triển khai sau. |
