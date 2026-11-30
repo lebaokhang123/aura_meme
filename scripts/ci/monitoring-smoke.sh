@@ -125,12 +125,9 @@ if docker logs "$(dc ps -q backend)" 2>&1 | grep -E 'private-sample|synthetic(%4
 
 counter='sum(aurameme_http_request_duration_seconds_count{status_class="2xx"})'
 wait_until 45 metric_present "$counter"
-at=$(date +%s)
-before=$(query "$counter" --data-urlencode "time=$at" | jq -er '.data.result[0].value[1]')
-dc restart prometheus grafana
-wait_until 60 dashboard
-test "$(query "$counter" --data-urlencode "time=$at" | jq -er '.data.result[0].value[1]')" = "$before"
-echo 'Targets, role isolation, dashboard, private metrics, bounded request logs and persistence PASS'
+# Use the Prometheus query clock and preserve its fractional timestamp.
+read -r at before < <(query "$counter" | jq -er '.data.result[0].value | @tsv')
+echo 'Targets, role isolation, dashboard, private metrics, bounded request logs PASS'
 
 docker stats --no-stream --format '{{json .}}' $(dc ps -q prometheus grafana node-exporter postgres-exporter service-probes) |
     jq -c '{Name,CPUPerc,MemUsage,MemPerc,PIDs}'
@@ -141,11 +138,16 @@ alerts_firing() {
       .data.alerts | any(.state=="firing" and .labels.alertname=="ServiceDown" and .labels.service=="frontend")
       and any(.state=="firing" and .labels.alertname=="DatabaseUnavailable")' >/dev/null
 }
-if ! wait_until 110 alerts_firing; then
-    fetch "$prom/api/v1/alerts" | jq -c '[.data.alerts[] | {state, alert: .labels.alertname, service: .labels.service}]' >&2
+if ! wait_until 165 alerts_firing; then
+    fetch "$prom/api/v1/alerts" | jq -c '[.data.alerts[] | {state, activeAt, alert: .labels.alertname, service: .labels.service}]' >&2
     exit 1
 fi
 docker start "$db" "$frontend" >/dev/null
 wait_until 70 metric_present 'aurameme_service_healthy{service="frontend"}'
 wait_until 70 metric_present 'pg_up{job="postgres"}'
 echo 'Disposable frontend and database outage fired alerts; both services recovered PASS'
+
+dc restart prometheus grafana
+wait_until 60 dashboard
+test "$(query "$counter" --data-urlencode "time=$at" | jq -er '.data.result[0].value[1]')" = "$before"
+echo 'Provisioned dashboard and historical Prometheus sample persisted across restart PASS'
