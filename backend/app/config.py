@@ -10,6 +10,7 @@ from sqlalchemy.exc import ArgumentError
 
 
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
+PRODUCTION_DATABASE = "aurameme_prod"
 
 
 class ConfigurationError(RuntimeError):
@@ -150,7 +151,12 @@ class Settings(BaseSettings):
 
 def load_settings(env_file: Path | None = ENV_FILE) -> Settings:
     try:
-        return Settings(_env_file=env_file)
+        settings = Settings(_env_file=env_file)
+        url = make_url(settings.database_url.get_secret_value())
+        database_override = url.normalized_query.get("dbname", ())
+        if url.database == PRODUCTION_DATABASE or PRODUCTION_DATABASE in database_override:
+            raise ConfigurationError("Production database requires the explicit production runtime and mounted credentials.")
+        return settings
     except ValidationError as error:
         fields = sorted({str(item["loc"][0]).upper() for item in error.errors()})
         raise ConfigurationError(

@@ -2,7 +2,7 @@ import os
 
 import pytest
 
-from app.config import ConfigurationError
+from app.config import ConfigurationError, load_settings
 from app import production
 
 
@@ -77,3 +77,9 @@ def test_production_refuses_group_or_world_readable_secrets(secrets):
     path.chmod(0o644)
     with pytest.raises(ConfigurationError, match="readable and private"):
         production.production_auth("https://aurameme.test")
+
+@pytest.mark.parametrize("database", ["aurameme_prod", "aurameme_qa?dbname=aurameme_prod"])
+def test_legacy_settings_refuse_production_target(monkeypatch, database):
+    monkeypatch.setenv("DATABASE_URL", f"postgresql+psycopg://local:synthetic@database/{database}")
+    with pytest.raises(ConfigurationError, match="explicit production runtime"):
+        load_settings(env_file=None)

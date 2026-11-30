@@ -10,9 +10,8 @@ from pydantic import ValidationError
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
 
-from app.config import AuthSettings, ConfigurationError, Settings
+from app.config import AuthSettings, ConfigurationError, PRODUCTION_DATABASE, Settings
 
-PRODUCTION_DATABASE = "aurameme_prod"
 APP_ROLE = "aurameme_app"
 MIGRATION_ROLE = "aurameme_migrator"
 SECRETS_DIR = Path("/run/secrets")
