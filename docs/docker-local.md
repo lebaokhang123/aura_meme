@@ -66,4 +66,12 @@ docker compose stop
 
 `docker compose up -d --wait` khởi động lại stack đã dừng. `docker compose down` gỡ container và network của project, mặc định giữ named volume. Lưu cả dữ liệu logic PostgreSQL lẫn các volume media/catalog nếu cần chuyển môi trường hoặc khôi phục. Trước khi duyệt triển khai staging, cấu hình TLS, secret, backup và quy trình rollback riêng.
 
+### Kiểm tra stack đang chạy từ Linux hoặc WSL
+
+```bash
+bash scripts/docker/check-running.sh aurameme-d02-local 18080
+```
+
+Script kiểm migration, health và API của project hiện có. Khi vận hành staging, truyền tên project và cổng đã đặt. Nếu quyền Docker yêu cầu sudo, chạy cả script bằng sudo tương tác. Script đóng stdin cho lệnh Docker và giới hạn mỗi lệnh trong 20 giây. `docker compose exec -T` chỉ tắt cấp TTY, nên automation dùng `docker exec` không kèm `-i` cho truy vấn chỉ đọc. Khi gặp timeout, kiểm trạng thái trước khi thử lại để tránh lặp một thao tác đang chạy.
+
 Tài liệu tham chiếu gồm [thứ tự khởi động Compose](https://docs.docker.com/compose/how-tos/startup-order/) và [PostgreSQL Official Image](https://hub.docker.com/_/postgres).
