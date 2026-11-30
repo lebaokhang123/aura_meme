@@ -22,14 +22,6 @@ cleanup() {
 trap cleanup EXIT
 trap 'echo "Monitoring smoke failed at line $LINENO" >&2' ERR
 
-read -r http_port prom_port grafana_port < <(python3 - <<'PYTHON'
-from socket import socket
-sockets = [socket() for _ in range(3)]
-for sock in sockets:
-    sock.bind(("127.0.0.1", 0))
-print(*(sock.getsockname()[1] for sock in sockets))
-PYTHON
-)
 export AURAMEME_MONITOR_DB_PASSWORD=$(openssl rand -hex 32)
 printf '%s\n' "$AURAMEME_MONITOR_DB_PASSWORD" > "$work/postgres_monitor_password"
 openssl rand -hex 32 > "$work/metrics_token"
@@ -41,9 +33,6 @@ cat > "$envfile" <<ENV
 AURAMEME_POSTGRES_PASSWORD=$(openssl rand -hex 32)
 AURAMEME_DB_PASSWORD=$(openssl rand -hex 32)
 AURAMEME_SIGNING_KEY=$(openssl rand -hex 32)
-AURAMEME_HTTP_PORT=$http_port
-AURAMEME_PROMETHEUS_PORT=$prom_port
-AURAMEME_GRAFANA_PORT=$grafana_port
 AURAMEME_MONITOR_SECRETS_DIR=$work
 ENV
 cat > "$override" <<YAML
@@ -58,11 +47,16 @@ services:
     image: ${D05_BACKEND_IMAGE:-aurameme-d03-backend:local}
   frontend:
     image: ${D05_FRONTEND_IMAGE:-aurameme-d05-frontend:local}
+    ports: !override
+      - {target: 8080, published: "0", host_ip: 127.0.0.1}
+  prometheus:
+    ports: !override
+      - {target: 9090, published: "0", host_ip: 127.0.0.1}
+  grafana:
+    ports: !override
+      - {target: 3000, published: "0", host_ip: 127.0.0.1}
 YAML
 
-http="http://127.0.0.1:$http_port"
-prom="http://127.0.0.1:$prom_port"
-grafana="http://127.0.0.1:$grafana_port"
 fetch() { curl --fail --silent --show-error --max-time 5 "$@"; }
 query() { fetch --get --data-urlencode "query=$1" "${@:2}" "$prom/api/v1/query"; }
 wait_until() {
@@ -96,6 +90,9 @@ grants=$(docker exec "$db" psql -XAt -U postgres -d aurameme_qa -c \
 test "$grants" = 't|f|f|f|f|f|2'
 
 dc up --detach --no-build --wait --wait-timeout 100
+http="http://$(dc port frontend 8080)"
+prom="http://$(dc port prometheus 9090)"
+grafana="http://$(dc port grafana 3000)"
 test "$(docker exec "$db" psql -XAt -U postgres -d aurameme_qa -c \
     "SELECT has_table_privilege('aurameme_monitor','public.users','SELECT,INSERT,UPDATE,DELETE'),
             pg_has_role('aurameme_monitor','pg_monitor','MEMBER')")" = 'f|f'
