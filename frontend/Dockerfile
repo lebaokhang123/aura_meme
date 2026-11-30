@@ -13,7 +13,7 @@ FROM build AS production-build
 COPY scripts/production-tailwind.mjs ./scripts/
 RUN node scripts/production-tailwind.mjs
 
-FROM nginxinc/nginx-unprivileged:stable-alpine AS assets
+FROM ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine@sha256:00dd7b9d89a7683b2681184cbaa9535aa98d93d3a138ddd9ad323a16f000e35c AS assets
 USER root
 RUN apk upgrade --no-cache
 USER 101
