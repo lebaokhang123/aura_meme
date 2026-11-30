@@ -9,21 +9,11 @@ services:
   db:
     image: aurameme-d02-postgres:local
     build: ./docker/postgres
-    entrypoint:
-      - /bin/sh
-      - -ec
-      - |
-        case "$$AURAMEME_DB_PASSWORD" in
-          *[!0-9a-f]*) echo 'AURAMEME_DB_PASSWORD must be 64 lowercase hex characters.' >&2; exit 1 ;;
-        esac
-        if [ "$${#AURAMEME_DB_PASSWORD}" -ne 64 ]; then
-          echo 'AURAMEME_DB_PASSWORD must be 64 lowercase hex characters.' >&2
-          exit 1
-        fi
-        exec docker-entrypoint.sh postgres
+    <<: *unprivileged
     environment:
       POSTGRES_DB: aurameme_qa
       POSTGRES_USER: postgres
+      POSTGRES_INITDB_ARGS: --locale=C.UTF-8
       POSTGRES_PASSWORD: "${AURAMEME_POSTGRES_PASSWORD:?Set AURAMEME_POSTGRES_PASSWORD in .env}"
       AURAMEME_DB_PASSWORD: "${AURAMEME_DB_PASSWORD:?Set AURAMEME_DB_PASSWORD in .env}"
     volumes:
