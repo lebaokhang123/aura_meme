@@ -1,12 +1,13 @@
 """Prepared0010 data-preservation checks; isolated rollback fixture only."""
 from pathlib import Path
+from uuid import uuid4
 import pytest
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import text
 from test_auth import auth,migrated
 from test_blog import blog,mutation
-from test_comments import comments,add
+from test_comments import comments
 
 def migrate(connection,direction,revision,monkeypatch):
     config=Config(str(Path(__file__).resolve().parents[1]/"alembic.ini"));config.attributes["connection"]=connection
@@ -37,10 +38,14 @@ def test_upgrade_keeps_legacy_reaction_fields_and_post_objects(historical_commen
 @pytest.mark.integration
 @pytest.mark.parametrize("kind",["comment","new_post"])
 def test_downgrade_never_erases_new_reactions(historical_comments,monkeypatch,kind):
-    client,c,_,post_id,_=historical_comments
+    client,c,author,post_id,_=historical_comments
     if kind=="comment":
-        comment=add(client,post_id).json()["id"]
-        assert mutation(client,"PUT",f"/comments/{comment}/reactions",{"reaction_type":"fire"}).status_code==200
+        # The current endpoint requires the columns added after revision 0010.
+        params = {"comment": uuid4(), "post": post_id, "author": author}
+        c.execute(text("INSERT INTO comments (id, post_id, author_id, body, status, created_at, updated_at) "
+                       "VALUES (:comment, :post, :author, 'Synthetic comment', 'visible', now(), now())"), params)
+        c.execute(text("INSERT INTO comment_reactions (comment_id, user_id, reaction_type, created_at, updated_at) "
+                       "VALUES (:comment, :author, 'fire', now(), now())"), params)
     else:assert mutation(client,"PUT",f"/posts/{post_id}/reactions",{"reaction_type":"love"}).status_code==200
     with c.begin_nested():
         with pytest.raises(RuntimeError,match="Refusing"):

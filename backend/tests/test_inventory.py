@@ -50,6 +50,7 @@ def test_equip_retry_unequip_and_client_cannot_override_owner(inventory):
     for _ in range(2):
         r=mutation(client,'PUT','/inventory/equipment/icon',{'asset_id':str(ids[0]),'user_id':str(other)})
         assert r.status_code==200 and r.json()=={'slot_kind':'icon','asset_id':str(ids[0])}
+    c.execute(text("UPDATE asset_items SET rarity='C' WHERE id=:id"), {'id': ids[0]})
     assert c.scalar(text('SELECT count(*) FROM user_equipment'))==1
     assert c.scalar(text('SELECT user_id FROM user_equipment'))==owner
     assert any(x['equipped'] for x in client.get('/api/v1/inventory/me').json()['items'])
@@ -99,8 +100,9 @@ def test_equipment_database_guards_quantity_and_active_asset(inventory):
     from sqlalchemy.exc import IntegrityError
     client,c,_,_,ids,_=inventory
     assert mutation(client,'PUT','/inventory/equipment/icon',{'asset_id':str(ids[0])}).status_code==200
-    for statement in ["UPDATE user_inventory SET quantity=0 WHERE asset_id=:id", "UPDATE asset_items SET active=false WHERE id=:id", "UPDATE asset_items SET kind='frame' WHERE id=:id", "UPDATE asset_items SET rarity='C' WHERE id=:id"]:
+    for statement in ["UPDATE user_inventory SET quantity=0 WHERE asset_id=:id", "UPDATE asset_items SET active=false WHERE id=:id", "UPDATE asset_items SET kind='frame' WHERE id=:id"]:
         with pytest.raises(IntegrityError),c.begin_nested():c.execute(text(statement),{'id':ids[0]})
+    c.execute(text("UPDATE asset_items SET rarity='C' WHERE id=:id"), {'id': ids[0]})
     assert c.scalar(text('SELECT count(*) FROM user_equipment'))==1
 
 

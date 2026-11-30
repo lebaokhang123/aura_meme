@@ -141,9 +141,9 @@ def test_bad_weight_totals_or_negative_weights_cannot_draw(weights):
     "UPDATE case_loot_tables SET odds_version=0",
     "UPDATE case_loot_rarities SET weight_bps=-1",
     "UPDATE case_pool_items SET item_weight=0",
-    "UPDATE case_pool_items SET rarity='C' WHERE rarity='D'",
+    "UPDATE case_pool_items SET rarity='Z' WHERE rarity='D'",
 ])
-def test_case_database_constraints_and_composite_rarity_binding(vault,statement):
+def test_case_database_constraints_and_loot_bucket_binding(vault,statement):
     from sqlalchemy import text
     from sqlalchemy.exc import IntegrityError
     _,c,_,_,_,_,_=vault

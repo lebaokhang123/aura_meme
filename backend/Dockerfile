@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.12-slim-bookworm
+FROM docker.io/library/python:3.12.16-alpine3.24@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -7,17 +7,22 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MEDIA_STORAGE_ROOT=/var/lib/aurameme/media \
     CATALOG_STORAGE_ROOT=/var/lib/aurameme/catalog
 
+RUN apk upgrade --no-cache
+
 WORKDIR /opt/aurameme/backend
 COPY --chmod=0644 backend/pyproject.toml backend/requirements-ci.txt ./
-# Install only runtime dependencies, constrained by the versions used in CI.
+# Install only runtime dependencies from wheels. Keep packaging tools out of runtime.
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -c 'import tomllib; print(*tomllib.load(open("pyproject.toml", "rb"))["project"]["dependencies"], sep="\n")' > /tmp/aurameme-runtime.txt \
-    && python -m pip install --constraint requirements-ci.txt --requirement /tmp/aurameme-runtime.txt \
+    && python -m pip install pip==26.3 \
+    && python -m pip install --only-binary=:all: --constraint requirements-ci.txt --requirement /tmp/aurameme-runtime.txt \
     && python -m pip check \
+    && python -c 'import ensurepip, shutil; from pathlib import Path; shutil.rmtree(Path(ensurepip.__file__).parent)' \
+    && python -m pip uninstall --yes pip \
     && rm /tmp/aurameme-runtime.txt
 
-RUN groupadd --gid 10001 aurameme \
-    && useradd --uid 10001 --gid 10001 --no-create-home aurameme \
+RUN addgroup -g 10001 aurameme \
+    && adduser -D -H -u 10001 -G aurameme aurameme \
     && install -d -o aurameme -g aurameme -m 0700 /var/lib/aurameme/media /var/lib/aurameme/catalog \
     && install -d -m 0755 /opt/aurameme/frontend/src/fonts /opt/aurameme/frontend/public/assets/brand
 

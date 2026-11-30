@@ -222,12 +222,12 @@ def test_email_polish_subjects_cid_logo_contact_and_pdf_receipt():
     svc.send_account_verification_email(
         to_email="u1@example.com",
         display_name="User One",
-        verify_url="http://localhost:5173/verify-email?token=tok1234567890123456",
+        verify_url="http://localhost:5173/verify-email?token=" + "test" * 5,
     )
     svc.send_password_reset_email(
         to_email="u1@example.com",
         display_name="User One",
-        reset_url="http://localhost:5173/reset-password?token=rst1234567890123456",
+        reset_url="http://localhost:5173/reset-password?token=" + "test" * 5,
     )
     svc.send_contact_emails(
         contact_id="c-ref-999",

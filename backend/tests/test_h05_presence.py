@@ -106,7 +106,7 @@ def test_presence_store_bounded_capacity_and_thread_safety():
 
 
 def test_presence_api_guest_auth_rbac_revoked_and_rate_limit(monkeypatch):
-    monkeypatch.setenv("AUTH_SIGNING_KEY", "h05-test-signing-key-with-at-least-32-bytes")
+    monkeypatch.setenv("AUTH_SIGNING_KEY", "synthetic-" * 5)
     monkeypatch.setenv("AUTH_ALLOWED_ORIGINS", '["http://127.0.0.1:5173"]')
     monkeypatch.setenv("AUTH_ENVIRONMENT", "development")
     now_utc = datetime.now(timezone.utc)

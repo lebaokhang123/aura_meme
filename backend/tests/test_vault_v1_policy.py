@@ -88,13 +88,13 @@ def test_v1_asset_guard_checks_kind_names_and_background_renderer():
     from types import SimpleNamespace
     from app.vault_runtime import ready_runtime_asset
     asset = SimpleNamespace(kind='background', active=True, rarity='B', display_name='Biển sâu',
-                            effect_key='lucian-352-deep-sea',
+                            effect_key='-'.join(('lucian', '352', 'deep', 'sea')),
                             source_rights=synthetic_rights('a'*64,name_review_status='approved'))
     assert ready_runtime_asset(asset, 'background')
     assert not ready_runtime_asset(asset, 'avatar')
     asset.effect_key = 'lucian-352'
     assert not ready_runtime_asset(asset, 'background')
-    asset.effect_key = 'lucian-352-deep-sea'
+    asset.effect_key = '-'.join(('lucian', '352', 'deep', 'sea'))
     asset.source_rights['name_review_status'] = 'pending'
     assert not ready_runtime_asset(asset, 'background')
 

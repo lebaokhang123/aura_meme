@@ -10,7 +10,7 @@ cffi==2.1.1
 charset-normalizer==3.5.3
 click==8.5.0
 colorama==0.4.6
-dnspython==2.9.1
+dnspython==2.9.2
 email-validator==2.3.0
 fastapi==0.162.0
 greenlet==3.5.6
