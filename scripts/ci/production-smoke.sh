@@ -47,9 +47,9 @@ AURAMEME_DB_NETWORK=$net
 AURAMEME_SECRETS_DIR=$w
 ENV
 dc config --quiet
-if dc run --rm --no-deps migrate alembic -x target=production upgrade head >"$w/rejected" 2>&1; then exit 12; fi
+if dc run --rm --no-deps -T migrate alembic -x target=production upgrade head </dev/null >"$w/rejected" 2>&1; then exit 12; fi
 grep -F 'confirm=aurameme_prod' "$w/rejected" >/dev/null
-dc run --rm --no-deps migrate
+dc run --rm --no-deps -T migrate </dev/null
 docker exec "$pg" psql -X -U postgres -d aurameme_prod -v ON_ERROR_STOP=1 -c 'REVOKE INSERT, UPDATE, DELETE ON alembic_version FROM aurameme_app;'
 expected=$(printf '%s\n' 'aurameme_prod|aurameme_migrator' 'aurameme_app|f|f|f|f|f' 'aurameme_migrator|f|f|f|f|f')
 identity=$(docker exec -i "$pg" psql -XAt -v ON_ERROR_STOP=1 -U postgres -d aurameme_prod <<'SQL'
