@@ -10,8 +10,8 @@ COPY public ./public
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist/ /usr/share/nginx/html/
+COPY --chmod=0644 docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build --chmod=u=rwX,go=rX /app/dist/ /usr/share/nginx/html/
 
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \

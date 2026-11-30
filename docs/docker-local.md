@@ -37,11 +37,10 @@ Cần Docker Engine với Linux containers, Docker Compose v2 và BuildKit. Các
 
 Dùng một Compose project riêng và giữ nguyên hostname `127.0.0.1` ở hai đầu tunnel. Tạo `.env` trên staging với ba secret mới, mỗi giá trị có thể sinh bằng `openssl rand -hex 32`. Đặt `AURAMEME_HTTP_PORT=18081` nếu dùng các lệnh dưới đây.
 
-Nếu triển khai từ archive giải nén với `umask 077`, kiểm riêng mode của file SQL public. PostgreSQL đọc file bind mount bằng user bên trong container. Giữ thư mục release riêng tư và `.env` ở mode 0600.
+Image PostgreSQL đóng gói init SQL public với mode đọc được bởi user bên trong container. Backend và Nginx cũng đặt quyền đọc cho các artifact runtime trong image, kể cả khi source được giải nén với `umask 077`. Giữ thư mục release riêng tư và `.env` ở mode 0600.
 
 ```bash
 chmod 0600 .env
-chmod 0644 docker/postgres/init.sql
 docker compose -p aurameme-staging config --quiet
 docker compose -p aurameme-staging up -d --build --wait
 ```
@@ -53,7 +52,7 @@ ssh -o ExitOnForwardFailure=yes -N \
   -L 127.0.0.1:18081:127.0.0.1:18081 staging-host
 ```
 
-Mở `http://127.0.0.1:18081` trên máy client. PostgreSQL và FastAPI vẫn dùng network Compose. Nếu init SQL thất bại, lưu log và kiểm quyền trước khi chạy lại. Chỉ dùng volume mới để thử khởi tạo lại khi đã xác nhận đó là QA riêng, và giữ volume cũ để đối chiếu.
+Mở `http://127.0.0.1:18081` trên máy client. PostgreSQL và FastAPI vẫn dùng network Compose. Nếu init SQL thất bại, lưu log và xác minh đúng image trước khi chạy lại. Chỉ dùng volume mới để thử khởi tạo lại khi đã xác nhận đó là QA riêng, và giữ volume cũ để đối chiếu.
 
 ## Vận hành
 

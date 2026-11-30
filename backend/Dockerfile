@@ -8,7 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     CATALOG_STORAGE_ROOT=/var/lib/aurameme/catalog
 
 WORKDIR /opt/aurameme/backend
-COPY backend/pyproject.toml backend/requirements-ci.txt ./
+COPY --chmod=0644 backend/pyproject.toml backend/requirements-ci.txt ./
 # Install only runtime dependencies, constrained by the versions used in CI.
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -c 'import tomllib; print(*tomllib.load(open("pyproject.toml", "rb"))["project"]["dependencies"], sep="\n")' > /tmp/aurameme-runtime.txt \
@@ -18,14 +18,15 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 
 RUN groupadd --gid 10001 aurameme \
     && useradd --uid 10001 --gid 10001 --no-create-home aurameme \
-    && install -d -o aurameme -g aurameme -m 0700 /var/lib/aurameme/media /var/lib/aurameme/catalog
+    && install -d -o aurameme -g aurameme -m 0700 /var/lib/aurameme/media /var/lib/aurameme/catalog \
+    && install -d -m 0755 /opt/aurameme/frontend/src/fonts /opt/aurameme/frontend/public/assets/brand
 
-COPY backend/app ./app
-COPY backend/alembic.ini ./
-COPY backend/alembic ./alembic
+COPY --chmod=u=rwX,go=rX backend/app ./app
+COPY --chmod=0644 backend/alembic.ini ./
+COPY --chmod=u=rwX,go=rX backend/alembic ./alembic
 # Existing PDF and email code reads these public assets from the sibling frontend.
-COPY frontend/src/fonts/roboto-fonts.js ../frontend/src/fonts/
-COPY frontend/public/assets/brand/favicon-64.png ../frontend/public/assets/brand/
+COPY --chmod=0644 frontend/src/fonts/roboto-fonts.js ../frontend/src/fonts/
+COPY --chmod=0644 frontend/public/assets/brand/favicon-64.png ../frontend/public/assets/brand/
 
 USER aurameme
 EXPOSE 8000

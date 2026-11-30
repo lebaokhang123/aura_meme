@@ -7,7 +7,8 @@ x-unprivileged: &unprivileged
 
 services:
   db:
-    image: postgres:17
+    image: aurameme-d02-postgres:local
+    build: ./docker/postgres
     entrypoint:
       - /bin/sh
       - -ec
@@ -27,7 +28,6 @@ services:
       AURAMEME_DB_PASSWORD: "${AURAMEME_DB_PASSWORD:?Set AURAMEME_DB_PASSWORD in .env}"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/10-aurameme.sql:ro
     networks: [data]
     healthcheck:
       test: [CMD, pg_isready, -q, -h, 127.0.0.1, -U, postgres, -d, aurameme_qa]
