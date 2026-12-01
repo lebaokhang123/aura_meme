@@ -19,7 +19,7 @@ def valid_meme_reaction(model):
         .where(UserInventory.user_id == model.user_id, UserInventory.asset_id == model.meme_asset_id,
                UserInventory.quantity > 0, AssetItem.kind == 'avatar', AssetItem.active.is_(True),
                AssetItem.deleted_at.is_(None),
-               reviewed_source_rights_sql(AssetItem.source_rights))).correlate(model))
+               reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id))).correlate(model))
 
 
 def reaction_statement(model, target_field, target_id, owner, payload, now, metadata):
@@ -65,7 +65,7 @@ def meme_reaction_states(db, model, target_ids, viewer_id, request):
         .where(target.in_(target_ids), model.reaction_type == 'meme', User.status == 'active',
                UserInventory.quantity > 0, AssetItem.kind == 'avatar', AssetItem.active.is_(True),
                AssetItem.deleted_at.is_(None),
-               reviewed_source_rights_sql(AssetItem.source_rights))
+               reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id))
         .group_by(target, AssetItem.id).order_by(target, AssetItem.id)
         .options(undefer(AssetItem.display_name), undefer(AssetItem.effect_key)))
     states = {target_id: {'viewer_meme_asset_id': None, 'meme_reactions': []} for target_id in target_ids}

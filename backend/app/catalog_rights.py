@@ -1,10 +1,12 @@
 """Structured publication evidence; approval flags alone never establish media rights."""
+from hashlib import sha256
 import os
 import re
 from sqlalchemy import Text, and_, case, cast, func, literal, or_, type_coerce
 from sqlalchemy.dialects.postgresql import JSONB, array
 from sqlalchemy.engine import make_url
 
+from app.showcase_catalog_approval import APPROVAL, APPROVED_PAIR_DIGESTS
 # AURAMEME_OWNER_PRIVATE_MEME_DEMO_V1
 # Owner attestation is NOT creator permission. This flag must never be enabled
 # in public deployments. SQL additionally requires the dedicated local demo DB.
@@ -83,7 +85,7 @@ ORIGINAL_REFERENCE = r'aurameme://original/[^\s]+'
 PROOF_FIELDS = {'basis','source','license_id','license_url','artifact_sha256','evidence_sha256','copyright_notice'}
 
 
-def reviewed_source_rights(rights):
+def reviewed_source_rights(rights, asset_id=None):
     if not isinstance(rights,dict) or rights.get('review_status') != 'approved':
         return False
     if any(not isinstance(rights.get(field),str) or not rights[field].strip() for field in ('source','author','license','attribution')):
@@ -112,17 +114,23 @@ def reviewed_source_rights(rights):
     if proof['basis'] == 'owner_private_demo':
         # review_status=approved here means Owner approved ONLY private demo use.
         # No claim about the original author's permission is made.
-        return (_owner_private_demo_enabled()
-                and rights['source'] == DEMO_SOURCE
+        private_record = (rights['source'] == DEMO_SOURCE
                 and rights['author'] == DEMO_AUTHOR
                 and proof['license_id'] == DEMO_LICENSE
                 and proof['license_url'] == DEMO_PREFIX + proof['evidence_sha256']
                 and proof['copyright_notice'] == DEMO_NOTICE
                 and rights['attribution'].startswith('Private demo only;'))
+        if not private_record:
+            return False
+        if _owner_private_demo_enabled():
+            return True
+        return (asset_id is not None and rights.get('showcase_approval') == APPROVAL
+                and rights.get('rights_revoked') is not True
+                and sha256(f"{asset_id}:{rights['sha256']}".encode()).hexdigest() in APPROVED_PAIR_DIGESTS)
     return False
 
 
-def reviewed_source_rights_sql(rights):
+def reviewed_source_rights_sql(rights, asset_id=None):
     """The same proof guard before SQL pagination/counts; malformed proof is fail-closed."""
     def entry(document,key):
         return document.op('->')(key)
@@ -137,21 +145,37 @@ def reviewed_source_rights_sql(rights):
         for field in ('source','author','license','attribution')]
     strings += [and_(func.jsonb_typeof(entry(proof,field)) == 'string',string(proof,field).op('~')(r'\S')) for field in PROOF_FIELDS]
     reference = lambda field,pattern:string(proof,field).op('~')('^'+pattern+'$')
-    base = and_(string(rights,'review_status') == 'approved',*strings,
+    complete = and_(string(rights,'review_status') == 'approved',*strings,
         proof.has_all(array(sorted(PROOF_FIELDS))),proof.op('-')(array(sorted(PROOF_FIELDS))) == empty,
         string(proof,'artifact_sha256').op('~')(r'^[a-f0-9]{64}$'),string(proof,'evidence_sha256').op('~')(r'^[a-f0-9]{64}$'),
         string(proof,'artifact_sha256') == string(rights,'sha256'),string(proof,'source') == string(rights,'source'),
         string(proof,'license_id') == string(rights,'license'),
         func.strpos(string(proof,'copyright_notice'),string(rights,'author'))>0,
-        func.strpos(string(rights,'attribution'),string(proof,'copyright_notice'))>0,
-        or_(and_(string(proof,'basis') == 'licensed',string(proof,'license_id') == 'MIT',reference('source',HTTPS_REFERENCE),reference('license_url',HTTPS_REFERENCE)),
+        func.strpos(string(rights,'attribution'),string(proof,'copyright_notice'))>0)
+    branches = [and_(string(proof,'basis') == 'licensed',string(proof,'license_id') == 'MIT',reference('source',HTTPS_REFERENCE),reference('license_url',HTTPS_REFERENCE)),
             and_(string(proof,'basis') == 'original',string(proof,'license_id') == 'LicenseRef-AuraMeme-Original',reference('source',ORIGINAL_REFERENCE),reference('license_url',ORIGINAL_REFERENCE)),
             and_(string(proof,'basis') == 'author_permission',
                  string(proof,'license_id') == 'LicenseRef-Author-Permission',
                  string(rights,'author') != 'Unknown — Owner review required',
                  reference('source',HTTPS_REFERENCE),
                  or_(reference('license_url',HTTPS_REFERENCE),
-                     string(proof,'license_url') == (literal('aurameme://permission/') + string(proof,'evidence_sha256'))))))
+                     string(proof,'license_url') == (literal('aurameme://permission/') + string(proof,'evidence_sha256'))))]
+    if asset_id is not None:
+        pair = cast(asset_id,Text) + literal(':') + string(rights,'sha256')
+        pair_digest = func.encode(func.sha256(func.convert_to(pair,'UTF8')),'hex')
+        branches.append(and_(
+            string(proof,'basis') == 'owner_private_demo',
+            string(rights,'source') == DEMO_SOURCE,
+            string(rights,'author') == DEMO_AUTHOR,
+            string(proof,'license_id') == DEMO_LICENSE,
+            string(proof,'license_url') == literal(DEMO_PREFIX) + string(proof,'evidence_sha256'),
+            string(proof,'copyright_notice') == DEMO_NOTICE,
+            string(rights,'attribution').op('~')('^Private demo only;'),
+            string(rights,'showcase_approval') == APPROVAL,
+            entry(rights,'rights_revoked').is_distinct_from(cast(literal('true'),JSONB)),
+            pair_digest.in_(APPROVED_PAIR_DIGESTS),
+        ))
+    base = and_(complete,or_(*branches))
 
     if not _owner_private_demo_enabled():
         return base

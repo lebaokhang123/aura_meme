@@ -231,7 +231,7 @@ def catalog(request: Request, kind: Literal['avatar', 'background'] | None = Non
     query = select(AssetItem, UserInventory.asset_id).outerjoin(UserInventory, and_(
         UserInventory.asset_id == AssetItem.id, UserInventory.user_id == account.user.id,
         UserInventory.quantity > 0)).where(AssetItem.active.is_(True), AssetItem.deleted_at.is_(None),
-        reviewed_source_rights_sql(AssetItem.source_rights), AssetItem.kind.in_(('avatar','background')))
+        reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id), AssetItem.kind.in_(('avatar','background')))
     if kind:
         query = query.where(AssetItem.kind == kind)
     if rarity:
@@ -260,7 +260,7 @@ def equipment(request: Request, account=Depends(require_authenticated_user, scop
     rows = account.db.execute(select(UserEquipment, AssetItem).join(AssetItem, AssetItem.id == UserEquipment.asset_id)
         .where(UserEquipment.user_id == account.user.id, AssetItem.active.is_(True),
                AssetItem.deleted_at.is_(None),
-               reviewed_source_rights_sql(AssetItem.source_rights))
+               reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id))
         .options(undefer(AssetItem.display_name), undefer(AssetItem.effect_key)).order_by(UserEquipment.slot_kind))
     return EquipmentPage(items=[EquippedItem(slot_kind=slot.slot_kind, asset=asset_dto(asset, request, metadata=True))
                                 for slot, asset in rows])
