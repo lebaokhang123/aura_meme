@@ -52,6 +52,8 @@ Frontend React + Vite, REST API FastAPI và cơ sở dữ liệu PostgreSQL. H�
 
 ## Phiên bản và triển khai
 
+[**Live Demo**](https://aurameme-showcase-v110.eastasia.cloudapp.azure.com) · Chạy theo nhu cầu. Website có thể offline khi VM đã deallocate. [Hướng dẫn vận hành Azure](docs/docker-azure.md)
+
 v1.1.0 bổ sung Docker Compose và môi trường nghiệm thu HTTPS cô lập. Website hỗ trợ chạy local hoặc Homelab riêng. Xem [ghi chú phiên bản, kiến trúc và cách khôi phục](docs/releases/v1.1.0.md) và [các phiên bản đã phát hành trên GitHub](https://github.com/lebaokhang123/aura_meme/releases).
 
 ## Cài đặt và khởi chạy
