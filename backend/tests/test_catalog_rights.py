@@ -1,4 +1,7 @@
 """V1 rights proof is explicit and byte-bound; an approval flag alone is insufficient."""
+from hashlib import sha256
+from uuid import UUID
+
 import pytest
 from app.catalog_rights import reviewed_source_rights
 from test_auth import auth,migrated
@@ -69,3 +72,56 @@ def test_sql_proof_guard_uses_json_operators_on_bound_expressions():
     statement=str(select(reviewed_source_rights_sql(literal({},type_=JSONB))).compile(dialect=dialect()))
     assert '::JSONB[' not in statement
     assert ' -> ' in statement and ' ->> ' in statement
+
+
+@pytest.fixture
+def showcase_rights(monkeypatch):
+    from app import catalog_rights as guard
+    from app.showcase_catalog_approval import APPROVAL, APPROVED_PAIR_DIGESTS
+
+    assert len(set(APPROVED_PAIR_DIGESTS)) == 72
+    identity = UUID('2946d470-418d-48c4-ac8d-1c99b142c68e')
+    monkeypatch.setattr(guard, 'APPROVED_PAIR_DIGESTS', (sha256(f"{identity}:{'a'*64}".encode()).hexdigest(),))
+    monkeypatch.setenv('AUTH_ENVIRONMENT', 'production')
+    rights = {
+        'source': guard.DEMO_SOURCE, 'author': guard.DEMO_AUTHOR, 'license': guard.DEMO_LICENSE,
+        'attribution': 'Private demo only; '+guard.DEMO_NOTICE, 'review_status': 'approved',
+        'sha256': 'a'*64, 'showcase_approval': APPROVAL,
+        'proof': {'basis': 'owner_private_demo', 'source': guard.DEMO_SOURCE, 'license_id': guard.DEMO_LICENSE,
+                  'license_url': guard.DEMO_PREFIX+'b'*64, 'artifact_sha256': 'a'*64,
+                  'evidence_sha256': 'b'*64, 'copyright_notice': guard.DEMO_NOTICE},
+    }
+    return identity, rights
+
+
+def showcase_guard_cases(identity, rights):
+    wrong_id = UUID('2946d470-418d-48c4-ac8d-1c99b142c68f')
+    wrong_bytes = rights | {'sha256': 'c'*64, 'proof': rights['proof'] | {'artifact_sha256': 'c'*64}}
+    return [
+        (identity, rights, True),
+        (None, rights, False),
+        (wrong_id, rights, False),
+        (identity, wrong_bytes, False),
+        (identity, rights | {'rights_revoked': True}, False),
+        (identity, rights | {'showcase_approval': None}, False),
+        (identity, rights | {'review_status': 'pending'}, False),
+        (identity, rights | {'proof': None}, False),
+    ]
+
+
+def test_owner_showcase_grant_binds_identity_bytes_and_marker(showcase_rights):
+    for asset_id, rights, expected in showcase_guard_cases(*showcase_rights):
+        assert reviewed_source_rights(rights, asset_id) is expected
+
+
+@pytest.mark.integration
+def test_owner_showcase_grant_sql_matches_python(auth, showcase_rights):
+    from sqlalchemy import Uuid, literal, select
+    from sqlalchemy.dialects.postgresql import JSONB
+    from app.catalog_rights import reviewed_source_rights_sql
+
+    _, connection = auth
+    for asset_id, rights, expected in showcase_guard_cases(*showcase_rights):
+        identity = literal(asset_id, type_=Uuid) if asset_id is not None else None
+        result = connection.scalar(select(reviewed_source_rights_sql(literal(rights, type_=JSONB), identity)))
+        assert bool(result) is expected

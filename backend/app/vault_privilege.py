@@ -96,7 +96,7 @@ def is_asset_eligible_for_privilege(asset: AssetItem | None) -> bool:
         return False
     if rights.get("name_review_status") != "approved":
         return False
-    if not reviewed_source_rights(rights):
+    if not reviewed_source_rights(rights, getattr(asset, 'id', None)):
         return False
     return True
 

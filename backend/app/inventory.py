@@ -69,7 +69,7 @@ def ready_asset(asset):
         asset is not None
         and asset.active
         and not isinstance(getattr(asset, 'deleted_at', None), datetime)
-        and reviewed_source_rights(asset.source_rights)
+        and reviewed_source_rights(asset.source_rights, getattr(asset, 'id', None))
     )
 
 
@@ -88,7 +88,7 @@ def inventory(request: Request, page: int = Query(1, ge=1), page_size: int = Que
         UserEquipment, and_(UserEquipment.user_id == UserInventory.user_id, UserEquipment.asset_id == UserInventory.asset_id)).where(
         UserInventory.user_id == account.user.id, UserInventory.quantity > 0, AssetItem.active.is_(True),
         AssetItem.deleted_at.is_(None),
-        reviewed_source_rights_sql(AssetItem.source_rights)).order_by(UserInventory.acquired_at.desc(), AssetItem.id)
+        reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id)).order_by(UserInventory.acquired_at.desc(), AssetItem.id)
     if kind is not None:
         query = query.where(AssetItem.kind == kind)
     from app.vault_runtime import runtime_enabled, require_schema
@@ -120,7 +120,7 @@ def public_user_inventory(request: Request, username: str = Path(min_length=3, m
             UserInventory.quantity > 0,
             AssetItem.active.is_(True),
             AssetItem.deleted_at.is_(None),
-            reviewed_source_rights_sql(AssetItem.source_rights)
+            reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id)
         ).order_by(UserInventory.acquired_at.desc(), AssetItem.id)
         if kind is not None:
             query = query.where(AssetItem.kind == kind)

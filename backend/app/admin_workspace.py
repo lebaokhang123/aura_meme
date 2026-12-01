@@ -628,7 +628,7 @@ def _empty_bucket_warning(db, table_id: UUID, case_id: UUID) -> str | None:
                 CasePoolItem.loot_table_id == table_id,
                 AssetItem.active.is_(True),
                 AssetItem.deleted_at.is_(None),
-                reviewed_source_rights_sql(AssetItem.source_rights),
+                reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id),
             )
             .group_by(CasePoolItem.rarity)
         ).all()

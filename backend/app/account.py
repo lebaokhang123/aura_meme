@@ -158,7 +158,7 @@ def get_public_user(request: Request, username: str = Path(min_length=3, max_len
                 AssetItem.kind == "background",
                 UserInventory.quantity > 0,
                 AssetItem.active.is_(True),
-                reviewed_source_rights_sql(AssetItem.source_rights),
+                reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id),
             )
         )
 
