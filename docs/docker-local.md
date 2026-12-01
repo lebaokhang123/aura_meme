@@ -44,8 +44,8 @@ Image PostgreSQL đóng gói init SQL public với mode đọc được bởi us
 
 ```bash
 chmod 0600 .env
-docker compose -p aurameme-staging config --quiet
-docker compose -p aurameme-staging up -d --build --wait
+docker compose -p example-staging config --quiet
+docker compose -p example-staging up -d --build --wait
 ```
 
 Từ máy client, thay `staging-host` bằng SSH alias đã kiểm host key:
@@ -72,7 +72,7 @@ docker compose stop
 ### Kiểm tra stack đang chạy từ Linux hoặc WSL
 
 ```bash
-bash scripts/docker/check-running.sh aurameme-d02-local 18080
+bash docker/scripts/check-running.sh aurameme-d02-local 18080
 ```
 
 Script kiểm migration, health và API của project hiện có. Khi vận hành staging, truyền tên project và cổng đã đặt. Nếu quyền Docker yêu cầu sudo, chạy cả script bằng sudo tương tác. Script đóng stdin cho lệnh Docker và giới hạn mỗi lệnh trong 20 giây. `docker compose exec -T` chỉ tắt cấp TTY, nên automation dùng `docker exec` không kèm `-i` cho truy vấn chỉ đọc. Khi gặp timeout, kiểm trạng thái trước khi thử lại để tránh lặp một thao tác đang chạy.

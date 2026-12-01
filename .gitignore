@@ -29,3 +29,12 @@ backend/**/*.db
 backend/**/*.db-shm
 backend/**/*.db-wal
 /backend/.venv_p2/
+
+/azure.bat
+/scripts/h04/
+/scripts/h05/
+/scripts/h06/
+/docs/docker-azure.md
+/docs/releases/v1.1.0.md
+/docs/architecture/legacy-readme-technical-notes.md
+/docs/showcase/hero.webp

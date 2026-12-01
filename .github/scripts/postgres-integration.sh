@@ -31,7 +31,7 @@ SQL
 export TEST_DATABASE_URL="postgresql+psycopg://aurameme_test:$password@127.0.0.1/aurameme_test"
 export DATABASE_URL="postgresql+psycopg://aurameme_test:$password@127.0.0.1/aurameme_dev"
 mounts=()
-for path in backend/app backend/alembic backend/alembic.ini backend/tests docs/design scripts; do
+for path in backend/app backend/alembic backend/alembic.ini backend/tests docs/design; do
     mounts+=(--mount "type=bind,source=$root/$path,target=/opt/aurameme/$path,readonly")
 done
 run() {
