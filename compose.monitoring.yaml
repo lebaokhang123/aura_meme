@@ -9,6 +9,33 @@ x-monitoring: &monitoring
     driver: json-file
     options: {max-size: "5m", max-file: "2"}
 
+# CVE-2026-137181. Extension only, never a Compose service.
+x-grafana-quarantined:
+  <<: *monitoring
+  image: aurameme-d05-grafana:local
+  build: ./monitoring/grafana
+  pull_policy: never
+  environment:
+    GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+    GF_AUTH_ANONYMOUS_ENABLED: "false"
+    GF_USERS_ALLOW_SIGN_UP: "false"
+    GF_ANALYTICS_REPORTING_ENABLED: "false"
+    GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+    GF_SECURITY_DISABLE_GRAVATAR: "true"
+    GF_METRICS_ENABLED: "false"
+    GF_PLUGINS_PREINSTALL_DISABLED: "true"
+  ports: ["127.0.0.1:${AURAMEME_GRAFANA_PORT:-13000}:3000"]
+  volumes:
+    - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+    - grafana_data:/var/lib/grafana
+  tmpfs: ["/tmp:size=16m"]
+  secrets: [grafana_password]
+  networks: [telemetry, monitoring_ui]
+  mem_limit: 256m
+  cpus: 0.5
+
 services:
   backend:
     environment:
@@ -37,32 +64,6 @@ services:
     networks: [telemetry, monitoring_ui]
     mem_limit: 256m
     cpus: 0.75
-
-  grafana:
-    <<: *monitoring
-    image: aurameme-d05-grafana:local
-    build: ./monitoring/grafana
-    pull_policy: never
-    environment:
-      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
-      GF_AUTH_ANONYMOUS_ENABLED: "false"
-      GF_USERS_ALLOW_SIGN_UP: "false"
-      GF_ANALYTICS_REPORTING_ENABLED: "false"
-      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
-      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
-      GF_SECURITY_DISABLE_GRAVATAR: "true"
-      GF_METRICS_ENABLED: "false"
-      GF_PLUGINS_PREINSTALL_DISABLED: "true"
-    ports: ["127.0.0.1:${AURAMEME_GRAFANA_PORT:-13000}:3000"]
-    volumes:
-      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
-      - grafana_data:/var/lib/grafana
-    tmpfs: ["/tmp:size=16m"]
-    secrets: [grafana_password]
-    networks: [telemetry, monitoring_ui]
-    mem_limit: 256m
-    cpus: 0.5
 
   node-exporter:
     <<: *monitoring

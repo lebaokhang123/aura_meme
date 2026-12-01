@@ -145,7 +145,7 @@ def build_package(source, package, names=None):
                     item[field] = saved[field]
                 if item['name_review_status'] not in {'pending', 'approved', 'rejected'} or item['source_rights']['review_status'] not in {'pending', 'approved', 'rejected'}:
                     raise ValueError('Invalid owner review state.')
-            if not reviewed_source_rights(item["source_rights"] | {"sha256":digest}):
+            if not reviewed_source_rights(item["source_rights"] | {"sha256":digest}, item["id"]):
                 item["source_rights"]["review_status"] = "pending"
             items.append(item)
             filename = item['file']

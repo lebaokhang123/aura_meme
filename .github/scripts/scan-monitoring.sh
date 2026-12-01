@@ -3,7 +3,6 @@ set -Eeuo pipefail
 output=$1
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 failed=0
-bash "$root/scan-runtime.sh" aurameme-d05-grafana:local grafana "$output" || failed=1
 # The overlay is the source of truth for the scanned image digests.
 while read -r name format; do
     image=$(awk -v service="$name" '$0 == "  " service ":" {in_service=1; next}

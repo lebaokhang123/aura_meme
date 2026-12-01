@@ -16,7 +16,7 @@ cleanup() {
     code=$?
     if [[ $code != 0 ]]; then dc ps -a >&2 || true; fi
     if [[ -s "$envfile" && -s "$override" ]]; then dc down --volumes >/dev/null || true; fi
-    rm -f -- "$work"/{.env,images.yaml,metrics_token,grafana_password,postgres_monitor_password,netrc,headers}
+    rm -f -- "$work"/{.env,images.yaml,metrics_token,postgres_monitor_password,headers}
     rmdir -- "$work"
 }
 trap cleanup EXIT
@@ -25,9 +25,7 @@ trap 'echo "Monitoring smoke failed at line $LINENO" >&2' ERR
 export AURAMEME_MONITOR_DB_PASSWORD=$(openssl rand -hex 32)
 printf '%s\n' "$AURAMEME_MONITOR_DB_PASSWORD" > "$work/postgres_monitor_password"
 openssl rand -hex 32 > "$work/metrics_token"
-openssl rand -hex 32 > "$work/grafana_password"
-chmod 0444 "$work"/{metrics_token,grafana_password,postgres_monitor_password}
-printf 'machine 127.0.0.1 login admin password %s\n' "$(cat "$work/grafana_password")" > "$work/netrc"
+chmod 0444 "$work"/{metrics_token,postgres_monitor_password}
 
 cat > "$envfile" <<ENV
 AURAMEME_POSTGRES_PASSWORD=$(openssl rand -hex 32)
@@ -52,9 +50,6 @@ services:
   prometheus:
     ports: !override
       - {target: 9090, published: "0", host_ip: 127.0.0.1}
-  grafana:
-    ports: !override
-      - {target: 3000, published: "0", host_ip: 127.0.0.1}
 YAML
 
 fetch() { curl --fail --silent --show-error --max-time 5 "$@"; }
@@ -71,15 +66,16 @@ wait_until() {
 targets() {
     fetch "$prom/api/v1/targets" | jq -e '.data.activeTargets | length == 5 and all(.[]; .health == "up")' >/dev/null
 }
-dashboard() {
-    fetch --netrc-file "$work/netrc" "$grafana/api/dashboards/uid/aurameme-overview" |
-        jq -e '.meta.provisioned and (.dashboard.panels | length) == 10' >/dev/null
-}
 metric_present() {
     query "$1" | jq -e '.data.result | any((.value[1] | tonumber) > 0)' >/dev/null
 }
 
 dc config --quiet
+services=$(dc config --services)
+if grep -qx grafana <<< "$services"; then
+    echo "Grafana must remain quarantined for CVE-2026-137181" >&2
+    exit 1
+fi
 dc up --detach --no-build --wait --wait-timeout 50 db
 db=$(dc ps -q db)
 docker exec -i -e AURAMEME_MONITOR_DB_PASSWORD "$db" \
@@ -92,21 +88,14 @@ test "$grants" = 't|f|f|f|f|f|2'
 dc up --detach --no-build --wait --wait-timeout 100
 http="http://$(dc port frontend 8080)"
 prom="http://$(dc port prometheus 9090)"
-grafana="http://$(dc port grafana 3000)"
 test "$(docker exec "$db" psql -XAt -U postgres -d aurameme_qa -c \
     "SELECT has_table_privilege('aurameme_monitor','public.users','SELECT,INSERT,UPDATE,DELETE'),
             pg_has_role('aurameme_monitor','pg_monitor','MEMBER')")" = 'f|f'
 dc exec -T prometheus promtool check config /etc/prometheus/prometheus.yml </dev/null
 dc exec -T prometheus promtool test rules /etc/prometheus/alerts.test.yml </dev/null
 wait_until 70 targets
-wait_until 45 dashboard
-fetch --netrc-file "$work/netrc" --get --data-urlencode query=up \
-    "$grafana/api/datasources/proxy/uid/aurameme-prometheus/api/v1/query" |
-    jq -e '.data.result | length == 5' >/dev/null
-for service in prometheus grafana; do
-    docker inspect "$(dc ps -q "$service")" --format '{{json .HostConfig.PortBindings}}' |
-        jq -e 'all(.[][]; .HostIp == "127.0.0.1")' >/dev/null
-done
+docker inspect "$(dc ps -q prometheus)" --format '{{json .HostConfig.PortBindings}}' |
+    jq -e 'all(.[][]; .HostIp == "127.0.0.1")' >/dev/null
 wait_until 60 metric_present 'pg_up{job="postgres"}'
 wait_until 45 metric_present 'node_memory_MemTotal_bytes'
 wait_until 45 metric_present 'aurameme_storage_available_bytes{storage="media"}'
@@ -124,9 +113,9 @@ counter='sum(aurameme_http_request_duration_seconds_count{status_class="2xx"})'
 wait_until 45 metric_present "$counter"
 # Use the Prometheus query clock and preserve its fractional timestamp.
 read -r at before < <(query "$counter" | jq -er '.data.result[0].value | @tsv')
-echo 'Targets, role isolation, dashboard, private metrics, bounded request logs PASS'
+echo 'Targets, role isolation, private metrics, bounded request logs PASS'
 
-docker stats --no-stream --format '{{json .}}' $(dc ps -q prometheus grafana node-exporter postgres-exporter service-probes) |
+docker stats --no-stream --format '{{json .}}' $(dc ps -q prometheus node-exporter postgres-exporter service-probes) |
     jq -c '{Name,CPUPerc,MemUsage,MemPerc,PIDs}'
 frontend=$(dc ps -q frontend)
 docker stop "$frontend" "$db" >/dev/null
@@ -144,10 +133,8 @@ wait_until 70 metric_present 'aurameme_service_healthy{service="frontend"}'
 wait_until 70 metric_present 'pg_up{job="postgres"}'
 echo 'Disposable frontend and database outage fired alerts; both services recovered PASS'
 
-dc restart prometheus grafana
+dc restart prometheus
 prom="http://$(dc port prometheus 9090)"
-grafana="http://$(dc port grafana 3000)"
-wait_until 60 dashboard
 wait_until 60 targets
 test "$(query "$counter" --data-urlencode "time=$at" | jq -er '.data.result[0].value[1]')" = "$before"
-echo 'Provisioned dashboard and historical Prometheus sample persisted across restart PASS'
+echo 'Historical Prometheus sample persisted across restart PASS'

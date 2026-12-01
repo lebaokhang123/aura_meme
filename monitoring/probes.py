@@ -1,11 +1,10 @@
-"""Scrape two fixed application health endpoints and the local Grafana health API."""
+"""Scrape two fixed application health endpoints."""
 from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 TARGETS = (
     ("frontend", "frontend", 8080, "/healthz"),
     ("backend-ready", "backend", 8000, "/ready"),
-    ("grafana", "grafana", 3000, "/api/health"),
 )
 
 

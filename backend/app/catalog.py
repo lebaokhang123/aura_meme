@@ -25,6 +25,7 @@ class Rights(BaseModel):
     attribution: Nonempty
     review_status: Literal['pending', 'rejected', 'approved']
     proof: dict | None = None
+    showcase_approval: Nonempty | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class CatalogItem(BaseModel):

@@ -75,7 +75,7 @@ def approved_manifest(manifest, actual_digest, approved_digest):
     for item in manifest.items:
         if (item.kind not in {'avatar','background'} or item.source_rights.review_status != 'approved'
                 or item.name_review_status != 'approved' or not item.name_vi
-                or not reviewed_source_rights(item.source_rights.model_dump() | {'sha256':item.sha256})):
+                or not reviewed_source_rights(item.source_rights.model_dump() | {'sha256':item.sha256}, item.id)):
             raise ValueError('Every item needs explicit rights and name approval.')
         if item.kind == 'background' and item.effect_key != EFFECT_KEYS['DCBAS'.index(item.rarity)]:
             raise ValueError('Background renderer must match its approved rarity.')

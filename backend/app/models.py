@@ -434,7 +434,7 @@ class Profile(Base):
         (UserInventory.asset_id == AssetItem.id) & (UserInventory.user_id == UserEquipment.user_id)).where(
         UserEquipment.user_id == user_id, UserEquipment.slot_kind == "avatar", AssetItem.kind == "avatar",
         UserInventory.quantity > 0, AssetItem.active.is_(True),
-        reviewed_source_rights_sql(AssetItem.source_rights)).correlate_except(
+        reviewed_source_rights_sql(AssetItem.source_rights, AssetItem.id)).correlate_except(
         AssetItem, UserEquipment, UserInventory).scalar_subquery())
 
     show_streak: Mapped[bool] = mapped_column(Boolean, server_default=false())
