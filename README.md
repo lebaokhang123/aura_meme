@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square" alt="MIT License" /></a>
 </p>
 <p align="center"><strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a></p>
-<p align="center"><img src="docs/showcase/hero.webp" alt="AuraMeme product showcase — Home, Vault, Explore and mobile profile" width="100%" /></p>
+<p align="center"><img src="docs/showcase/public-home.webp" alt="AuraMeme public showcase — Home" width="100%" /></p>
 
 ---
 
@@ -52,9 +52,9 @@ React + Vite frontend, FastAPI REST API and PostgreSQL database. Session-based a
 
 ## Release and deployment
 
-[**Live Demo**](https://aurameme-showcase-v110.eastasia.cloudapp.azure.com) · On demand. The website can be offline while the VM is deallocated. [Azure deployment guide](docs/docker-azure.md)
+[**Live Demo**](https://aurameme-showcase-v110.eastasia.cloudapp.azure.com) · On demand. The website can be offline while the VM is deallocated.
 
-v1.1.0 adds a reproducible Docker stack and an isolated HTTPS production lab. The website is available for local or private Homelab use. See the [release notes, architecture and recovery procedure](docs/releases/v1.1.0.md) and the [GitHub Releases page](https://github.com/lebaokhang123/aura_meme/releases) for published versions.
+v1.1.0 adds a reproducible Docker stack and an isolated HTTPS production lab. The website is available for local or private Homelab use. See the [source at v1.1.0](https://github.com/lebaokhang123/aura_meme/tree/v1.1.0).
 
 ## Getting Started
 

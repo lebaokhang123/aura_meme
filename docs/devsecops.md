@@ -14,10 +14,10 @@ The image scan fails on every HIGH or CRITICAL vulnerability, including entries 
 On Linux, from the repo root, run the PostgreSQL job’s two image-build steps before invoking the first two commands. Build the runtime image tags in the workflow before invoking the last two commands.
 
 ~~~bash
-bash scripts/ci/postgres-integration.sh aurameme-ci-postgres:local
+bash .github/scripts/postgres-integration.sh aurameme-ci-postgres:local
 python3 -B backend/tests/run_final_polish_disposable.py --image aurameme-ci-postgres:local --postgres-image aurameme-ci-postgres-runtime:local
-bash scripts/ci/production-smoke.sh
-bash scripts/ci/postgres-alpine-restore.sh
+bash .github/scripts/production-smoke.sh
+bash .github/scripts/postgres-alpine-restore.sh
 ~~~
 
 The generic suite leaves out four H01-seeded scenario files and the Vault 12-point acceptance file, which requires an explicit isolated clone and a 75-item catalog copy. The existing opt-in tests remain subject to their database and provider guards. Pytest reports skips and failures, and any unexpected failure fails the job. Use synthetic data on CI and keep private staging fixtures on the owner's systems.

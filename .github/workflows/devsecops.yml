@@ -38,7 +38,7 @@ jobs:
           RUN python -m pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements-ci.txt && python -m pip check
           DOCKERFILE
       - name: Test PostgreSQL against a fresh cluster with no external network
-        run: bash scripts/ci/postgres-integration.sh aurameme-ci-postgres:local
+        run: bash .github/scripts/postgres-integration.sh aurameme-ci-postgres:local
       - name: Run commit-heavy Final Polish cases with the dedicated harness
         if: ${{ !cancelled() }}
         run: python3 -B backend/tests/run_final_polish_disposable.py --image aurameme-ci-postgres:local --postgres-image aurameme-ci-postgres-runtime:local
@@ -92,11 +92,11 @@ jobs:
           rm -rf -- "$cache"
           mv -- "$next" "$cache"
       - name: Verify native backend wheels, fonts and crypto
-        run: docker run --rm -i --network none --entrypoint python aurameme-d03-backend:local - < scripts/ci/runtime-native-smoke.py
+        run: docker run --rm -i --network none --entrypoint python aurameme-d03-backend:local - < .github/scripts/runtime-native-smoke.py
       - name: Verify a disposable Debian-to-Alpine logical restore
-        run: bash scripts/ci/postgres-alpine-restore.sh
+        run: bash .github/scripts/postgres-alpine-restore.sh
       - name: Verify production HTTPS, database isolation and grants
-        run: bash scripts/ci/production-smoke.sh
+        run: bash .github/scripts/production-smoke.sh
       - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ${{ runner.temp }}/trivy
@@ -105,31 +105,31 @@ jobs:
       - name: Set up checksum-pinned Trivy
         if: ${{ !cancelled() }}
         run: |
-          bash scripts/ci/install-scanner.sh trivy "$RUNNER_TEMP/bin"
+          bash .github/scripts/install-scanner.sh trivy "$RUNNER_TEMP/bin"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           echo "TRIVY_CACHE_DIR=$RUNNER_TEMP/trivy" >> "$GITHUB_ENV"
       - name: Scan all runtime images and generate CycloneDX SBOMs
         if: ${{ !cancelled() }}
         run: |
           failed=0
-          bash scripts/ci/scan-runtime.sh aurameme-d03-backend:local backend "$RUNNER_TEMP/sbom" || failed=1
-          bash scripts/ci/scan-runtime.sh aurameme-d03-frontend:local frontend "$RUNNER_TEMP/sbom" || failed=1
-          bash scripts/ci/scan-runtime.sh aurameme-ci-postgres-runtime:local postgres "$RUNNER_TEMP/sbom" || failed=1
+          bash .github/scripts/scan-runtime.sh aurameme-d03-backend:local backend "$RUNNER_TEMP/sbom" || failed=1
+          bash .github/scripts/scan-runtime.sh aurameme-d03-frontend:local frontend "$RUNNER_TEMP/sbom" || failed=1
+          bash .github/scripts/scan-runtime.sh aurameme-ci-postgres-runtime:local postgres "$RUNNER_TEMP/sbom" || failed=1
           exit "$failed"
       - name: Audit Python runtime and report test-only advisories separately
         if: ${{ !cancelled() }}
         run: |
           python -m pip install pip-audit==2.10.1
-          bash scripts/ci/audit-python.sh
+          bash .github/scripts/audit-python.sh
       - name: Verify the disposable monitoring stack
         if: ${{ !cancelled() }}
         run: |
           docker build --target local --tag aurameme-d05-frontend:local frontend
           docker build --tag aurameme-d05-grafana:local monitoring/grafana
-          bash scripts/ci/monitoring-smoke.sh
+          bash .github/scripts/monitoring-smoke.sh
       - name: Gate all monitoring images and generate their SBOMs
         if: ${{ !cancelled() }}
-        run: bash scripts/ci/scan-monitoring.sh "$RUNNER_TEMP/sbom"
+        run: bash .github/scripts/scan-monitoring.sh "$RUNNER_TEMP/sbom"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
@@ -154,8 +154,8 @@ jobs:
           restore-keys: d04-trivy-db-2-${{ runner.os }}-
       - name: Set up checksum-pinned scanners
         run: |
-          bash scripts/ci/install-scanner.sh gitleaks "$RUNNER_TEMP/bin"
-          bash scripts/ci/install-scanner.sh trivy "$RUNNER_TEMP/bin"
+          bash .github/scripts/install-scanner.sh gitleaks "$RUNNER_TEMP/bin"
+          bash .github/scripts/install-scanner.sh trivy "$RUNNER_TEMP/bin"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           echo "TRIVY_CACHE_DIR=$RUNNER_TEMP/trivy" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/source"
@@ -178,7 +178,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           trivy fs --timeout 6m --scanners vuln,misconfig --format json --output "$RUNNER_TEMP/filesystem.json" "$RUNNER_TEMP/source"
-          bash scripts/ci/print-trivy.sh "$RUNNER_TEMP/filesystem.json" filesystem
+          bash .github/scripts/print-trivy.sh "$RUNNER_TEMP/filesystem.json" filesystem
 
   npm:
     name: npm runtime and development advisories
@@ -197,4 +197,4 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Gate runtime HIGH/CRITICAL and report dev-only findings
-        run: bash ../scripts/ci/audit-npm.sh
+        run: bash ../.github/scripts/audit-npm.sh

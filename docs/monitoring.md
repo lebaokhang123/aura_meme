@@ -17,7 +17,7 @@ Prometheus pin bản build chính thức của upstream từ nhánh main tại r
 Từ repo root, build các tag backend, frontend local, PostgreSQL và Grafana đang dùng trong workflow. Lệnh sau tự tạo project, secrets và volume mới. Nó kiểm tra cấu hình, role quyền tối thiểu, dashboard, traffic tổng hợp, bảo vệ metrics, persistence và outage. Sau cùng chỉ dọn project disposable.
 
 ```bash
-bash scripts/ci/monitoring-smoke.sh
+bash .github/scripts/monitoring-smoke.sh
 ```
 
 ## Khởi động một project local riêng
