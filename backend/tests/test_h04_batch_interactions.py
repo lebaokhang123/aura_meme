@@ -2,7 +2,6 @@
 from contextlib import contextmanager
 import os
 from pathlib import Path
-import sys
 from uuid import uuid4
 
 import pytest
@@ -11,8 +10,7 @@ from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "h04"))
-from safety_guard import load_env_file, verify_isolated_postgres, verify_runtime_env  # noqa: E402
+from safety_guard import load_env_file, verify_isolated_postgres, verify_runtime_env
 
 pytestmark = pytest.mark.integration
 

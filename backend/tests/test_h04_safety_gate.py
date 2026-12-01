@@ -1,14 +1,10 @@
 """Targeted safety gate tests for H04 benchmark, simulator, and integration harness."""
-from pathlib import Path
 import subprocess
-import sys
 from unittest.mock import MagicMock
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "h04"))
-import safety_guard  # noqa: E402
+import safety_guard
 
 
 def _mock_docker_ok(cmd, **kwargs):
