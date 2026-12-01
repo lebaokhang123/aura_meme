@@ -102,7 +102,7 @@ while ($true) {
                     if ($state -ne 'PowerState/running') {
                         throw "VM dang o $state. Hay bat VM, doi san sang, sau do tat an toan."
                     }
-                    $stop = 'set -eu; systemctl stop aurameme.service; test "$(docker inspect -f ''{{.State.Running}}'' aurameme-public-pg)" = false; echo AURAMEME_STOP_OK'
+                    $stop = 'set -eu; systemctl stop aurameme.service; test x$(docker inspect --format={{.State.Running}} aurameme-public-pg) = xfalse; echo AURAMEME_STOP_OK'
                     $proof = Invoke-Azure vm run-command invoke -g $group -n $vm --subscription $sub --command-id RunShellScript --scripts $stop --query 'value[0].message' -o tsv
                     if (($proof -join [Environment]::NewLine) -notmatch '(?m)^AURAMEME_STOP_OK\r?$') {
                         throw 'Chua xac nhan graceful shutdown. VM van duoc giu de kiem tra.'
