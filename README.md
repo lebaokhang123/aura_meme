@@ -52,7 +52,7 @@ React + Vite frontend, FastAPI REST API and PostgreSQL database. Session-based a
 
 ## Release and deployment
 
-[**Live Demo**](https://aurameme-showcase-v110.eastasia.cloudapp.azure.com) · On demand. The website can be offline while the VM is deallocated.
+[**Live Demo**](https://aurameme.eastasia.cloudapp.azure.com) · On demand. The website can be offline while the VM is deallocated.
 
 v1.1.0 adds a reproducible Docker stack and an isolated HTTPS production lab. The website is available for local or private Homelab use. See the [source at v1.1.0](https://github.com/lebaokhang123/aura_meme/tree/v1.1.0).
 
