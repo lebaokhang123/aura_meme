@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square" alt="MIT License" /></a>
 </p>
 <p align="center"><strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a></p>
-<p align="center"><img src="docs/showcase/public-home.webp" alt="AuraMeme public showcase — Home" width="100%" /></p>
+<p align="center"><img src="docs/showcase/done.png" alt="AuraMeme" width="100%" /></p>
 
 ---
 
