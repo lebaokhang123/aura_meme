@@ -17,7 +17,8 @@ async function transport(context) {
     let body; try { body = request.postDataJSON(); } catch {}
     const key = request.headers()['idempotency-key'], owner = api.user?.id, state = owners.get(owner);
     api.requests.push({ path, method, body, key, owner, query: Object.fromEntries(url.searchParams), csrf: request.headers()['x-csrf-token'] });
-    const send = (status, value) => route.fulfill({ status, contentType: 'application/json', body: status === 204 ? '' : JSON.stringify(value) });
+    const serverDate = Math.floor(Date.now() / 1000) * 1000;
+    const send = (status, value, headers = {}) => route.fulfill({ status, headers: { date: new Date(serverDate).toUTCString(), ...headers }, contentType: 'application/json', body: status === 204 ? '' : JSON.stringify(value) });
     const fail = (status, code) => send(status, { error: { code, message: 'Synthetic Vault fixture' } });
     const page = items => {
       const n = Number(url.searchParams.get('page') || 1), size = Number(url.searchParams.get('page_size') || 12);
@@ -47,13 +48,17 @@ async function transport(context) {
       return receipt ? send(200, { ...receipt, already_processed: true }) : fail(404, 'NOT_FOUND');
     }
     if (path.endsWith('/open') && method === 'POST') {
+      if (api.nextPost === 'cooldown') {
+        api.nextPost = null;
+        return send(429, { error: { code: 'COOLDOWN', details: { next_open_at: new Date(serverDate + 2000).toISOString() } } }, { 'retry-after': '2' });
+      }
       if (api.nextPost === 'not-ready') {api.nextPost=null;return fail(503,'NOT_READY');}
       if (api.nextPost === 'fail') { api.nextPost = null; return fail(503, 'SERVICE_UNAVAILABLE'); }
       if (!key) return fail(422, 'VALIDATION_ERROR');
       const lookup = `${owner}:${key}`;
       let receipt = api.receipts.get(lookup);
       if (!receipt) {
-        receipt = { open_id: uuid(30 + api.receipts.size), case_id: path.split('/')[3], reward: rewardMeme, cost_khi_van: 0, khi_van_balance: 0, already_processed: false, next_open_at: new Date(Date.now() - 1000).toISOString() };
+        receipt = { open_id: uuid(30 + api.receipts.size), case_id: path.split('/')[3], reward: rewardMeme, cost_khi_van: 0, khi_van_balance: 0, already_processed: false, next_open_at: new Date(serverDate + (api.cooldownMs ?? -1000)).toISOString() };
         state.quantities.set(rewardMeme.id, (state.quantities.get(rewardMeme.id) || 0) + 1); api.receipts.set(lookup, receipt);
       }
       if (api.nextPost === 'lose') { api.nextPost = null; return route.abort('failed'); }
@@ -67,6 +72,27 @@ async function enter(page) { await page.emulateMedia({ reducedMotion: 'reduce' }
 const open = page => page.getByRole('button', { name: 'Mở Rương', exact: true });
 const retry = page => page.getByRole('button', { name: 'Kiểm tra / thử lại lượt mở', exact: true });
 const rewardCard = page => page.locator('.vault-item-card').filter({ hasText: rewardMeme.display_name });
+
+test('browser clock lag does not extend Vault cooldowns', async ({ page, context }) => {
+  const api = await transport(context);
+  await page.addInitScript(() => {
+    const now = Date.now;
+    Date.now = () => now() - 53_000;
+  });
+  await enter(page);
+  const button = page.locator('.vault-open-button');
+  for (const seconds of [2, 5]) {
+    api.cooldownMs = seconds * 1000;
+    await open(page).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Đóng', exact: true }).click();
+    await expect(button).toHaveText(new RegExp(`Chờ [1-${seconds}]s`), { timeout: 1000 });
+    await expect(open(page)).toBeEnabled({ timeout: seconds * 1000 + 1000 });
+  }
+  api.nextPost = 'cooldown';
+  await open(page).click();
+  await expect(button).toHaveText(/Chờ [12]s/, { timeout: 1000 });
+  await expect(retry(page)).toBeEnabled({ timeout: 3000 });
+});
 
 test('global catalog includes unowned items; inventory is owner-only and receipt patches catalog without a reload', async ({ page, context }) => {
   const api = await transport(context); await enter(page);
