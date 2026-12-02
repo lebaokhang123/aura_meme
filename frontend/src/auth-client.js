@@ -23,10 +23,11 @@ function sessionUser(value){
 export function createAuthClient({fetch=globalThis.fetch,notify=()=>{}}={}){
   let state={status:'loading',user:null,error:null},generation=0;
   const listeners=new Set(),publish=next=>{state=Object.freeze(next);for(const listener of listeners)listener();};
-  async function request(path,options={}){
+  async function request(path,{onResponse,...options}={}){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);timer.unref?.();
     try{
       const response=await fetch('/api/v1'+path,{credentials:'include',cache:'no-store',redirect:'error',...options,signal:controller.signal,headers:{Accept:'application/json',...options.headers}});
+      onResponse?.(response);
       if(response.status===204)return null;
       let body;try{body=await response.json();}catch{throw new AuthError(response.status,'PROTOCOL_ERROR');}
       if(!response.ok)throw new AuthError(response.status,typeof body?.error?.code==='string'?body.error.code:'API_ERROR',{
@@ -50,13 +51,13 @@ export function createAuthClient({fetch=globalThis.fetch,notify=()=>{}}={}){
       publish({...state,status:state.user?'authenticated':'unavailable',error});throw error;
     }
   }
-  async function write(method,path,body,{idempotencyKey}={}){
+  async function write(method,path,body,{idempotencyKey,onResponse}={}){
     if(idempotencyKey!==undefined&&(typeof idempotencyKey!=='string'||idempotencyKey.length<12||idempotencyKey.length>128||!idempotencyKey.trim()||idempotencyKey.includes('\x00')))throw new AuthError(422,'VALIDATION_ERROR');
     try{
       const csrf=await request('/auth/csrf');
       if(typeof csrf?.csrf_token!=='string'||!csrf.csrf_token)throw new AuthError(0,'PROTOCOL_ERROR');
       const multipart=typeof FormData!=='undefined'&&body instanceof FormData;
-      return await request(path,{method,headers:{'X-CSRF-Token':csrf.csrf_token,...(idempotencyKey===undefined?{}:{'Idempotency-Key':idempotencyKey}),...(body&&!multipart?{'Content-Type':'application/json'}:{})},...(body?{body:multipart?body:JSON.stringify(body)}:{})});
+      return await request(path,{method,onResponse,headers:{'X-CSRF-Token':csrf.csrf_token,...(idempotencyKey===undefined?{}:{'Idempotency-Key':idempotencyKey}),...(body&&!multipart?{'Content-Type':'application/json'}:{})},...(body?{body:multipart?body:JSON.stringify(body)}:{})});
     }catch(error){if(error.status===401)await refresh().catch(()=>{});throw error;}
   }
   const mutation=(path,body)=>write('POST','/auth/'+path,body);
