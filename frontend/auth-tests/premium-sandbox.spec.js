@@ -473,13 +473,15 @@ test('Logged in user can confirm order in modal, navigate to checkout, enter sim
   expect(orderReq.body.plan_tier).toBe('plus');
   expect(orderReq.body.provider).toMatch(/unselected|paypal_sandbox|sandbox_simulated/);
 
-  // Navigate back to /premium and verify active membership banner
+  // Navigate back to /premium and verify active membership banner without remaining days
   await page.goto('/premium');
   const banner = page.locator('.premium-active-banner');
   await expect(banner).toBeVisible();
   await expect(banner).toContainText('Gói đang kích hoạt: Aura PLUS');
-  await expect(banner).toContainText('30 ngày');
+  await expect(banner.locator('.premium-active-days')).toHaveCount(0);
+  await expect(banner).not.toContainText('ngày');
   await expect(page.locator('.u056-cta')).toContainText('Gói đang kích hoạt');
+  await expect(page.locator('.u056-cta')).not.toContainText('ngày');
 });
 
 test('Simulated checkout form validates inputs and handles failure safely without card leakage', async ({ page, context }) => {
@@ -606,13 +608,23 @@ test('VNPAY return callback in URL updates subscription state and displays notic
   await expect(page.locator('.premium-notice-banner.success')).toBeVisible();
   await expect(page.locator('.premium-notice-banner.success')).toContainText('Thanh toán VNPAY thành công');
 
-  // Active banner should display prime membership
+  // Active banner should display prime membership without remaining days
   await expect(page.locator('.premium-active-banner')).toBeVisible();
-  await expect(page.locator('.premium-active-banner')).toContainText('Aura PRIME');
-  await expect(page.locator('.premium-active-banner')).toContainText('365 ngày');
+  await expect(page.locator('.premium-active-banner')).toContainText('Gói đang kích hoạt: Aura PRIME');
+  await expect(page.locator('.premium-active-banner .premium-active-days')).toHaveCount(0);
+  await expect(page.locator('.premium-active-banner')).not.toContainText('365 ngày');
 
   // URL query params should be cleared
   expect(new URL(page.url()).search).toBe('');
+
+  // Verify English active banner and CTA also omit remaining days
+  await page.evaluate(() => localStorage.setItem('aurameme-ui-preferences', JSON.stringify({ theme: 'dark', language: 'en' })));
+  await page.goto('/premium');
+  await page.locator('.premium-prime').click();
+  await expect(page.locator('.premium-active-banner')).toContainText('Active plan: Aura PRIME');
+  await expect(page.locator('.premium-active-banner')).not.toContainText('days remaining');
+  await expect(page.locator('.u056-cta')).toContainText('Active Plan');
+  await expect(page.locator('.u056-cta')).not.toContainText('days');
 });
 
 test('Header button, avatar indicators, and Home Aura Perks card sync with subscription state', async ({ page, context }) => {
@@ -1229,4 +1241,32 @@ test('history download surfaces a server history failure without downloading a p
   await expect(page.locator('.history-detail-modal')).not.toBeVisible();
   await expect(page.getByText('Không thể tải biên lai và lịch sử đầy đủ. Vui lòng thử lại.',{exact:true})).toBeVisible();
   expect(downloads).toBe(0);
+});
+
+test('Checkout disables simulated Bolt and Card gracefully when simulation_available is false', async ({ page, context }) => {
+  await setupMockApi(context, 0, null, false);
+  await context.route('**/api/v1/premium/orders/AM-SUB-TEST-1234', (route) =>
+    route.fulfill({
+      json: {
+        order_code: 'AM-SUB-TEST-1234',
+        tier: 'plus',
+        duration_days: 30,
+        amount_usd_cents: 500,
+        amount_usd_formatted: '$5',
+        amount_vnd: 130000,
+        status: 'pending',
+        provider: 'unselected',
+        simulation_available: false,
+        owner_username: 'giga_user',
+      },
+    }),
+  );
+
+  await page.goto('/premium/checkout?order=AM-SUB-TEST-1234');
+  await expect(page.locator('.checkout-btn-paypal')).toBeEnabled();
+  await expect(page.locator('.checkout-btn-instant')).toBeDisabled();
+
+  await page.locator('.checkout-method-card[data-method="card"]').click();
+  await expect(page.locator('.checkout-btn-pay')).toBeDisabled();
+  await expect(page.getByText('Thanh toán thẻ mô phỏng hiện không khả dụng cho tài khoản này. Vui lòng sử dụng cổng PayPal Sandbox.')).toBeVisible();
 });

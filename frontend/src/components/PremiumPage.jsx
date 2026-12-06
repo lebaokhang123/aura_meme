@@ -363,13 +363,6 @@ export default function PremiumPage() {
                       `Active plan: Aura ${subscription.tier.toUpperCase()}`
                     )}
                   </strong>
-                  <span className="premium-active-days">
-                    {' · '}
-                    {t(
-                      `Còn ${subscription.days_remaining} ngày`,
-                      `${subscription.days_remaining} days remaining`
-                    )}
-                  </span>
                 </div>
               </div>
             )}
@@ -515,10 +508,7 @@ export default function PremiumPage() {
               {!isAuthenticated
                 ? t('Đăng nhập để mua gói', 'Sign in to purchase')
                 : isCurrentPlanActive
-                ? t(
-                    `Gói đang kích hoạt (${subscription.days_remaining} ngày)`,
-                    `Active Plan (${subscription.days_remaining} days left)`
-                  )
+                ? t('Gói đang kích hoạt', 'Active Plan')
                 : !pricingReliable
                 ? t('Đang tải bảng giá...', 'Loading pricing...')
                 : plan.id === 'plus'

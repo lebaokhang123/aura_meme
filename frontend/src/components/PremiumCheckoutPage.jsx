@@ -60,6 +60,9 @@ export default function PremiumCheckoutPage() {
   const paymentInFlight = useRef(false);
 
   const handleInstantCaptureClick = () => {
+    if (order?.simulation_available === false || (order?.provider === 'paypal_sandbox' && order?.provider_txn_id && !/^(SIM|MOCK)-/.test(order.provider_txn_id))) {
+      return;
+    }
     if (instantConfirmStep === 0) {
       setInstantConfirmStep(1);
       if (instantTimerRef.current) clearTimeout(instantTimerRef.current);
@@ -309,6 +312,9 @@ export default function PremiumCheckoutPage() {
   async function handlePaymentSubmit(e) {
     e.preventDefault();
     if (checkoutState === 'processing' || checkoutState === 'verifying') return;
+    if (order?.simulation_available === false || (order?.provider === 'paypal_sandbox' && order?.provider_txn_id && !/^(SIM|MOCK)-/.test(order.provider_txn_id))) {
+      return;
+    }
     if (!validateForm()) return;
     await executeCapture('card');
   }
@@ -375,6 +381,25 @@ export default function PremiumCheckoutPage() {
 
   const tierTitle = order.tier === 'prime' ? 'Aura Prime' : 'Aura Plus';
   const formattedVnd = `${Number(order.amount_vnd).toLocaleString('vi-VN')} VNĐ`;
+  const isRealPaypalBound = Boolean(
+    order.provider === 'paypal_sandbox' &&
+    order.provider_txn_id &&
+    !/^(SIM|MOCK)-/.test(order.provider_txn_id)
+  );
+  const simulationAvailable = order.simulation_available !== false && !isRealPaypalBound;
+  const formatReceiptMethod = (prov, txnId) => {
+    const txn = String(txnId || '').trim();
+    if (prov === 'sandbox_simulated' || /^SIM-CARD-/.test(txn)) {
+      return t('Thẻ mẫu (Mô phỏng)', 'Sample Card (Simulated)');
+    }
+    if (prov === 'paypal_sandbox' && /^(SIM|MOCK)-/.test(txn)) {
+      return t('PayPal nhanh (Mô phỏng)', 'PayPal Instant (Simulated)');
+    }
+    if (prov === 'paypal_sandbox') {
+      return 'PayPal Sandbox';
+    }
+    return prov || '—';
+  };
 
   return (
     <main className="checkout-page">
@@ -563,6 +588,16 @@ export default function PremiumCheckoutPage() {
                   <span>{receipt.activatedAt}</span>
                 </div>
                 <div className="u081-receipt-row">
+                  <span>{t('Phương thức', 'Method')}:</span>
+                  <strong>{formatReceiptMethod(receipt.provider, receipt.provider_txn_id)}</strong>
+                </div>
+                {receipt.provider_txn_id && (
+                  <div className="u081-receipt-row">
+                    <span>{t('Mã tham chiếu', 'Reference')}:</span>
+                    <code className="u081-receipt-code">{receipt.provider_txn_id}</code>
+                  </div>
+                )}
+                <div className="u081-receipt-row">
                   <span>{t('Trạng thái', 'Status')}:</span>
                   <span className="u081-receipt-badge">{t('ĐÃ KÍCH HOẠT (ACTIVE)', 'ACTIVE')}</span>
                 </div>
@@ -740,15 +775,23 @@ export default function PremiumCheckoutPage() {
                         <button
                           type="button"
                           className={`checkout-btn-instant checkout-btn-secondary ${instantConfirmStep === 1 ? 'confirming' : ''}`}
-                          disabled={isSpinning}
+                          disabled={isSpinning || !simulationAvailable}
                           onClick={handleInstantCaptureClick}
                           aria-label={
-                            instantConfirmStep === 1
+                            !simulationAvailable
+                              ? (isRealPaypalBound
+                                  ? t('Đơn hàng đã liên kết PayPal Sandbox thật — mô phỏng không khả dụng', 'Order linked to live PayPal Sandbox — simulation unavailable')
+                                  : t('Mô phỏng nhanh không khả dụng cho tài khoản này', 'Instant simulation unavailable for this account'))
+                              : instantConfirmStep === 1
                               ? t('Bấm lại lần nữa để xác nhận', 'Click again to confirm')
                               : t('Duyệt thanh toán thử nghiệm PayPal tức thì', 'Instant sandbox approval')
                           }
                           title={
-                            instantConfirmStep === 1
+                            !simulationAvailable
+                              ? (isRealPaypalBound
+                                  ? t('Đơn hàng đã liên kết PayPal Sandbox thật — mô phỏng không khả dụng', 'Order linked to live PayPal Sandbox — simulation unavailable')
+                                  : t('Mô phỏng nhanh không khả dụng cho tài khoản này', 'Instant simulation unavailable for this account'))
+                              : instantConfirmStep === 1
                               ? t('Bấm lại lần nữa để xác nhận', 'Click again to confirm')
                               : t('Duyệt thanh toán thử nghiệm PayPal tức thì', 'Instant sandbox approval')
                           }
@@ -758,7 +801,11 @@ export default function PremiumCheckoutPage() {
                           </span>
                         </button>
                         <span className="checkout-instant-tooltip" role="tooltip">
-                          {instantConfirmStep === 1
+                          {!simulationAvailable
+                            ? (isRealPaypalBound
+                                ? t('Đơn đã liên kết PayPal Sandbox thật', 'Linked to live PayPal Sandbox')
+                                : t('Mô phỏng không khả dụng cho tài khoản này', 'Simulation unavailable for this account'))
+                            : instantConfirmStep === 1
                             ? t('Bấm lại lần nữa để xác nhận', 'Click again to confirm')
                             : t('Duyệt thanh toán thử nghiệm PayPal tức thì', 'Instant sandbox approval')}
                         </span>
@@ -772,6 +819,22 @@ export default function PremiumCheckoutPage() {
             {/* Card Input Form (Shown only when paymentMethod is 'card') */}
             {!isConfirmed && paymentMethod === 'card' && (
               <div className="checkout-card-form-expand">
+                {!simulationAvailable && (
+                  <div className="u081-note" role="status" style={{ marginBottom: '16px' }}>
+                    <span className="material-symbols-outlined" aria-hidden="true">info</span>
+                    <span>
+                      {isRealPaypalBound
+                        ? t(
+                            'Đơn hàng này đã liên kết giao dịch PayPal Sandbox thật nên không thể chuyển sang thẻ mô phỏng. Vui lòng hoàn tất qua PayPal.',
+                            'This order is linked to a live PayPal Sandbox transaction and cannot be switched to card simulation. Please complete via PayPal.'
+                          )
+                        : t(
+                            'Thanh toán thẻ mô phỏng hiện không khả dụng cho tài khoản này. Vui lòng sử dụng cổng PayPal Sandbox.',
+                            'Simulated card payment is unavailable for this account. Please use PayPal Sandbox.'
+                          )}
+                    </span>
+                  </div>
+                )}
                 <form className="checkout-form" onSubmit={handlePaymentSubmit} noValidate>
                   {/* Test card autofill pill */}
                   <div
@@ -1058,14 +1121,16 @@ export default function PremiumCheckoutPage() {
                   <button
                     type="submit"
                     className="checkout-btn-pay"
-                    disabled={isSpinning}
+                    disabled={isSpinning || !simulationAvailable}
                   >
                     <span className="material-symbols-outlined" aria-hidden="true">
-                      {isSpinning ? 'sync' : 'lock'}
+                      {isSpinning ? 'sync' : !simulationAvailable ? 'block' : 'lock'}
                     </span>
                     <span>
                       {isSpinning
                         ? t('Đang xử lý...', 'Processing...')
+                        : !simulationAvailable
+                        ? t('Mô phỏng không khả dụng', 'Simulation Unavailable')
                         : t('Thanh toán', 'Pay Now')}
                     </span>
                   </button>
