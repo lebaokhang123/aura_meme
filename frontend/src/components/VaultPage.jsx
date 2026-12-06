@@ -7,7 +7,7 @@ import { createVaultSound } from '../vault-sound.js';
 import { buildReelV2, reelOffsets, reelTickTimes, REEL_DURATION_MS } from '../vault-reel-v2.js';
 import '../vault-page.css';
 
-async function readVault(path){try{return await auth.read(path)}catch(error){if(error.status===401)auth.refresh().catch(()=>{});throw error;}}
+async function readVault(path, options){try{return await auth.read(path, options)}catch(error){if(error.status===401)auth.refresh().catch(()=>{});throw error;}}
 
 const PENDING_KEY = 'aurameme-vault-pending';
 const RARITIES = ['D', 'C', 'B', 'A', 'S'];
@@ -130,6 +130,14 @@ export default function VaultPage() {
     if (cause?.status === 401) return t('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.', 'Your session expired. Please sign in again.');
     return t('Chưa xác nhận được kết quả. Thử lại để kiểm tra cùng lượt mở; hệ thống không tạo lượt mới.', 'The result is not confirmed. Retry to check the same opening; this will not create a new draw.');
   }
+  function setCooldown(nextOpenAt, serverDate, retryAfter) {
+    const clientNow = Date.now();
+    const reference = Number.isFinite(serverDate) ? serverDate : clientNow;
+    // Retry-After is already relative. Receipt timestamps use the server's clock.
+    const duration = retryAfter !== undefined ? retryAfter * 1000 : Date.parse(nextOpenAt) - reference;
+    setNow(clientNow);
+    setNextAt(duration > 0 ? clientNow + duration : 0);
+  }
   async function openChest() {
     if (!owner || opening.current || waiting || (!readyCase && !pendingRef.current)) return;
     clearTimers(); if (!muted) sound.current?.unlock(); sound.current?.setMuted(muted);
@@ -138,17 +146,20 @@ export default function VaultPage() {
     const wasPending = pendingRef.current;
     const request = wasPending || { owner, caseId: readyCase.id, key: crypto.randomUUID() };
     pendingRef.current = request; setPending(request); savePending(request);
+    let serverDate;
+    const onResponse = response => { serverDate = Date.parse(response.headers.get('Date')); };
     try {
       let response;
       if (wasPending) {
-        try { response = await readVault(`/vault/opens/by-request?key=${encodeURIComponent(request.key)}`); }
+        try { response = await readVault(`/vault/opens/by-request?key=${encodeURIComponent(request.key)}`, { onResponse }); }
         catch (cause) { if (cause.status !== 404) throw cause; }
       }
-      if (!response) response = await auth.write('POST', `/vault/cases/${request.caseId}/open`, undefined, { idempotencyKey: request.key });
+      if (!response) response = await auth.write('POST', `/vault/cases/${request.caseId}/open`, undefined, { idempotencyKey: request.key, onResponse });
       const confirmed = vaultReceipt(response);
       if (confirmed.case_id !== request.caseId) throw Error('PROTOCOL_ERROR');
       if (!mounted.current || currentOwner.current !== requestOwner) return;
-      savePending(null, requestOwner); pendingRef.current = null; setPending(null); setReceipt(confirmed); setNow(Date.now()); setNextAt(confirmed.next_open_at ? Date.parse(confirmed.next_open_at) : 0);
+      savePending(null, requestOwner); pendingRef.current = null; setPending(null); setReceipt(confirmed);
+      setCooldown(confirmed.next_open_at, serverDate);
       refreshCount(confirmed.reward.kind, requestOwner);
       receiptOwnership.current.add(confirmed.reward.id);
       if (collectionView.current.scope === 'inventory') {
@@ -169,7 +180,7 @@ export default function VaultPage() {
     } catch (cause) {
       if (!mounted.current || currentOwner.current !== requestOwner) return;
       if (cause.code === 'NOT_READY') {savePending(null, requestOwner); pendingRef.current = null; setPending(null); setCases(value => value.filter(item => item.id !== request.caseId));}
-      if (cause.status === 429) { const delay = Number(cause.retryAfter); setNextAt(cause.nextOpenAt ? Date.parse(cause.nextOpenAt) : Date.now() + (Number.isFinite(delay) ? delay : 2) * 1000); setNow(Date.now()); }
+      if (cause.status === 429) setCooldown(cause.nextOpenAt, serverDate, cause.retryAfter ?? (cause.nextOpenAt ? undefined : 2));
       setError(failMessage(cause)); setBusy(false); opening.current = false;
     }
   }
