@@ -282,7 +282,7 @@ export default function AdminPage(){
       <p className="workspace-meta">
         <span>{row.owner_username&&('@'+row.owner_username+' · ')}{row.amount_usd_cents!=null&&((row.amount_usd_cents/100).toFixed(2)+' '+row.currency+' · ')}{row.amount_vnd_formatted||(row.amount_vnd?.toLocaleString('vi-VN')+' đ')}</span>
         <span>·</span>
-        <span>{row.provider==='paypal_sandbox'?'PayPal':row.provider==='sandbox_simulated'?'Thẻ':(row.provider==='unselected'||!row.provider?t('Chưa chọn','Not selected'):row.provider)}</span>
+        <span>{row.provider==='paypal_sandbox'?(/^(SIM|MOCK)-/.test(row.provider_txn_id||'')?t('PayPal (Mô phỏng)','PayPal (Simulated)'):'PayPal Sandbox'):row.provider==='sandbox_simulated'?t('Thẻ (Mô phỏng)','Card (Simulated)'):(row.provider==='unselected'||!row.provider?t('Chưa chọn','Not selected'):row.provider)}</span>
         <span>·</span>
         <span>{row.created_at?stamp(row.created_at):''}</span>
         {row.completed_at&&<span>· {t('Hoàn tất','Completed')}: {stamp(row.completed_at)}</span>}{row.provider_txn_id&&<span>· Txn: <code className="text-outline">{row.provider_txn_id}</code></span>}

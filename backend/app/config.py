@@ -51,6 +51,8 @@ class VaultSettings(BaseSettings):
 class PremiumSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore", hide_input_in_errors=True)
     premium_sandbox_enabled: bool = True
+    premium_showcase_simulation_enabled: bool = False
+    premium_showcase_allowed_users: str = ""
     vnpay_tmn_code: str | None = None
     vnpay_hash_secret: SecretStr | None = None
     vnpay_payment_url: str = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html"

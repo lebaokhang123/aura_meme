@@ -68,6 +68,7 @@ class OrderDto(BaseModel):
     provider: str
     provider_txn_id: str | None = None
     payment_url: str | None = None
+    simulation_available: bool = True
     created_at: datetime
     completed_at: datetime | None = None
 
@@ -117,7 +118,51 @@ class PremiumStatusResponse(BaseModel):
     paypal_configured: bool = False
     paypal_client_id: str | None = None
     paypal_mode: str = "sandbox"
+    simulation_available: bool = False
     sandbox_notice: str
+
+
+def _parse_showcase_allowed_users(raw: object) -> set[str]:
+    if not isinstance(raw, str) or not raw.strip():
+        return set()
+    text = raw.strip()
+    if text.startswith("[") and text.endswith("]"):
+        try:
+            items = json.loads(text)
+            if isinstance(items, list):
+                return {str(item).strip().lower() for item in items if str(item).strip()}
+        except Exception:
+            pass
+    return {part.strip().lower() for part in text.split(",") if part.strip()}
+
+
+def _is_simulation_allowed(request: Request | None, user: object | None) -> bool:
+    if request is None:
+        return False
+    auth_runtime = getattr(request.app.state, "auth", None)
+    auth_env = (
+        getattr(auth_runtime.settings, "auth_environment", "production")
+        if auth_runtime and hasattr(auth_runtime, "settings")
+        else "production"
+    )
+    premium_settings = getattr(request.app.state, "premium", None)
+    sandbox_enabled = bool(getattr(premium_settings, "premium_sandbox_enabled", False)) if premium_settings else False
+    if not sandbox_enabled:
+        return False
+    if not isinstance(auth_env, str) or auth_env == "development":
+        return True
+    if auth_env != "production" or user is None:
+        return False
+    if getattr(premium_settings, "premium_showcase_simulation_enabled", False) is not True:
+        return False
+    if getattr(premium_settings, "paypal_mode", "sandbox") != "sandbox":
+        return False
+    allowed = _parse_showcase_allowed_users(getattr(premium_settings, "premium_showcase_allowed_users", ""))
+    if not allowed:
+        return False
+    username = (getattr(user, "username", None) or "").strip().lower()
+    user_id = str(getattr(user, "id", "") or "").strip().lower()
+    return bool((username and username in allowed) or (user_id and user_id in allowed))
 
 
 def active_subscription_dto(sub: UserSubscription | None, now: datetime) -> SubscriptionDto:
@@ -196,11 +241,14 @@ def get_premium_status(request: Request, raw=Depends(session_cookie)):
     paypal_mode = getattr(paypal, "mode", "sandbox") if paypal else "sandbox"
 
     sub_dto = SubscriptionDto(tier="free", is_active=False, boost_multiplier=1)
+    simulation_available = False
 
     if raw:
         try:
             with request.app.state.auth_session_factory() as db:
                 record = current_session(db, request.app.state.auth, raw)
+                user_row = db.get(User, record.user_id)
+                simulation_available = _is_simulation_allowed(request, user_row)
                 sub = read_user_subscription(db, record.user_id, now)
                 sub_dto = active_subscription_dto(sub, now)
                 if sub and sub.order_id:
@@ -209,6 +257,7 @@ def get_premium_status(request: Request, raw=Depends(session_cookie)):
                         sub_dto.order_code = order.order_code
         except Exception:
             sub_dto = SubscriptionDto(tier="free", is_active=False, boost_multiplier=1)
+            simulation_available = False
 
     return PremiumStatusResponse(
         subscription=sub_dto,
@@ -218,6 +267,7 @@ def get_premium_status(request: Request, raw=Depends(session_cookie)):
         paypal_configured=paypal_configured,
         paypal_client_id=paypal_client_id,
         paypal_mode=paypal_mode,
+        simulation_available=simulation_available,
         sandbox_notice="Môi trường thử nghiệm Sandbox — Không thu tiền thật.",
     )
 
@@ -247,10 +297,10 @@ def create_subscription_order(
     if auth_runtime and getattr(auth_runtime, "limiter", None):
         auth_runtime.limiter.check(f"order_create:{account.user.id}", limit=10, window=60)
 
-    # Production boundary guard: block simulated sandbox orders in production
-    if payload.provider == "sandbox_simulated":
-        if auth_env == "production" or not sandbox_enabled:
-            raise AuthError(403, "FORBIDDEN", "Phương thức thanh toán mô phỏng bị vô hiệu hóa trên môi trường production.")
+    # Production boundary guard: block simulated sandbox orders unless explicitly permitted by showcase policy
+    sim_allowed = _is_simulation_allowed(request, account.user)
+    if payload.provider == "sandbox_simulated" and not sim_allowed:
+        raise AuthError(403, "FORBIDDEN", "Phương thức thanh toán mô phỏng bị vô hiệu hóa trên môi trường production.")
 
     # Resolve configured VND price and enforce 10,000 VND rounding policy
     amount_vnd = plan.default_amount_vnd
@@ -294,6 +344,7 @@ def create_subscription_order(
             provider=existing_active.provider,
             provider_txn_id=existing_active.provider_txn_id,
             payment_url=existing_active.payment_url,
+            simulation_available=sim_allowed and not _real_paypal_order(existing_active),
             created_at=existing_active.created_at,
             completed_at=existing_active.completed_at,
         )
@@ -370,7 +421,9 @@ def create_subscription_order(
         currency=order.currency,
         status=order.status,
         provider=order.provider,
+        provider_txn_id=order.provider_txn_id,
         payment_url=order.payment_url,
+        simulation_available=sim_allowed and not _real_paypal_order(order),
         created_at=order.created_at,
         completed_at=order.completed_at,
     )
@@ -460,6 +513,7 @@ def init_paypal_order(
             provider=order.provider,
             provider_txn_id=order.provider_txn_id,
             payment_url=order.payment_url,
+            simulation_available=False,
             created_at=order.created_at,
             completed_at=order.completed_at,
         )
@@ -501,6 +555,7 @@ def init_paypal_order(
         provider=order.provider,
         provider_txn_id=order.provider_txn_id,
         payment_url=order.payment_url,
+        simulation_available=False,
         created_at=order.created_at,
         completed_at=order.completed_at,
     )
@@ -723,6 +778,7 @@ def list_subscription_orders(
                     provider=o.provider,
                     provider_txn_id=o.provider_txn_id,
                     payment_url=o.payment_url,
+                    simulation_available=o.status == "pending" and _is_simulation_allowed(request, account.user) and not _real_paypal_order(o),
                     created_at=o.created_at,
                     completed_at=o.completed_at,
                 )
@@ -786,6 +842,7 @@ def list_successful_orders(
                     provider=o.provider,
                     provider_txn_id=o.provider_txn_id,
                     payment_url=o.payment_url,
+                    simulation_available=False,
                     created_at=o.created_at,
                     completed_at=o.completed_at,
                 )
@@ -826,8 +883,10 @@ def get_subscription_order(
     _check_and_expire_order(order, account.db, now, paypal, reconcile=True, request=request)
 
     plan = get_plan(order.tier)
+    owner_user = account.db.get(User, order.user_id)
+    sim_user = account.user if order.user_id == account.user.id else owner_user
     return OrderDetailDto(
-        owner_username=account.db.get(User, order.user_id).username,
+        owner_username=owner_user.username,
         id=order.id,
         order_code=order.order_code,
         tier=order.tier,
@@ -841,6 +900,7 @@ def get_subscription_order(
         provider=order.provider,
         provider_txn_id=order.provider_txn_id,
         payment_url=order.payment_url,
+        simulation_available=_is_simulation_allowed(request, sim_user) and not _real_paypal_order(order),
         created_at=order.created_at,
         completed_at=order.completed_at,
     )
@@ -861,12 +921,7 @@ def simulate_subscription_order(
 ):
     validate_order_code(order_code)
 
-    auth_runtime = getattr(request.app.state, "auth", None)
-    auth_env = getattr(auth_runtime.settings, "auth_environment", "production") if auth_runtime and hasattr(auth_runtime, "settings") else "production"
-    premium_settings = getattr(request.app.state, "premium", None)
-    sandbox_enabled = getattr(premium_settings, "premium_sandbox_enabled", False) if premium_settings else False
-
-    if auth_env == "production" or not sandbox_enabled:
+    if not _is_simulation_allowed(request, account.user):
         raise AuthError(403, "FORBIDDEN", "Môi trường giả lập (simulate) bị vô hiệu hóa trên môi trường production.")
 
     now = request.app.state.auth.now()
@@ -896,7 +951,9 @@ def simulate_subscription_order(
             currency=order.currency,
             status=order.status,
             provider=order.provider,
+            provider_txn_id=order.provider_txn_id,
             payment_url=order.payment_url,
+            simulation_available=False,
             created_at=order.created_at,
             completed_at=order.completed_at,
         )
@@ -905,13 +962,14 @@ def simulate_subscription_order(
         raise AuthError(409, "ORDER_NOT_PAYABLE", "Đơn hàng không ở trạng thái có thể thanh toán.")
 
     if payload.action == "pay_success":
-        if _real_paypal_order(order):
+        if _real_paypal_order(order) or order.provider not in {"unselected", "sandbox_simulated", "paypal_sandbox"}:
             raise AuthError(409, "PAYPAL_ORDER_BOUND", "Đơn hàng đang dùng PayPal Sandbox.")
 
         order.status = "success"
         order.completed_at = now
         order.provider = "sandbox_simulated"
         order.provider_txn_id = f"SIM-CARD-{uuid4().hex[:12].upper()}"
+        order.provider_payload = {"simulated": True, "method": "card"}
         order.provider_response_code = "SUCCESS"
         order.payment_url = None
         order.updated_at = now
@@ -941,7 +999,9 @@ def simulate_subscription_order(
         currency=order.currency,
         status=order.status,
         provider=order.provider,
+        provider_txn_id=order.provider_txn_id,
         payment_url=order.payment_url,
+        simulation_available=order.status == "pending" and not _real_paypal_order(order),
         created_at=order.created_at,
         completed_at=order.completed_at,
     )
@@ -998,14 +1058,11 @@ def capture_subscription_order(
     if order.status in {"failed", "cancelled", "expired"}:
         raise AuthError(409, "ORDER_NOT_PAYABLE", "Đơn hàng không ở trạng thái có thể thanh toán.")
 
-    auth_runtime = getattr(request.app.state, "auth", None)
-    auth_env = getattr(auth_runtime.settings, "auth_environment", "production") if auth_runtime and hasattr(auth_runtime, "settings") else "production"
-
-    sandbox_enabled = getattr(getattr(request.app.state, "premium", None), "premium_sandbox_enabled", False)
+    sim_allowed = _is_simulation_allowed(request, account.user)
     paypal: PaypalAdapter | None = getattr(request.app.state, "paypal", None)
 
     if payload and payload.intent == "simulate":
-        if auth_env != "development" or not sandbox_enabled:
+        if not sim_allowed:
             raise AuthError(403, "FORBIDDEN", "Mô phỏng thanh toán bị vô hiệu hóa.")
         if _real_paypal_order(order) or order.provider not in {"unselected", "paypal_sandbox", "sandbox_simulated"}:
             raise AuthError(409, "PAYPAL_ORDER_BOUND", "Đơn hàng đang dùng một cổng thanh toán khác.")
@@ -1017,7 +1074,7 @@ def capture_subscription_order(
         order.provider = "paypal_sandbox"
         order.payment_url = None
         order.provider_txn_id = f"SIM-PP-{uuid4().hex[:12].upper()}"
-        order.provider_payload = {"mock": True, "captured": True}
+        order.provider_payload = {"mock": True, "simulated": True, "captured": True}
         order.provider_response_code = "COMPLETED"
 
     elif order.provider in {"paypal_sandbox", "unselected"}:
@@ -1051,10 +1108,11 @@ def capture_subscription_order(
     elif order.provider == "sandbox_simulated":
         if payload and (payload.paypal_order_id or "intent" in payload.model_fields_set):
             raise AuthError(400, "INVALID_PROVIDER", "Đơn thẻ không nhận yêu cầu capture PayPal.")
-        # Production boundary guard: Never allow simulated capture in production environment
-        if auth_env == "production" or not sandbox_enabled:
+        # Production boundary guard: only allow simulated capture when explicitly permitted
+        if not sim_allowed:
             raise AuthError(403, "FORBIDDEN", "Phương thức thanh toán mô phỏng bị vô hiệu hóa trên môi trường production.")
         order.provider_txn_id = f"SIM-CARD-{uuid4().hex[:12].upper()}"
+        order.provider_payload = {"simulated": True, "method": "card"}
         order.provider_response_code = "SUCCESS"
     else:
         raise AuthError(400, "INVALID_PROVIDER", f"Không hỗ trợ capture cho nhà cung cấp '{order.provider}'.")
@@ -1081,6 +1139,7 @@ def capture_subscription_order(
         provider=order.provider,
         provider_txn_id=order.provider_txn_id,
         payment_url=order.payment_url,
+        simulation_available=False,
         created_at=order.created_at,
         completed_at=order.completed_at,
     )

@@ -1004,3 +1004,169 @@ def test_paypal_return_uses_the_authorized_checkout_origin():
     callback = request.app.state.paypal.create_order.call_args.kwargs
     assert callback["return_url"] == "http://127.0.0.1:5189/premium/checkout?order=" + order.order_code
     assert callback["cancel_url"] == callback["return_url"] + "&cancelled=true"
+
+
+def test_production_showcase_simulation_allowlist_and_paypal_binding_guard():
+    """Verify server-side showcase simulation policy defaults OFF, restricts to allowlisted users in sandbox mode,
+    and never allows simulating an order already bound to a real PayPal Sandbox transaction."""
+    from app.config import PremiumSettings
+
+    now = datetime.now(timezone.utc)
+    approved_id = uuid4()
+    outsider_id = uuid4()
+
+    req = MagicMock()
+    req.app.state.auth.now.return_value = now
+    req.app.state.auth.settings.auth_environment = "production"
+    req.app.state.auth.limiter = None
+    req.app.state.paypal = None
+
+    # 1. Default PremiumSettings keeps showcase simulation OFF in production
+    default_cfg = PremiumSettings(_env_file=None)
+    assert default_cfg.premium_showcase_simulation_enabled is False
+    assert default_cfg.premium_showcase_allowed_users == ""
+    req.app.state.premium = default_cfg
+
+    approved_acc = MagicMock()
+    approved_acc.user.id = approved_id
+    approved_acc.user.username = "qa_showcase_buyer"
+
+    with pytest.raises(AuthError) as off_err:
+        simulate_subscription_order(
+            "AM-PLUS-1795330000-DEFAULT1",
+            payload=SimulateOrderInput(action="pay_success"),
+            request=req,
+            account=approved_acc,
+        )
+    assert off_err.value.status == 403
+
+    # 2. Explicit showcase policy enabled for allowlisted accounts in sandbox mode
+    showcase_cfg = PremiumSettings(
+        _env_file=None,
+        premium_sandbox_enabled=True,
+        premium_showcase_simulation_enabled=True,
+        premium_showcase_allowed_users="khang_dev, qa_showcase_buyer",
+        paypal_mode="sandbox",
+    )
+    req.app.state.premium = showcase_cfg
+
+    # Non-allowlisted user is still rejected with 403
+    outsider_acc = MagicMock()
+    outsider_acc.user.id = outsider_id
+    outsider_acc.user.username = "public_visitor"
+    with pytest.raises(AuthError) as outsider_err:
+        simulate_subscription_order(
+            "AM-PLUS-1795330000-OUTSIDE1",
+            payload=SimulateOrderInput(action="pay_success"),
+            request=req,
+            account=outsider_acc,
+        )
+    assert outsider_err.value.status == 403
+
+    # Card simulation succeeds for allowlisted QA user with distinct SIM-CARD reference
+    card_order = SubscriptionOrder(
+        id=uuid4(),
+        order_code="AM-PLUS-1795330000-QACARD01",
+        user_id=approved_id,
+        tier="plus",
+        duration_days=30,
+        amount_cents=500,
+        amount_vnd=130000,
+        currency="USD",
+        status="pending",
+        provider="unselected",
+        created_at=now,
+    )
+    approved_acc.db = MagicMock()
+    approved_acc.db.scalar.side_effect = [card_order, None]
+    card_dto = simulate_subscription_order(
+        card_order.order_code,
+        payload=SimulateOrderInput(action="pay_success"),
+        request=req,
+        account=approved_acc,
+    )
+    assert card_dto.status == "success"
+    assert card_dto.provider == "sandbox_simulated"
+    assert card_dto.provider_txn_id.startswith("SIM-CARD-")
+    assert card_order.provider_payload == {"simulated": True, "method": "card"}
+
+    # Instant bolt simulation succeeds for allowlisted QA user with distinct SIM-PP reference
+    bolt_order = SubscriptionOrder(
+        id=uuid4(),
+        order_code="AM-PLUS-1795330000-QABOLT01",
+        user_id=approved_id,
+        tier="plus",
+        duration_days=30,
+        amount_cents=500,
+        amount_vnd=130000,
+        currency="USD",
+        status="pending",
+        provider="unselected",
+        created_at=now,
+    )
+    approved_acc.db.scalar.side_effect = [bolt_order, None]
+    bolt_dto = capture_subscription_order(
+        bolt_order.order_code,
+        request=req,
+        payload=CaptureOrderInput(intent="simulate"),
+        account=approved_acc,
+    )
+    assert bolt_dto.status == "success"
+    assert bolt_dto.provider == "paypal_sandbox"
+    assert bolt_dto.provider_txn_id.startswith("SIM-PP-")
+    assert bolt_order.provider_payload.get("simulated") is True
+
+    # Real PayPal Sandbox bound order must NEVER be confirmed by card or bolt simulation
+    bound_order = SubscriptionOrder(
+        id=uuid4(),
+        order_code="AM-PLUS-1795330000-REALBND1",
+        user_id=approved_id,
+        tier="plus",
+        duration_days=30,
+        amount_cents=500,
+        amount_vnd=130000,
+        currency="USD",
+        status="pending",
+        provider="paypal_sandbox",
+        provider_txn_id="9XY12345REALORDER",
+        created_at=now,
+    )
+    approved_acc.db.scalar.side_effect = [bound_order, bound_order]
+    with pytest.raises(AuthError) as bound_sim_err:
+        simulate_subscription_order(
+            bound_order.order_code,
+            payload=SimulateOrderInput(action="pay_success"),
+            request=req,
+            account=approved_acc,
+        )
+    assert bound_sim_err.value.status == 409
+    assert bound_sim_err.value.code == "PAYPAL_ORDER_BOUND"
+
+    with pytest.raises(AuthError) as bound_bolt_err:
+        capture_subscription_order(
+            bound_order.order_code,
+            request=req,
+            payload=CaptureOrderInput(intent="simulate"),
+            account=approved_acc,
+        )
+    assert bound_bolt_err.value.status == 409
+    assert bound_bolt_err.value.code == "PAYPAL_ORDER_BOUND"
+
+    # Live PayPal mode strictly blocks showcase simulation even when flag is set
+    live_cfg = PremiumSettings(
+        _env_file=None,
+        premium_sandbox_enabled=True,
+        premium_showcase_simulation_enabled=True,
+        premium_showcase_allowed_users="qa_showcase_buyer",
+        paypal_mode="live",
+    )
+    req.app.state.premium = live_cfg
+    with pytest.raises(AuthError) as live_err:
+        simulate_subscription_order(
+            card_order.order_code,
+            payload=SimulateOrderInput(action="pay_success"),
+            request=req,
+            account=approved_acc,
+        )
+    assert live_err.value.status == 403
+

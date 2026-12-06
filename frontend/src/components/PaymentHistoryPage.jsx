@@ -231,9 +231,14 @@ export default function PaymentHistoryPage() {
       return t('Chưa chọn', 'Not selected');
     }
     if (provider === 'sandbox_simulated' || provider === 'simulated' || txnId.startsWith('SIM-CARD-')) {
-      return t('Thẻ', 'Card');
+      return t('Thẻ (Mô phỏng)', 'Card (Simulated)');
     }
-    if (provider === 'paypal_sandbox') return 'PayPal';
+    if (provider === 'paypal_sandbox') {
+      if (/^(SIM|MOCK)-/.test(txnId)) {
+        return t('PayPal nhanh (Mô phỏng)', 'PayPal Instant (Simulated)');
+      }
+      return 'PayPal Sandbox';
+    }
     if (provider === 'vnpay_sandbox') {
       return 'VNPAY';
     }
