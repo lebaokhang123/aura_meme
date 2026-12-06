@@ -133,7 +133,7 @@ export default function VaultPage() {
   function setCooldown(nextOpenAt, serverDate, retryAfter) {
     const clientNow = Date.now();
     const reference = Number.isFinite(serverDate) ? serverDate : clientNow;
-    // Retry-After is already relative. Receipt timestamps use the server's clock.
+    // Prefer the server's relative wait. The HTTP Date fallback only has second precision.
     const duration = retryAfter !== undefined ? retryAfter * 1000 : Date.parse(nextOpenAt) - reference;
     setNow(clientNow);
     setNextAt(duration > 0 ? clientNow + duration : 0);
@@ -146,8 +146,13 @@ export default function VaultPage() {
     const wasPending = pendingRef.current;
     const request = wasPending || { owner, caseId: readyCase.id, key: crypto.randomUUID() };
     pendingRef.current = request; setPending(request); savePending(request);
-    let serverDate;
-    const onResponse = response => { serverDate = Date.parse(response.headers.get('Date')); };
+    let serverDate, retryAfter;
+    const onResponse = response => {
+      serverDate = Date.parse(response.headers.get('Date'));
+      const seconds = response.headers.get('Retry-After');
+      retryAfter = seconds !== null && /^\d+$/.test(seconds) && Number.isSafeInteger(Number(seconds))
+        ? Number(seconds) : undefined;
+    };
     try {
       let response;
       if (wasPending) {
@@ -159,7 +164,7 @@ export default function VaultPage() {
       if (confirmed.case_id !== request.caseId) throw Error('PROTOCOL_ERROR');
       if (!mounted.current || currentOwner.current !== requestOwner) return;
       savePending(null, requestOwner); pendingRef.current = null; setPending(null); setReceipt(confirmed);
-      setCooldown(confirmed.next_open_at, serverDate);
+      setCooldown(confirmed.next_open_at, serverDate, retryAfter);
       refreshCount(confirmed.reward.kind, requestOwner);
       receiptOwnership.current.add(confirmed.reward.id);
       if (collectionView.current.scope === 'inventory') {
