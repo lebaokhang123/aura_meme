@@ -1,11 +1,12 @@
 """Legacy isolated simulator plus an explicit default-off free V1 HTTP path."""
 from dataclasses import dataclass
 from datetime import datetime
+from math import ceil
 from typing import Annotated
 from uuid import UUID, uuid4
 import secrets
 
-from fastapi import APIRouter, Depends, Header, Request
+from fastapi import APIRouter, Depends, Header, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
@@ -33,14 +34,23 @@ class CaseOpenResult(BaseModel):
     next_open_at: datetime | None = None
 
 
+def set_cooldown_header(response: Response, receipt: CaseOpenResult, now: datetime) -> None:
+    if receipt.next_open_at is not None:
+        seconds = max(0, ceil((receipt.next_open_at - now).total_seconds()))
+        response.headers['Retry-After'] = str(seconds)
+
+
 @router.post('/cases/{case_id}/open', response_model=CaseOpenResult, operation_id='openCase',
              responses=ERRORS | {404: {'model': ErrorResponse},503: {'model': ErrorResponse}}, openapi_extra=CSRF_HEADER)
-def open_case(case_id: UUID, request: Request, idempotency_key: Annotated[str, Header(alias='Idempotency-Key', min_length=12, max_length=128)],
+def open_case(case_id: UUID, request: Request, response: Response,
+              idempotency_key: Annotated[str, Header(alias='Idempotency-Key', min_length=12, max_length=128)],
               account=Depends(require_account_csrf)):
     if not idempotency_key.strip():
         raise AuthError(422, 'VALIDATION_ERROR', 'Idempotency key must not be blank.')
     from app.vault_runtime import open_runtime
-    return open_runtime(request, account, case_id, idempotency_key)
+    receipt = open_runtime(request, account, case_id, idempotency_key)
+    set_cooldown_header(response, receipt, request.app.state.auth.now())
+    return receipt
 
 
 @dataclass(frozen=True)

@@ -5,7 +5,7 @@ from typing import Literal
 from uuid import UUID, uuid4
 import secrets
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel
 from sqlalchemy import and_, func, select, text
 from sqlalchemy.orm import undefer
@@ -25,7 +25,7 @@ from app.permissions import require_authenticated_user
 from app.security import AuthError
 from app.catalog_rights import reviewed_source_rights_sql
 from app.vault import DrawPool, RARITIES, draw
-from app.vault_open import CaseOpenResult
+from app.vault_open import CaseOpenResult, set_cooldown_header
 from app.vault_v1_policy import EFFECT_KEYS, FreeVaultPolicy, WEIGHTS, next_open_at
 
 router = APIRouter(prefix='/api/v1', tags=['Vault'])
@@ -267,7 +267,7 @@ def equipment(request: Request, account=Depends(require_authenticated_user, scop
 
 
 @router.get('/vault/opens/by-request', response_model=CaseOpenResult, operation_id='getOpenByRequest', responses=RUNTIME_ERRORS)
-def get_open_by_request(request: Request, key: str = Query(min_length=12, max_length=128),
+def get_open_by_request(request: Request, response: Response, key: str = Query(min_length=12, max_length=128),
                         account=Depends(require_authenticated_user, scope='function')):
     require_schema(account.db)
     valid_key(key)
@@ -276,4 +276,6 @@ def get_open_by_request(request: Request, key: str = Query(min_length=12, max_le
     if opening is None or opening.decision_trace.get('runtime') != 'free-vault-v1':
         raise AuthError(404, 'NOT_FOUND', 'Opening receipt not found.')
     replay_receipt(account.db, account.user.id, opening)
-    return receipt_result(account.db, account.user.id, opening, request, True)
+    receipt = receipt_result(account.db, account.user.id, opening, request, True)
+    set_cooldown_header(response, receipt, request.app.state.auth.now())
+    return receipt

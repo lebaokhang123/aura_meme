@@ -88,6 +88,7 @@ def test_cooldown_boundaries_repeat_every_ten_and_share_case_kinds(runtime_vault
         response=opening(client,cases['avatar' if number%2 else 'background'],f'fixture-runtime-{number:03}')
         assert response.status_code==200,response.text
         wait=5 if number%10==0 else 2
+        assert response.headers['Retry-After']==str(wait)
         due=response.json()['next_open_at']
         from datetime import datetime
         assert datetime.fromisoformat(due)==current+timedelta(seconds=wait)
@@ -95,9 +96,13 @@ def test_cooldown_boundaries_repeat_every_ten_and_share_case_kinds(runtime_vault
         blocked=opening(client,cases['background'],f'fixture-blocked-{number:03}')
         assert blocked.status_code==429 and blocked.headers['Retry-After']=='1',blocked.text
         assert blocked.json()['error']['details']['next_open_at']==due
-        assert opening(client,cases['avatar' if number%2 else 'background'],f'fixture-runtime-{number:03}').json()['already_processed']
+        replay=opening(client,cases['avatar' if number%2 else 'background'],f'fixture-runtime-{number:03}')
+        assert replay.json()['already_processed'] and replay.headers['Retry-After']=='1'
         current+=timedelta(seconds=wait)
     assert counts(c)['case_opens']==21
+    client.app.state.auth.now=lambda:current
+    replay=client.get('/api/v1/vault/opens/by-request?key=fixture-runtime-021')
+    assert replay.status_code==200 and replay.headers['Retry-After']=='0'
     assert c.scalar(text('SELECT sum(quantity) FROM user_inventory'))==21
 
 

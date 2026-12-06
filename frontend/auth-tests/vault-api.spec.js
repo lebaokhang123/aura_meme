@@ -62,7 +62,8 @@ async function transport(context) {
         state.quantities.set(rewardMeme.id, (state.quantities.get(rewardMeme.id) || 0) + 1); api.receipts.set(lookup, receipt);
       }
       if (api.nextPost === 'lose') { api.nextPost = null; return route.abort('failed'); }
-      return send(200, receipt);
+      const headers = api.successRetryAfter === undefined ? {} : { 'retry-after': String(api.successRetryAfter) };
+      return send(200, receipt, headers);
     }
     return fail(404, 'NOT_FOUND');
   });
@@ -82,10 +83,11 @@ test('browser clock lag does not extend Vault cooldowns', async ({ page, context
   await enter(page);
   const button = page.locator('.vault-open-button');
   for (const seconds of [2, 5]) {
-    api.cooldownMs = seconds * 1000;
+    api.cooldownMs = seconds * 1000 + 850;
+    api.successRetryAfter = seconds;
     await open(page).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Đóng', exact: true }).click();
-    await expect(button).toHaveText(new RegExp(`Chờ [1-${seconds}]s`), { timeout: 1000 });
+    await expect(button).toHaveText(new RegExp(`Chờ [1-${seconds}]s`), { timeout: 500 });
     await expect(open(page)).toBeEnabled({ timeout: seconds * 1000 + 1000 });
   }
   api.nextPost = 'cooldown';
